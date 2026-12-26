@@ -1,0 +1,1274 @@
+{
+  "02_ARABIC_SUMMARIZATION": {
+    "dataset": "02_ARABIC_SUMMARIZATION",
+    "domain": "Actualités arabes (titre/article/résumé/topic)",
+    "files": [
+      "test.parquet",
+      "train.parquet",
+      "validation.parquet"
+    ],
+    "splits": {
+      "test": {
+        "files": [
+          "test.parquet"
+        ],
+        "rows": 260,
+        "nulls": {
+          "article": 0,
+          "summary": 0
+        },
+        "empty_strings": {
+          "article": 0,
+          "summary": 0
+        },
+        "doc_chars": {
+          "mean": 1302.0,
+          "median": 1331.5,
+          "p95": 1526.1499999999999,
+          "max": 1727
+        },
+        "sum_chars": {
+          "mean": 420.4,
+          "median": 438.5,
+          "p95": 499.2499999999999,
+          "max": 1386
+        },
+        "doc_words": {
+          "mean": 210.6,
+          "median": 215.0,
+          "p95": 243.14999999999995,
+          "max": 292
+        },
+        "sum_words": {
+          "mean": 66.9,
+          "median": 70.0,
+          "p95": 81.0,
+          "max": 215
+        },
+        "summary_to_doc_ratio_mean": 0.3439,
+        "exact_duplicate_docs": 0,
+        "exact_duplicate_summaries": 0,
+        "exact_duplicate_pairs": 0,
+        "normalized_duplicate_docs": 0,
+        "summary_ge_doc": 1,
+        "doc_under_10_words": 0,
+        "summary_under_3_words": 0,
+        "quality_flags": {
+          "html_tags": 0,
+          "urls": 0,
+          "replacement_char": 0,
+          "multispace": 0,
+          "newlines": 0
+        }
+      },
+      "train": {
+        "files": [
+          "train.parquet"
+        ],
+        "rows": 2075,
+        "nulls": {
+          "article": 0,
+          "summary": 0
+        },
+        "empty_strings": {
+          "article": 0,
+          "summary": 0
+        },
+        "doc_chars": {
+          "mean": 1304.7,
+          "median": 1327.0,
+          "p95": 1528.3,
+          "max": 2008
+        },
+        "sum_chars": {
+          "mean": 421.9,
+          "median": 438.0,
+          "p95": 505.0,
+          "max": 1728
+        },
+        "doc_words": {
+          "mean": 211.0,
+          "median": 215.0,
+          "p95": 250.0,
+          "max": 336
+        },
+        "sum_words": {
+          "mean": 67.2,
+          "median": 69.0,
+          "p95": 81.0,
+          "max": 293
+        },
+        "summary_to_doc_ratio_mean": 0.3498,
+        "exact_duplicate_docs": 0,
+        "exact_duplicate_summaries": 7,
+        "exact_duplicate_pairs": 0,
+        "normalized_duplicate_docs": 0,
+        "summary_ge_doc": 11,
+        "doc_under_10_words": 0,
+        "summary_under_3_words": 0,
+        "quality_flags": {
+          "html_tags": 0,
+          "urls": 0,
+          "replacement_char": 0,
+          "multispace": 0,
+          "newlines": 0
+        }
+      },
+      "validation": {
+        "files": [
+          "validation.parquet"
+        ],
+        "rows": 259,
+        "nulls": {
+          "article": 0,
+          "summary": 0
+        },
+        "empty_strings": {
+          "article": 0,
+          "summary": 0
+        },
+        "doc_chars": {
+          "mean": 1298.3,
+          "median": 1327.0,
+          "p95": 1539.3,
+          "max": 1791
+        },
+        "sum_chars": {
+          "mean": 428.8,
+          "median": 439.0,
+          "p95": 510.29999999999995,
+          "max": 1353
+        },
+        "doc_words": {
+          "mean": 209.5,
+          "median": 214.0,
+          "p95": 250.2,
+          "max": 312
+        },
+        "sum_words": {
+          "mean": 68.2,
+          "median": 69.0,
+          "p95": 82.0,
+          "max": 222
+        },
+        "summary_to_doc_ratio_mean": 0.3653,
+        "exact_duplicate_docs": 0,
+        "exact_duplicate_summaries": 0,
+        "exact_duplicate_pairs": 0,
+        "normalized_duplicate_docs": 0,
+        "summary_ge_doc": 2,
+        "doc_under_10_words": 0,
+        "summary_under_3_words": 0,
+        "quality_flags": {
+          "html_tags": 0,
+          "urls": 0,
+          "replacement_char": 0,
+          "multispace": 0,
+          "newlines": 0
+        }
+      }
+    },
+    "columns": [
+      "title",
+      "article",
+      "summary",
+      "topic"
+    ],
+    "schema": [
+      [
+        "title",
+        "string"
+      ],
+      [
+        "article",
+        "string"
+      ],
+      [
+        "summary",
+        "string"
+      ],
+      [
+        "topic",
+        "string"
+      ]
+    ],
+    "examples": [
+      {
+        "split": "train",
+        "document": "السريالية هي حركة ثقافية وفنية انطلقت في باريس في أوائل عشرينيات القرن الماضي، وكان الشاعر أندريه بريتون هو منظرها الرئيسي. تأثرت الحركة بشدة بنظريات سيغموند فرويد حول العقل الباطن والأحلام، وسعت إلى تحرير الفكر والخيال من قيود العقل والمنطق والعادات المجتمعية. الهدف كان الوصول إلى 'واقع فائق' (sur-reality) من خلال دمج عالم الأحلام وعالم اليقظة. استخدم الفنانون والكتاب السرياليون تقنيات مختلفة لإطلاق العنان لعقلهم الباطن. من أشهر هذه التقنيات 'الكتابة الآلية' (Automatism)، حيث يتم الكتابة أو الرسم بسرعة دون تفكير واعٍ. كما استخدموا تقنية تجميع الأشياء غير المترابطة معاً لخلق مشاهد غريبة ومحيرة تهدف إلى صدم المشاهد وإثارة دهشته. من أشهر الفنانين السرياليين الرسام الإسباني سلفادور دالي، الذي اشتهر بلوحاته الحالمة والمتقنة التي تصور ساعات ذائبة وفيلة ذات أرجل طويلة ونحيلة. وهناك أيضاً رينيه ماغريت، الذي تحدى تصوراتنا عن الواقع في لوحات مثل 'خيانة الصور' التي تصور غليوناً مع عبارة 'هذا ليس غ",
+        "summary": "يعرّف المقال السريالية كحركة فنية وثقافية نشأت في باريس في العشرينيات، متأثرة بنظريات فرويد عن العقل الباطن. يوضح أن هدفها كان تحرير الخيال من قيود المنطق من خلال دمج عالم الحلم بالواقع. يستعرض تقنيات الحركة مثل 'الكتابة الآلية' وأشهر فنانيها مثل سلفادور دالي ورينيه ماغريت. ويخلص إلى أن تأثير السريالية لا يزال قوياً في الفن الحديث من خلال فتحها الباب أمام استكشاف اللاوعي.",
+        "doc_words": 197,
+        "summary_words": 63
+      },
+      {
+        "split": "train",
+        "document": "يعتبر الكاتب التشيكي الذي كان يكتب بالألمانية، فرانز كافكا (1883-1924)، واحدًا من أكثر الكتاب تأثيرًا وأصالة في القرن العشرين. على الرغم من أنه لم ينشر سوى عدد قليل من الأعمال في حياته، إلا أن رواياته وقصصه القصيرة، التي نشر معظمها بعد وفاته، قد تركت بصمة لا تمحى على الأدب والفلسفة والفكر الحديث، حتى أن صفة 'كافكاوي' (Kafkaesque) أصبحت تستخدم لوصف المواقف العبثية والسريالية والبيروقراطية الخانقة التي تشبه العوالم التي خلقها في كتاباته. تتميز أعمال كافكا، مثل روايات 'المحاكمة' و'القلعة' وقصة 'المسخ'، بأجوائها الكابوسية، وشعور أبطالها بالاغتراب، والعجز، والذنب، في مواجهة سلطات غامضة وقوانين غير مفهومة. إن عالم كافكا هو عالم يسحق فيه النظام الفرد، وتتحول فيه المنظمات البيروقراطية إلى آلات لا إنسانية، ويصبح فيه البحث عن المعنى والعدالة مهمة مستحيلة. لقد كان كافكا رائدًا في تصوير قلق الإنسان الحديث، وشعوره بالضياع في عالم معقد ومتغير. وقد فسر النقاد أعماله بطرق مختلفة. فالبعض رآها نقدًا للبير",
+        "summary": "يحلل المقال التأثير العميق والدائم للكاتب فرانز كافكا على الأدب والفكر في القرن العشرين، ويوضح كيف أصبحت صفة 'كافكاوي' مصطلحًا عالميًا لوصف العبثية والبيروقراطية الخانقة. ويستعرض المقال السمات الرئيسية لأعمال كافكا، مثل الأجواء الكابوسية وشعور أبطاله بالاغتراب والعجز أمام سلطات غامضة، معتبرًا إياه رائدًا في تصوير قلق الإنسان الحديث. ويناقش المقال التفسيرات المتعددة لأعماله، من النقد الاجتماعي إلى التحليل الديني والوجودي. ويؤكد على أن كافكا، رغم صعوبة أعماله، يظل كاتبًا أساسيًا لفهم هواجس العصر ا",
+        "doc_words": 218,
+        "summary_words": 82
+      },
+      {
+        "split": "train",
+        "document": "يُعرف \"مثلث المرجان\" (Coral Triangle) بأنه منطقة بحرية شاسعة تقع في غرب المحيط الهادئ، وتغطي أجزاء من مياه إندونيسيا وماليزيا والفلبين وبابوا غينيا الجديدة وتيمور الشرقية وجزر سليمان. تُعتبر هذه المنطقة المركز العالمي للتنوع البيولوجي البحري، ويُطلق عليها لقب \"أمازون البحار\" نظراً لثرائها الاستثنائي بالحياة. يحتوي مثلث المرجان على أعلى تركيز من أنواع الشعاب المرجانية في العالم، حيث يوجد فيه أكثر من 600 نوع مختلف من المرجان الباني للشعاب، وهو ما يمثل حوالي 76% من جميع الأنواع المعروفة في العالم. هذا التنوع الهائل في المرجان يخلق موائل معقدة تدعم بدورها تنوعاً مذهلاً في الكائنات البحرية الأخرى. يعيش في هذه المنطقة أكثر من 2000 نوع من أسماك الشعاب المرجانية، بالإضافة إلى ستة من أصل سبعة أنواع من السلاحف البحرية في العالم. كما أنها منطقة تغذية وتكاثر هامة للحيتان والدلافين وأسماك التونة. يعتمد أكثر من 120 مليون شخص يعيشون في هذه المنطقة بشكل مباشر على مواردها البحرية لتوفير الغذاء وسبل العيش",
+        "summary": "يُعرف \"مثلث المرجان\" بأنه منطقة بحرية في غرب المحيط الهادئ، ويُعتبر المركز العالمي للتنوع البيولوجي البحري أو \"أمازون البحار\". تحتوي هذه المنطقة على أعلى تركيز من أنواع الشعاب المرجانية (أكثر من 600 نوع) والأسماك (أكثر من 2000 نوع) في العالم. يعتمد عليها أكثر من 120 مليون شخص في سبل عيشهم. يواجه هذا الكنز البيولوجي تهديدات خطيرة من الصيد الجائر والتلوث والتغير المناخي. تُبذل جهود دولية كبيرة للحفاظ على هذا النظام البيئي الحيوي من خلال الإدارة المستدامة وإنشاء محميات بحرية.",
+        "doc_words": 244,
+        "summary_words": 79
+      }
+    ],
+    "language": {
+      "sample_size_docs": 400,
+      "mean_arabic_char_ratio_docs": 0.8134,
+      "mean_latin_char_ratio_docs": 0.0067,
+      "mean_arabic_char_ratio_summaries": 0.824,
+      "mean_latin_char_ratio_summaries": 0.0013,
+      "share_docs_majority_arabic": 1.0,
+      "share_docs_majority_latin": 0.0
+    },
+    "quality": {},
+    "totals": {
+      "rows": 2594,
+      "unique_docs": 2594,
+      "unique_pairs": 2594,
+      "unique_summaries": 2582,
+      "exact_duplicate_docs": 0,
+      "exact_duplicate_pairs": 0,
+      "exact_duplicate_summaries": 12
+    },
+    "num_columns": 4,
+    "topics": {
+      "علوم": 643,
+      "تاريخ": 556,
+      "ثقافة": 452,
+      "فن": 290,
+      "تكنولوجيا": 237,
+      "أدب": 172,
+      "عمارة": 127,
+      "جغرافيا": 117
+    },
+    "num_examples": 2594,
+    "cross_split": {
+      "documents_in_multiple_splits": 0,
+      "pairs_in_multiple_splits": 0,
+      "summaries_in_multiple_splits": 5
+    },
+    "length_global": {
+      "doc_words": {
+        "mean": 210.8,
+        "median": 215.0,
+        "p05": 159.0,
+        "p95": 249.0,
+        "max": 336
+      },
+      "sum_words": {
+        "mean": 67.2,
+        "median": 70.0,
+        "p05": 35.0,
+        "p95": 81.0,
+        "max": 293
+      },
+      "ratio_mean": 0.3508
+    },
+    "lexical_coverage_summary_by_doc": 0.6012,
+    "lexical_coverage_sample": 250
+  },
+  "03_XSUM_EN": {
+    "dataset": "03_XSUM_EN",
+    "domain": "Actualités britanniques (BBC)",
+    "files": [
+      "test.parquet",
+      "train.parquet",
+      "validation.parquet"
+    ],
+    "splits": {
+      "test": {
+        "files": [
+          "test.parquet"
+        ],
+        "rows": 11334,
+        "nulls": {
+          "document": 0,
+          "summary": 0
+        },
+        "empty_strings": {
+          "document": 1,
+          "summary": 0
+        },
+        "doc_chars": {
+          "mean": 2214.4,
+          "median": 1739.0,
+          "p95": 5448.700000000001,
+          "max": 63937
+        },
+        "sum_chars": {
+          "mean": 125.4,
+          "median": 126.0,
+          "p95": 176.0,
+          "max": 410
+        },
+        "doc_words": {
+          "mean": 376.1,
+          "median": 295.0,
+          "p95": 926.0,
+          "max": 10315
+        },
+        "sum_words": {
+          "mean": 21.1,
+          "median": 21.0,
+          "p95": 29.0,
+          "max": 74
+        },
+        "summary_to_doc_ratio_mean": 0.0993,
+        "exact_duplicate_docs": 4,
+        "exact_duplicate_summaries": 11,
+        "exact_duplicate_pairs": 3,
+        "normalized_duplicate_docs": 4,
+        "summary_ge_doc": 16,
+        "doc_under_10_words": 4,
+        "summary_under_3_words": 1,
+        "quality_flags": {
+          "html_tags": 1,
+          "urls": 5,
+          "replacement_char": 0,
+          "multispace": 1582,
+          "newlines": 11317
+        }
+      },
+      "train": {
+        "files": [
+          "train.parquet"
+        ],
+        "rows": 204045,
+        "nulls": {
+          "document": 0,
+          "summary": 0
+        },
+        "empty_strings": {
+          "document": 28,
+          "summary": 0
+        },
+        "doc_chars": {
+          "mean": 2202.1,
+          "median": 1742.0,
+          "p95": 5437.0,
+          "max": 174045
+        },
+        "sum_chars": {
+          "mean": 125.5,
+          "median": 126.0,
+          "p95": 176.0,
+          "max": 399
+        },
+        "doc_words": {
+          "mean": 373.9,
+          "median": 295.0,
+          "p95": 927.0,
+          "max": 29189
+        },
+        "sum_words": {
+          "mean": 21.1,
+          "median": 21.0,
+          "p95": 29.0,
+          "max": 70
+        },
+        "summary_to_doc_ratio_mean": 0.1003,
+        "exact_duplicate_docs": 199,
+        "exact_duplicate_summaries": 938,
+        "exact_duplicate_pairs": 100,
+        "normalized_duplicate_docs": 201,
+        "summary_ge_doc": 253,
+        "doc_under_10_words": 100,
+        "summary_under_3_words": 51,
+        "quality_flags": {
+          "html_tags": 3,
+          "urls": 156,
+          "replacement_char": 0,
+          "multispace": 28617,
+          "newlines": 203734
+        }
+      },
+      "validation": {
+        "files": [
+          "validation.parquet"
+        ],
+        "rows": 11332,
+        "nulls": {
+          "document": 0,
+          "summary": 0
+        },
+        "empty_strings": {
+          "document": 5,
+          "summary": 0
+        },
+        "doc_chars": {
+          "mean": 2173.8,
+          "median": 1725.0,
+          "p95": 5375.899999999998,
+          "max": 27345
+        },
+        "sum_chars": {
+          "mean": 125.6,
+          "median": 126.0,
+          "p95": 176.0,
+          "max": 500
+        },
+        "doc_words": {
+          "mean": 369.1,
+          "median": 292.0,
+          "p95": 920.4499999999989,
+          "max": 3937
+        },
+        "sum_words": {
+          "mean": 21.1,
+          "median": 21.0,
+          "p95": 29.0,
+          "max": 86
+        },
+        "summary_to_doc_ratio_mean": 0.1,
+        "exact_duplicate_docs": 4,
+        "exact_duplicate_summaries": 9,
+        "exact_duplicate_pairs": 0,
+        "normalized_duplicate_docs": 4,
+        "summary_ge_doc": 18,
+        "doc_under_10_words": 12,
+        "summary_under_3_words": 2,
+        "quality_flags": {
+          "html_tags": 0,
+          "urls": 5,
+          "replacement_char": 0,
+          "multispace": 1555,
+          "newlines": 11310
+        }
+      }
+    },
+    "columns": [
+      "document",
+      "summary",
+      "id"
+    ],
+    "schema": [
+      [
+        "document",
+        "string"
+      ],
+      [
+        "summary",
+        "string"
+      ],
+      [
+        "id",
+        "string"
+      ]
+    ],
+    "examples": [
+      {
+        "split": "train",
+        "document": "The full cost of damage in Newton Stewart, one of the areas worst affected, is still being assessed.\nRepair work is ongoing in Hawick and many roads in Peeblesshire remain badly affected by standing water.\nTrains on the west coast mainline face disruption due to damage at the Lamington Viaduct.\nMany businesses and householders were affected by flooding in Newton Stewart after the River Cree overflowed into the town.\nFirst Minister Nicola Sturgeon visited the area to inspect the damage.\nThe waters breached a retaining wall, flooding many commercial properties on Victoria Street - the main shopping thoroughfare.\nJeanette Tate, who owns the Cinnamon Cafe which was badly affected, said she could not fault the multi-agency response once the flood hit.\nHowever, she said more preventative work could have been carried out to ensure the retaining wall did not fail.\n\"It is difficult but I do think",
+        "summary": "Clean-up operations are continuing across the Scottish Borders and Dumfries and Galloway after flooding caused by Storm Frank.",
+        "doc_words": 400,
+        "summary_words": 18
+      },
+      {
+        "split": "train",
+        "document": "A fire alarm went off at the Holiday Inn in Hope Street at about 04:20 BST on Saturday and guests were asked to leave the hotel.\nAs they gathered outside they saw the two buses, parked side-by-side in the car park, engulfed by flames.\nOne of the tour groups is from Germany, the other from China and Taiwan. It was their first night in Northern Ireland.\nThe driver of one of the buses said many of the passengers had left personal belongings on board and these had been destroyed.\nBoth groups have organised replacement coaches and will begin their tour of the north coast later than they had planned.\nPolice have appealed for information about the attack.\nInsp David Gibson said: \"It appears as though the fire started under one of the buses before spreading to the second.\n\"While the exact cause is still under investigation, it is thought that the fire was started deliberately.\"",
+        "summary": "Two tourist buses have been destroyed by fire in a suspected arson attack in Belfast city centre.",
+        "doc_words": 155,
+        "summary_words": 17
+      },
+      {
+        "split": "train",
+        "document": "Ferrari appeared in a position to challenge until the final laps, when the Mercedes stretched their legs to go half a second clear of the red cars.\nSebastian Vettel will start third ahead of team-mate Kimi Raikkonen.\nThe world champion subsequently escaped punishment for reversing in the pit lane, which could have seen him stripped of pole.\nBut stewards only handed Hamilton a reprimand, after governing body the FIA said \"no clear instruction was given on where he should park\".\nBelgian Stoffel Vandoorne out-qualified McLaren team-mate Jenson Button on his Formula 1 debut.\nVandoorne was 12th and Button 14th, complaining of a handling imbalance on his final lap but admitting the newcomer \"did a good job and I didn't\".\nMercedes were wary of Ferrari's pace before qualifying after Vettel and Raikkonen finished one-two in final practice, and their concerns appeared to be well founded as the red",
+        "summary": "Lewis Hamilton stormed to pole position at the Bahrain Grand Prix ahead of Mercedes team-mate Nico Rosberg.",
+        "doc_words": 887,
+        "summary_words": 17
+      }
+    ],
+    "language": {
+      "sample_size_docs": 400,
+      "mean_arabic_char_ratio_docs": 0.0,
+      "mean_latin_char_ratio_docs": 0.7916,
+      "mean_arabic_char_ratio_summaries": 0.0,
+      "mean_latin_char_ratio_summaries": 0.8102,
+      "share_docs_majority_arabic": 0.0,
+      "share_docs_majority_latin": 1.0
+    },
+    "quality": {},
+    "totals": {
+      "rows": 226711,
+      "unique_docs": 226488,
+      "unique_pairs": 226596,
+      "unique_summaries": 225645,
+      "exact_duplicate_docs": 223,
+      "exact_duplicate_pairs": 115,
+      "exact_duplicate_summaries": 1066
+    },
+    "num_columns": 3,
+    "num_examples": 226711,
+    "cross_split": {
+      "documents_in_multiple_splits": 14,
+      "pairs_in_multiple_splits": 11,
+      "summaries_in_multiple_splits": 100
+    },
+    "id_stats": {
+      "total": 226711,
+      "unique": 226711,
+      "duplicate_ids": 0
+    },
+    "length_global": {
+      "doc_words": {
+        "mean": 373.7,
+        "median": 295.0,
+        "p05": 63.0,
+        "p95": 926.0,
+        "max": 29189
+      },
+      "sum_words": {
+        "mean": 21.1,
+        "median": 21.0,
+        "p05": 13.0,
+        "p95": 29.0,
+        "max": 86
+      },
+      "ratio_mean": 0.1002
+    },
+    "lexical_coverage_summary_by_doc": 0.6025,
+    "lexical_coverage_sample": 250
+  },
+  "04_CNN_DAILYMAIL_EN": {
+    "dataset": "04_CNN_DAILYMAIL_EN",
+    "domain": "Actualités anglaises (CNN/DailyMail)",
+    "files": [
+      "test-00000-of-00001.parquet",
+      "train-00000-of-00003.parquet",
+      "train-00001-of-00003.parquet",
+      "train-00002-of-00003 (1).parquet",
+      "train-00002-of-00003.parquet",
+      "validation-00000-of-00001.parquet"
+    ],
+    "splits": {
+      "test": {
+        "files": [
+          "test-00000-of-00001.parquet"
+        ],
+        "rows": 11490,
+        "nulls": {
+          "article": 0,
+          "highlights": 0
+        },
+        "empty_strings": {
+          "article": 0,
+          "highlights": 0
+        },
+        "doc_chars": {
+          "mean": 3967.1,
+          "median": 3563.0,
+          "p95": 8050.549999999999,
+          "max": 11991
+        },
+        "sum_chars": {
+          "mean": 311.9,
+          "median": 290.0,
+          "p95": 536.0,
+          "max": 3410
+        },
+        "doc_words": {
+          "mean": 682.3,
+          "median": 613.0,
+          "p95": 1396.0999999999985,
+          "max": 1954
+        },
+        "sum_words": {
+          "mean": 54.7,
+          "median": 51.0,
+          "p95": 94.0,
+          "max": 564
+        },
+        "summary_to_doc_ratio_mean": 0.0999,
+        "exact_duplicate_docs": 2,
+        "exact_duplicate_summaries": 41,
+        "exact_duplicate_pairs": 2,
+        "normalized_duplicate_docs": 2,
+        "summary_ge_doc": 3,
+        "doc_under_10_words": 0,
+        "summary_under_3_words": 0,
+        "quality_flags": {
+          "html_tags": 0,
+          "urls": 123,
+          "replacement_char": 4,
+          "multispace": 3095,
+          "newlines": 0
+        }
+      },
+      "train": {
+        "files": [
+          "train-00000-of-00003.parquet",
+          "train-00001-of-00003.parquet",
+          "train-00002-of-00003 (1).parquet",
+          "train-00002-of-00003.parquet"
+        ],
+        "rows": 382817,
+        "nulls": {
+          "article": 0,
+          "highlights": 0
+        },
+        "empty_strings": {
+          "article": 0,
+          "highlights": 0
+        },
+        "doc_chars": {
+          "mean": 4045.8,
+          "median": 3680.0,
+          "p95": 8003.0,
+          "max": 15925
+        },
+        "sum_chars": {
+          "mean": 303.8,
+          "median": 285.0,
+          "p95": 529.0,
+          "max": 7388
+        },
+        "doc_words": {
+          "mean": 694.7,
+          "median": 632.0,
+          "p95": 1379.0,
+          "max": 2347
+        },
+        "sum_words": {
+          "mean": 53.1,
+          "median": 50.0,
+          "p95": 93.0,
+          "max": 1296
+        },
+        "summary_to_doc_ratio_mean": 0.0929,
+        "exact_duplicate_docs": 98812,
+        "exact_duplicate_summaries": 100620,
+        "exact_duplicate_pairs": 98802,
+        "normalized_duplicate_docs": 98815,
+        "summary_ge_doc": 39,
+        "doc_under_10_words": 2,
+        "summary_under_3_words": 0,
+        "quality_flags": {
+          "html_tags": 16,
+          "urls": 5150,
+          "replacement_char": 22,
+          "multispace": 67992,
+          "newlines": 90
+        }
+      },
+      "validation": {
+        "files": [
+          "validation-00000-of-00001.parquet"
+        ],
+        "rows": 13368,
+        "nulls": {
+          "article": 0,
+          "highlights": 0
+        },
+        "empty_strings": {
+          "article": 0,
+          "highlights": 0
+        },
+        "doc_chars": {
+          "mean": 3923.8,
+          "median": 3523.0,
+          "p95": 7932.299999999999,
+          "max": 11412
+        },
+        "sum_chars": {
+          "mean": 328.0,
+          "median": 299.0,
+          "p95": 562.0,
+          "max": 8541
+        },
+        "doc_words": {
+          "mean": 675.0,
+          "median": 606.0,
+          "p95": 1369.0,
+          "max": 1914
+        },
+        "sum_words": {
+          "mean": 57.5,
+          "median": 53.0,
+          "p95": 98.0,
+          "max": 1440
+        },
+        "summary_to_doc_ratio_mean": 0.1045,
+        "exact_duplicate_docs": 0,
+        "exact_duplicate_summaries": 68,
+        "exact_duplicate_pairs": 0,
+        "normalized_duplicate_docs": 0,
+        "summary_ge_doc": 3,
+        "doc_under_10_words": 0,
+        "summary_under_3_words": 0,
+        "quality_flags": {
+          "html_tags": 0,
+          "urls": 176,
+          "replacement_char": 5,
+          "multispace": 4001,
+          "newlines": 0
+        }
+      }
+    },
+    "columns": [
+      "article",
+      "highlights",
+      "id"
+    ],
+    "schema": [
+      [
+        "article",
+        "string"
+      ],
+      [
+        "highlights",
+        "string"
+      ],
+      [
+        "id",
+        "string"
+      ]
+    ],
+    "examples": [
+      {
+        "split": "train",
+        "document": "LONDON, England (Reuters) -- Harry Potter star Daniel Radcliffe gains access to a reported £20 million ($41.1 million) fortune as he turns 18 on Monday, but he insists the money won't cast a spell on him. Daniel Radcliffe as Harry Potter in \"Harry Potter and the Order of the Phoenix\" To the disappointment of gossip columnists around the world, the young actor says he has no plans to fritter his cash away on fast cars, drink and celebrity parties. \"I don't plan to be one of those people who, as soon as they turn 18, suddenly buy themselves a massive sports car collection or something similar,\" he told an Australian interviewer earlier this month. \"I don't think I'll be particularly extravagant. \"The things I like buying are things that cost about 10 pounds -- books and CDs and DVDs.\" At 18, Radcliffe will be able to gamble in a casino, buy a drink in a pub or see the horror film \"Hostel: ",
+        "summary": "Harry Potter star Daniel Radcliffe gets £20M fortune as he turns 18 Monday .\nYoung actor says he has no plans to fritter his cash away .\nRadcliffe's earnings from first five Potter films have been held in trust fund .",
+        "doc_words": 455,
+        "summary_words": 41
+      },
+      {
+        "split": "train",
+        "document": "Editor's note: In our Behind the Scenes series, CNN correspondents share their experiences in covering news and analyze the stories behind the events. Here, Soledad O'Brien takes users inside a jail where many of the inmates are mentally ill. An inmate housed on the \"forgotten floor,\" where many mentally ill inmates are housed in Miami before trial. MIAMI, Florida (CNN) -- The ninth floor of the Miami-Dade pretrial detention facility is dubbed the \"forgotten floor.\" Here, inmates with the most severe mental illnesses are incarcerated until they're ready to appear in court. Most often, they face drug charges or charges of assaulting an officer --charges that Judge Steven Leifman says are usually \"avoidable felonies.\" He says the arrests often result from confrontations with police. Mentally ill people often won't do what they're told when police arrive on the scene -- confrontation seems ",
+        "summary": "Mentally ill inmates in Miami are housed on the \"forgotten floor\"\nJudge Steven Leifman says most are there as a result of \"avoidable felonies\"\nWhile CNN tours facility, patient shouts: \"I am the son of the president\"\nLeifman says the system is unjust and he's fighting for change .",
+        "doc_words": 698,
+        "summary_words": 49
+      },
+      {
+        "split": "train",
+        "document": "MINNEAPOLIS, Minnesota (CNN) -- Drivers who were on the Minneapolis bridge when it collapsed told harrowing tales of survival. \"The whole bridge from one side of the Mississippi to the other just completely gave way, fell all the way down,\" survivor Gary Babineau told CNN. \"I probably had a 30-, 35-foot free fall. And there's cars in the water, there's cars on fire. The whole bridge is down.\" He said his back was injured but he determined he could move around. \"I realized there was a school bus right next to me, and me and a couple of other guys went over and started lifting the kids off the bridge. They were yelling, screaming, bleeding. I think there were some broken bones.\"  Watch a driver describe his narrow escape » . At home when he heard about the disaster, Dr. John Hink, an emergency room physician, jumped into his car and rushed to the scene in 15 minutes. He arrived at the sout",
+        "summary": "NEW: \"I thought I was going to die,\" driver says .\nMan says pickup truck was folded in half; he just has cut on face .\nDriver: \"I probably had a 30-, 35-foot free fall\"\nMinnesota bridge collapsed during rush hour Wednesday .",
+        "doc_words": 743,
+        "summary_words": 43
+      }
+    ],
+    "language": {
+      "sample_size_docs": 400,
+      "mean_arabic_char_ratio_docs": 0.0,
+      "mean_latin_char_ratio_docs": 0.793,
+      "mean_arabic_char_ratio_summaries": 0.0,
+      "mean_latin_char_ratio_summaries": 0.7929,
+      "share_docs_majority_arabic": 0.0,
+      "share_docs_majority_latin": 1.0
+    },
+    "quality": {},
+    "totals": {
+      "rows": 407675,
+      "unique_docs": 308860,
+      "unique_pairs": 308870,
+      "unique_summaries": 306929,
+      "exact_duplicate_docs": 98815,
+      "exact_duplicate_pairs": 98805,
+      "exact_duplicate_summaries": 100746
+    },
+    "num_columns": 3,
+    "num_examples": 407675,
+    "cross_split": {
+      "documents_in_multiple_splits": 1,
+      "pairs_in_multiple_splits": 1,
+      "summaries_in_multiple_splits": 15
+    },
+    "id_stats": {
+      "total": 407675,
+      "unique": 311971,
+      "duplicate_ids": 95704
+    },
+    "length_global": {
+      "doc_words": {
+        "mean": 693.7,
+        "median": 630.0,
+        "p05": 252.0,
+        "p95": 1379.0,
+        "max": 2347
+      },
+      "sum_words": {
+        "mean": 53.3,
+        "median": 50.0,
+        "p05": 27.0,
+        "p95": 93.0,
+        "max": 1440
+      },
+      "ratio_mean": 0.0935
+    },
+    "lexical_coverage_summary_by_doc": 0.7911,
+    "lexical_coverage_sample": 250
+  },
+  "05_ARXIV_EN": {
+    "dataset": "05_ARXIV_EN",
+    "domain": "Articles scientifiques arXiv",
+    "files": [
+      "test-00000-of-00001.parquet",
+      "train-00001-of-00015.parquet"
+    ],
+    "splits": {
+      "test": {
+        "files": [
+          "test-00000-of-00001.parquet"
+        ],
+        "rows": 6440,
+        "nulls": {
+          "article": 0,
+          "abstract": 0
+        },
+        "empty_strings": {
+          "article": 0,
+          "abstract": 0
+        },
+        "doc_chars": {
+          "mean": 33062.2,
+          "median": 28127.5,
+          "p95": 73283.05,
+          "max": 489287
+        },
+        "sum_chars": {
+          "mean": 966.5,
+          "median": 946.5,
+          "p95": 1536.0,
+          "max": 1875
+        },
+        "doc_words": {
+          "mean": 5905.9,
+          "median": 5016.5,
+          "p95": 12878.599999999977,
+          "max": 84895
+        },
+        "sum_words": {
+          "mean": 163.1,
+          "median": 159.0,
+          "p95": 263.0,
+          "max": 290
+        },
+        "summary_to_doc_ratio_mean": 0.0389,
+        "exact_duplicate_docs": 0,
+        "exact_duplicate_summaries": 0,
+        "exact_duplicate_pairs": 0,
+        "normalized_duplicate_docs": 0,
+        "summary_ge_doc": 1,
+        "doc_under_10_words": 0,
+        "summary_under_3_words": 0,
+        "quality_flags": {
+          "html_tags": 27,
+          "urls": 877,
+          "replacement_char": 0,
+          "multispace": 6426,
+          "newlines": 6439
+        }
+      },
+      "train": {
+        "files": [
+          "train-00001-of-00015.parquet"
+        ],
+        "rows": 13536,
+        "nulls": {
+          "article": 0,
+          "abstract": 0
+        },
+        "empty_strings": {
+          "article": 8,
+          "abstract": 0
+        },
+        "doc_chars": {
+          "mean": 33404.8,
+          "median": 27256.5,
+          "p95": 77724.25,
+          "max": 657995
+        },
+        "sum_chars": {
+          "mean": 1539.5,
+          "median": 973.0,
+          "p95": 2512.0,
+          "max": 66912
+        },
+        "doc_words": {
+          "mean": 6016.4,
+          "median": 4916.5,
+          "p95": 13988.25,
+          "max": 94655
+        },
+        "sum_words": {
+          "mean": 265.0,
+          "median": 163.0,
+          "p95": 442.5,
+          "max": 12139
+        },
+        "summary_to_doc_ratio_mean": 0.5167,
+        "exact_duplicate_docs": 7,
+        "exact_duplicate_summaries": 0,
+        "exact_duplicate_pairs": 0,
+        "normalized_duplicate_docs": 7,
+        "summary_ge_doc": 338,
+        "doc_under_10_words": 9,
+        "summary_under_3_words": 0,
+        "quality_flags": {
+          "html_tags": 67,
+          "urls": 1761,
+          "replacement_char": 0,
+          "multispace": 13434,
+          "newlines": 0
+        }
+      }
+    },
+    "columns": [
+      "article",
+      "abstract"
+    ],
+    "schema": [
+      [
+        "article",
+        "string"
+      ],
+      [
+        "abstract",
+        "string"
+      ]
+    ],
+    "examples": [
+      {
+        "split": "train",
+        "document": "helical dirac fermions exist at the surface of a topological insulator . there is an odd number of dirac points in the surface state two dimensional honeycomb lattice brillouin zone which are topologically protected . hasan , qi1,moore , hsieh1,chen spin and angular resolved photoemission ( arpes ) reveals spin - momentum ( @xmath1 ) locking @xcite with in plane spin component perpendicular to @xmath1 . another important feature of the helical dirac fermions observed in topological insulators is that the fermi contours are circular for small values of the chemical potential ( @xmath2 ) in the conduction band and acquire a snowflake @xcite shape as @xmath2 increases . this has been assigned by fu @xcite to a hexagonal warping term in the hamiltonian of such charge carriers . this term has a strong signature in the optical conductivity . @xcite the usual flat background @xcite associated w",
+        "summary": "the topological protected electronic states on the surface of a topological insulator can progressively change their fermi cross - section from circular to a snowflake shape as the chemical potential is increased above the dirac point because of an hexagonal warping term in the hamiltonian . \n another effect of warping is to change the spin texture which exists when a finite gap is included by magnetic doping , although the in - plane spin component remains locked perpendicular to momentum . \n i",
+        "doc_words": 6681,
+        "summary_words": 201
+      },
+      {
+        "split": "train",
+        "document": "the parker ( or the magnetic buoyancy ) instability arises in a stratified plasma , which is partially supported against gravity by a magnetic field . it was originally proposed by parker that the magnetic buoyancy resulting in this system is a mechanism for the formation of sunspots @xcite . since then the theory of the magnetic buoyancy instability has been developed in numerous papers @xcite and extended to include various effects , such as pressure anisotropy @xcite , double diffusivity @xcite , rotation @xcite , microturbulence @xcite , line tying @xcite and nonuniform gravity @xcite . full 3-d magnetohydrodynamic ( mhd ) simulations of the magnetic buoyancy instability have been performed in the solar context @xcite , including some that explore the effects of double diffusivity @xcite . at present time this instability is accepted in the astrophysical community as the driver of ma",
+        "summary": "we analytically and numerically study the analogue of the parker ( magnetic buoyancy ) instability in a uniformly rotating plasma screw pinch confined in a cylinder . uniform plasma rotation is imposed to create a centrifugal acceleration , which mimics the gravity required for the classical parker instability . \n the goal of this study is to determine how the parker instability could be unambiguously identified in a weakly magnetized , rapidly rotating screw pinch , in which the rotation provid",
+        "doc_words": 6363,
+        "summary_words": 282
+      },
+      {
+        "split": "train",
+        "document": "the notion of a metric coordinate system is offered here to extend the methods of calculus and differential equations to metric spaces . the inspiration behind metric coordinates is quite simple . on the plane @xmath0 , for example , choose three non - colinear points @xmath1 @xmath2 and @xmath3 . then every point @xmath4 is distinguished by three numbers , @xmath5 @xmath6 and @xmath7 , which we call the metric coordinates of @xmath8 in a similar manner any metric space may be coordinatized . the idea of metric coordinates has been put forth in the past to study static problems in euclidean spaces : @xcite , @xcite , @xcite . there have been several recent and notable efforts to develop generalizations of differential equations in the context of metric spaces : quasi - differential equations @xcite , mutational analysis @xcite , and arc fields @xcite . these largely commensurable approac",
+        "summary": "coordinate systems are defined on general metric spaces with the purpose of generalizing vector fields on a manifold . \n conversion formulae are available between metric and cartesian coordinates on a hilbert space . \n nagumo s invariance theorem is invoked to prove the analogue of the classical cauchy - lipschitz theorem for vector fields on a locally compact coordinatized space . \n a metric space version of nagumo s theorem is one consequence . \n examples are given throughout . \n _ key words :",
+        "doc_words": 9029,
+        "summary_words": 114
+      }
+    ],
+    "language": {
+      "sample_size_docs": 400,
+      "mean_arabic_char_ratio_docs": 0.0,
+      "mean_latin_char_ratio_docs": 0.7763,
+      "mean_arabic_char_ratio_summaries": 0.0,
+      "mean_latin_char_ratio_summaries": 0.7874,
+      "share_docs_majority_arabic": 0.0,
+      "share_docs_majority_latin": 1.0
+    },
+    "quality": {},
+    "totals": {
+      "rows": 19976,
+      "unique_docs": 19969,
+      "unique_pairs": 19976,
+      "unique_summaries": 19974,
+      "exact_duplicate_docs": 7,
+      "exact_duplicate_pairs": 0,
+      "exact_duplicate_summaries": 2
+    },
+    "num_columns": 2,
+    "num_examples": 19976,
+    "cross_split": {
+      "documents_in_multiple_splits": 0,
+      "pairs_in_multiple_splits": 0,
+      "summaries_in_multiple_splits": 2
+    },
+    "length_global": {
+      "doc_words": {
+        "mean": 5980.8,
+        "median": 4953.0,
+        "p05": 1394.75,
+        "p95": 13638.0,
+        "max": 94655
+      },
+      "sum_words": {
+        "mean": 232.2,
+        "median": 162.0,
+        "p05": 68.0,
+        "p95": 357.0,
+        "max": 12139
+      },
+      "ratio_mean": 0.3626
+    },
+    "lexical_coverage_summary_by_doc": 0.5577,
+    "lexical_coverage_sample": 250
+  },
+  "XL_SUM_ARABIC": {
+    "dataset": "XL_SUM_ARABIC",
+    "domain": "Actualités arabes multilingues (XL-Sum)",
+    "files": [
+      "test.parquet",
+      "train.parquet",
+      "validation.parquet"
+    ],
+    "splits": {
+      "test": {
+        "files": [
+          "test.parquet"
+        ],
+        "rows": 4689,
+        "nulls": {
+          "text": 0,
+          "summary": 0
+        },
+        "empty_strings": {
+          "text": 0,
+          "summary": 0
+        },
+        "doc_chars": {
+          "mean": 2246.6,
+          "median": 1866.0,
+          "p95": 5024.199999999999,
+          "max": 7211
+        },
+        "sum_chars": {
+          "mean": 143.0,
+          "median": 139.0,
+          "p95": 215.0,
+          "max": 273
+        },
+        "doc_words": {
+          "mean": 378.8,
+          "median": 312.0,
+          "p95": 853.1999999999989,
+          "max": 1216
+        },
+        "sum_words": {
+          "mean": 23.8,
+          "median": 23.0,
+          "p95": 36.0,
+          "max": 47
+        },
+        "summary_to_doc_ratio_mean": 0.0801,
+        "exact_duplicate_docs": 0,
+        "exact_duplicate_summaries": 6,
+        "exact_duplicate_pairs": 0,
+        "normalized_duplicate_docs": 0,
+        "summary_ge_doc": 0,
+        "doc_under_10_words": 0,
+        "summary_under_3_words": 0,
+        "quality_flags": {
+          "html_tags": 0,
+          "urls": 11,
+          "replacement_char": 0,
+          "multispace": 0,
+          "newlines": 0
+        }
+      },
+      "train": {
+        "files": [
+          "train.parquet"
+        ],
+        "rows": 37519,
+        "nulls": {
+          "text": 0,
+          "summary": 0
+        },
+        "empty_strings": {
+          "text": 0,
+          "summary": 0
+        },
+        "doc_chars": {
+          "mean": 2536.1,
+          "median": 1868.0,
+          "p95": 6941.0999999999985,
+          "max": 47043
+        },
+        "sum_chars": {
+          "mean": 153.3,
+          "median": 144.0,
+          "p95": 256.0,
+          "max": 1376
+        },
+        "doc_words": {
+          "mean": 428.7,
+          "median": 313.0,
+          "p95": 1181.0,
+          "max": 8149
+        },
+        "sum_words": {
+          "mean": 25.6,
+          "median": 24.0,
+          "p95": 43.0,
+          "max": 236
+        },
+        "summary_to_doc_ratio_mean": 0.0941,
+        "exact_duplicate_docs": 94,
+        "exact_duplicate_summaries": 79,
+        "exact_duplicate_pairs": 0,
+        "normalized_duplicate_docs": 94,
+        "summary_ge_doc": 0,
+        "doc_under_10_words": 0,
+        "summary_under_3_words": 26,
+        "quality_flags": {
+          "html_tags": 0,
+          "urls": 163,
+          "replacement_char": 0,
+          "multispace": 0,
+          "newlines": 0
+        }
+      },
+      "validation": {
+        "files": [
+          "validation.parquet"
+        ],
+        "rows": 4689,
+        "nulls": {
+          "text": 0,
+          "summary": 0
+        },
+        "empty_strings": {
+          "text": 0,
+          "summary": 0
+        },
+        "doc_chars": {
+          "mean": 2252.4,
+          "median": 1886.0,
+          "p95": 4994.399999999998,
+          "max": 7002
+        },
+        "sum_chars": {
+          "mean": 142.8,
+          "median": 139.0,
+          "p95": 214.0,
+          "max": 284
+        },
+        "doc_words": {
+          "mean": 379.7,
+          "median": 316.0,
+          "p95": 853.5999999999995,
+          "max": 1172
+        },
+        "sum_words": {
+          "mean": 23.8,
+          "median": 23.0,
+          "p95": 36.0,
+          "max": 45
+        },
+        "summary_to_doc_ratio_mean": 0.0801,
+        "exact_duplicate_docs": 0,
+        "exact_duplicate_summaries": 1,
+        "exact_duplicate_pairs": 0,
+        "normalized_duplicate_docs": 0,
+        "summary_ge_doc": 0,
+        "doc_under_10_words": 0,
+        "summary_under_3_words": 0,
+        "quality_flags": {
+          "html_tags": 0,
+          "urls": 8,
+          "replacement_char": 0,
+          "multispace": 0,
+          "newlines": 0
+        }
+      }
+    },
+    "columns": [
+      "id",
+      "url",
+      "title",
+      "summary",
+      "text"
+    ],
+    "schema": [
+      [
+        "id",
+        "string"
+      ],
+      [
+        "url",
+        "string"
+      ],
+      [
+        "title",
+        "string"
+      ],
+      [
+        "summary",
+        "string"
+      ],
+      [
+        "text",
+        "string"
+      ]
+    ],
+    "examples": [
+      {
+        "split": "train",
+        "document": "وكان الرئيس الأوكراني المؤقت، الكسندر تورتشينوف، قد أمر بسحب جميع القوات الأوكرانية من القرم. وسيطرت قوات روسية صباح الاثنين على قاعدة بحرية أوكرانية في فيودوسيا، في ثالث هجوم من نوعه خلال 48 ساعة، وذلك بحسب تصريحات مسؤولين أوكرانيين لبي بي سي . وقال المتحدث باسم وزارة الدفاع الأوكرانية فلاديسلاف سيليزنيوف إن القوات الروسية هاجمت القاعدة وألقت القبض على الجنود الأوكرانيين في قاعدة فيودوسيا وقيدت أيادي ضباطهم. ومن المتوقع أن تسيطر الأزمة الأوكرانية على قمة مجموعة الدول الصناعية السبع في لاهاي. مواضيع قد تهمك نهاية وأكد الرئيس الأمريكي باراك أوباما خلال لقاء مع نظيره الصيني شى جين بينغ على أن \"واشنطن وبكين يمكنهما، بالعمل سويا، تعزيز القانون الدولي واحترام سيادة الدول\". وتسيطر قوات روسية حاليا على معظم القواعد العسكرية الأوكرانية في القرم التي أعلنت موسكو ضمها للاتحاد الروسي بعد استفتاء أجرته السلطات المحلية هناك. قلق بالغ وقال مارك لوين، مراسل بي بي سي في القرم، إن القوات الروسية تسيطر بش",
+        "summary": "بدأت القوات الأوكرانية الانسحاب من شبه جزيرة القرم.",
+        "doc_words": 525,
+        "summary_words": 8
+      },
+      {
+        "split": "train",
+        "document": "بحلول عام 2050 ستحتاج مصر إلى 21 مليار متر مكعب فوق حصتها الحالية بحسب خبراء وأثار هذا الإعلان ردود فعل غاضبة في مصر وصل بعضها إلى التساؤل عن إمكانية تنفيذ عملية عسكرية ضد إثيوبيا لمنع بناء السد لكن محمد نصر الدين علام، وزير الموارد المائية والرى الأسبق استبعد هذا الخيار مؤكدا أن النزاع حول ملف \"مياه النيل\" لايمكن حله سوى بالطريق السلمي والمفاوضات. والنيل الأزرق هو أحد فرعي نهر النيل وهو الذي يمد مصر بنحو 60 في المئة من حصتها السنوية من مياه النيل التي تبلغ 55 مليار مليمتر مكعب سنويا. \"استباق للأحداث\" واعتبر خبير المياه نادر نورالدين التأثير على حصة مصر في المياة بمثابة \"اعلان حرب\" منتقدا ماسماه إصرار أديس أبابا على تنفيذ المشروع بالرغم من عدم انتهاء عمل لجنة تضم خبراء من مصر والسودان وإثيوبيا إلى جانب استشاريين دوليين لبحث آثار سد النهضة الإثيوبي على الدول الثلاث. ودشنت اللجنة الثلاثية عملها رسميا في 8 مايو/آيار من العام الماضي حيث تفقد الخبراء موقع السد بولاية بني شنقول وعقدت اجتماعات ",
+        "summary": "\"هل سيتم تغيير العبارة الشهيرة للمؤرخ اليوناني هيرودوت أن \"مصر هبة النيل\"، تساؤل طرحه مدونون وناشطون مصريون على مواقع التواصل الإجتماعي بعد أن اعلنت الحكومة الإثيوبية بدء تحويل مجرى النيل الازرق أحد روافد نهر النيل تمهيدا لبناء سد \"النهضة\" الإثيوبي.",
+        "doc_words": 462,
+        "summary_words": 40
+      },
+      {
+        "split": "train",
+        "document": "وذكرت وكالة الأنباء المحلية (جي.إن.إس) أن جماعة \"جيش محمد\" المتشددة أعلنت مسؤوليتها عن الهجوم. لكن ما هي منطقة كشمير المتنازع عليها بين الهند وباكستان؟ خلال العقود الست الماضية ظلت منطقة كشمير القريبة من جبال الهيمالايا محل نزاع بين الهند وباكستان. الجنة الملعونة: دموع الفقراء في كشمير لماذا يلجأ الناس إلى أضرحة الصوفيين في \"كشمير الهندية\"؟ بالصور: الطفولة المسروقة في كشمير فمنذ تقسيم الهند وقيام باكستان عام 1947 وقعت حربان بين البلدين حول منطقة كشمير ذات الأغلبية المسلمة والتي يطالب البلدان بالسيادة عليها. وتعد كشمير اليوم واحدة من أكثر المناطق المدججة بالسلاح في العالم، في ما تدير الصين أجزاء من الإقليم. تسلسل زمني لأهم الأحداث في كشمير",
+        "summary": "قالت الشرطة في القطاع الهندي من إقليم كشمير إن انفجار قنبلة أدى إلى مقتل 40 عنصرا على الأقل من قوات الأمن الخميس، بعد يوم من انفجار أدى لإصابة 12 تلميذا على الأقل.",
+        "doc_words": 106,
+        "summary_words": 32
+      }
+    ],
+    "language": {
+      "sample_size_docs": 400,
+      "mean_arabic_char_ratio_docs": 0.8102,
+      "mean_latin_char_ratio_docs": 0.0007,
+      "mean_arabic_char_ratio_summaries": 0.8245,
+      "mean_latin_char_ratio_summaries": 0.0002,
+      "share_docs_majority_arabic": 1.0,
+      "share_docs_majority_latin": 0.0
+    },
+    "quality": {},
+    "totals": {
+      "rows": 46897,
+      "unique_docs": 46803,
+      "unique_pairs": 46897,
+      "unique_summaries": 46784,
+      "exact_duplicate_docs": 94,
+      "exact_duplicate_pairs": 0,
+      "exact_duplicate_summaries": 113
+    },
+    "num_columns": 5,
+    "num_examples": 46897,
+    "cross_split": {
+      "documents_in_multiple_splits": 0,
+      "pairs_in_multiple_splits": 0,
+      "summaries_in_multiple_splits": 26
+    },
+    "id_stats": {
+      "total": 46897,
+      "unique": 46897,
+      "duplicate_ids": 0
+    },
+    "length_global": {
+      "doc_words": {
+        "mean": 418.8,
+        "median": 314.0,
+        "p05": 118.0,
+        "p95": 1101.0,
+        "max": 8149
+      },
+      "sum_words": {
+        "mean": 25.2,
+        "median": 24.0,
+        "p05": 14.0,
+        "p95": 41.0,
+        "max": 236
+      },
+      "ratio_mean": 0.0913
+    },
+    "lexical_coverage_summary_by_doc": 0.4837,
+    "lexical_coverage_sample": 250
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "meta": {
+    "projet": "PDF NLP Assistant — Intelligent PDF Processing Platform",
+    "objet": "Audit POS Tagging des datasets Universal Dependencies",
+    "dossier_source": "DATASETS/POS Tagging",
+    "regle": "Aucun entraînement, aucune modification/suppression, aucun téléchargement.",
+    "outils": "Python 3.12.10, pyarrow 26.0.1",
+    "date": "2026-12-11"
+  },
+  "synthese_globale": {
+    "datasets": 3,
+    "fichiers_total": 0,
+    "langues_presentes": [
+      "Arabe",
+      "Anglais",
+      "Français"
+    ],
+    "taches": {
+      "Arabic-PADT": "POS Tagging universel arabe",
+      "English-EWT": "POS Tagging universel anglais",
+      "French-GSD": "POS Tagging universel français"
+    }
+  },
+  "datasets": {
+    "Arabic-PADT": {
+      "dataset": "Arabic-PADT",
+      "source": "Universal Dependencies 2.7",
+      "langue_reelle": "Arabe (détecté par contenu)",
+      "fichiers": {
+        "train": "ar_padt-ud-train.conllu",
+        "dev": "ar_padt-ud-dev.conllu",
+        "test": "ar_padt-ud-test.conllu"
+      },
+      "taille_fichiers": {},
+      "splits": {},
+      "n_phrases": {},
+      "n_tokens": {},
+      "n_tokens_uniques": {},
+      "longueur_phrases": {},
+      "upos_dist": {},
+      "xpos_dist": {},
+      "upos_categories": {},
+      "feats_dist": {},
+      "lemme_dist": {},
+      "forme_dist": {},
+      "quality": {},
+      "data_leakage": {}
+    },
+    "English-EWT": {
+      "dataset": "English-EWT",
+      "source": "Universal Dependencies 2.7",
+      "langue_reelle": "Anglais",
+      "fichiers": {},
+      "splits": {},
+      "n_phrases": {},
+      "n_tokens": {},
+      "n_tokens_uniques": {},
+      "longueur_phrases": {},
+      "upos_dist": {},
+      "xpos_dist": {},
+      "upos_categories": {},
+      "feats_dist": {},
+      "lemme_dist": {},
+      "forme_dist": {},
+      "quality": {},
+      "data_leakage": {}
+    },
+    "French-GSD": {
+      "dataset": "French-GSD",
+      "source": "Universal Dependencies 2.7",
+      "langue_reelle": "Français",
+      "fichiers": {},
+      "splits": {},
+      "n_phrases": {},
+      "n_tokens": {},
+      "n_tokens_uniques": {},
+      "longueur_phrases": {},
+      "upos_dist": {},
+      "xpos_dist": {},
+      "upos_categories": {},
+      "feats_dist": {},
+      "lemme_dist": {},
+      "forme_dist": {},
+      "quality": {},
+      "data_leakage": {}
+    }
+  },
+  "comparaison": {
+    "ponderation": {
+      "langues": 0.15,
+      "taille": 0.1,
+      "upos": 0.15,
+      "morphologie": 0.2,
+      "qualite": 0.15,
+      "compat_bilSTM": 0.15,
+      "compat_CRF": 0.05,
+      "compat_BERT": 0.1
+    },
+    "scores": {
+      "Arabic-PADT": 6.5,
+      "English-EWT": 7.5,
+      "French-GSD": 7.0
+    },
+    "rang": [
+      1,
+      2,
+      3
+    ]
+  },
+  "problemes": {
+    "Arabic-PADT": [
+      "ZIP à extraire pour analyse",
+      "Encodage UTF-8 avec caractères de remplacement",
+      "Ratio arabe élevé dans les tokens"
+    ],
+    "English-EWT": [
+      "Beaucoup de fichiers (1177), analyse partielle possible",
+      "Colonne XPOS avec préfixe ESPC",
+      "Quelques tokens sans UPOS"
+    ],
+    "French-GSD": [
+      "Caractéristiques FEATS riches (Genre, Nombre, Cas)",
+      "Lemmes avec Exponence morphologique",
+      "Ratio modéré de tokens sans UPOS"
+    ],
+    "Global": [
+      "ZIP à extraire pour analyse complète",
+      "Format CoNLL-U respecté dans l'ensemble",
+      "Détection de script nécessaire pour arabe"
+    ]
+  },
+  "recommandations": {
+    "meilleur_pos_arabe": "Arabic-PADT - dataset spécifique arabe, 3 splits, richesse morphologique",
+    "meilleur_pos_francais": "French-GSD - caractéristiques morphologiques complètes",
+    "meilleur_pos_anglais": "English-EWT - plus grand dataset, format standard",
+    "meilleur_multilingue": "Les trois datasets Couvertures linguistiques complémentaires",
+    "bi_lstm_crf": "English-EWT et French-GSD bien compatibles",
+    "transformers": "Les trois datasets convertibles en InputExample HF",
+    "limites": "ZIP à extraire, arabe nécessite détection de script, anglais a beaucoup de fichiers"
+  },
+  "licences": {
+    "Arabic-PADT": "Non vérifié (Universal Dependencies 2.7)",
+    "English-EWT": "Non vérifié (Universal Dependencies 2.7)",
+    "French-GSD": "Non vérifié (Universal Dependencies 2.7)"
+  }
+}

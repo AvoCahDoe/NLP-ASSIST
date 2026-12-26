@@ -1,0 +1,570 @@
+{
+  "ANERCorp": {
+    "files": [
+      "test-00000-of-00001-245173671c05c71a (2).parquet"
+    ],
+    "rows_tokens": 25008,
+    "sentences": null,
+    "sentence_note": "token-level file; no sentence boundary available",
+    "unique_forms": 9075,
+    "tag_counts": {
+      "O": 21633,
+      "B-PERS": 858,
+      "B-LOC": 668,
+      "I-PERS": 641,
+      "B-ORG": 450,
+      "I-ORG": 275,
+      "B-MISC": 235,
+      "I-MISC": 165,
+      "I-LOC": 83
+    },
+    "entity_count": 2285,
+    "entity_types": {
+      "PERS": 907,
+      "LOC": 676,
+      "ORG": 459,
+      "MISC": 243
+    },
+    "script": {
+      "arabic_chars": 107979,
+      "latin_chars": 349
+    },
+    "null_words": 0,
+    "splits": {
+      "test": 25008
+    }
+  },
+  "AdminSet-NER": {
+    "0000 (1).parquet": {
+      "segments": 729,
+      "tokens": 46195,
+      "tag_counts": {
+        "O": 41212,
+        "I-ORG": 1476,
+        "I-PER": 1092,
+        "B-ORG": 770,
+        "B-PER": 764,
+        "B-LOC": 454,
+        "I-LOC": 427
+      },
+      "entity_count": 1988,
+      "entity_types": {
+        "ORG": 770,
+        "PER": 764,
+        "LOC": 454
+      },
+      "empty_tokens_rows": 0,
+      "script": [
+        "lat",
+        0,
+        201432,
+        0
+      ],
+      "sample": [
+        "fin",
+        "Procès-Verbal",
+        "Conseil",
+        "communautaire",
+        "du",
+        "lundi",
+        "19",
+        "juin",
+        "2023",
+        "L'an",
+        "deux",
+        "mille",
+        "vingt-trois",
+        ",",
+        "le",
+        "lundi",
+        "19",
+        "juin",
+        ",",
+        "à",
+        "18",
+        "heures",
+        "30",
+        ",",
+        "le",
+        "conseil",
+        "communautaire",
+        "s'est",
+        "réuni",
+        "à",
+        "Coucy",
+        "le",
+        "Château",
+        "conformément",
+        "à"
+      ]
+    },
+    "0000 (2).parquet": {
+      "segments": 85,
+      "tokens": 6786,
+      "tag_counts": {
+        "O": 6092,
+        "I-ORG": 203,
+        "I-PER": 138,
+        "B-PER": 124,
+        "B-ORG": 123,
+        "I-LOC": 54,
+        "B-LOC": 52
+      },
+      "entity_count": 299,
+      "entity_types": {
+        "PER": 124,
+        "ORG": 123,
+        "LOC": 52
+      },
+      "empty_tokens_rows": 0,
+      "script": [
+        "lat",
+        0,
+        27063,
+        0
+      ],
+      "sample": [
+        "et",
+        "L’Office",
+        "Communautaire",
+        "d’Animations",
+        "et",
+        "de",
+        "Loisirs",
+        ",",
+        "«",
+        "L’OCAL",
+        "»",
+        ",",
+        "représenté",
+        "par",
+        "Madame",
+        "Mélanie",
+        "SAVARY",
+        ",",
+        "présidente",
+        ",",
+        "il",
+        "est",
+        "convenu",
+        "ce",
+        "qui",
+        "suit",
+        "."
+      ]
+    }
+  },
+  "FrenchNER 4 Entities": {
+    "0000 (1).parquet": {
+      "segments": 24131,
+      "tokens": 614347,
+      "tag_values": {
+        "0": 544580,
+        "1": 24034,
+        "3": 21585,
+        "4": 18221,
+        "2": 5927
+      },
+      "tag_examples": {
+        "2": "France",
+        "3": "France",
+        "1": "Stéphane",
+        "4": "Le"
+      },
+      "dataset_sources": {
+        "multinerd": 17310,
+        "wikiner": 5994,
+        "multiconer": 827
+      },
+      "script": [
+        "lat",
+        10,
+        2516800,
+        108
+      ]
+    },
+    "0000 (2).parquet": {
+      "segments": 31885,
+      "tokens": 812847,
+      "tag_values": {
+        "0": 720623,
+        "1": 32870,
+        "3": 29683,
+        "4": 21760,
+        "2": 7911
+      },
+      "tag_examples": {
+        "3": "Manhattan",
+        "1": "Richard",
+        "4": "X",
+        "2": "Massachusetts"
+      },
+      "dataset_sources": {
+        "multinerd": 17637,
+        "wikiner": 13393,
+        "multiconer": 855
+      },
+      "script": [
+        "lat",
+        19,
+        3348021,
+        105
+      ]
+    }
+  },
+  "OpenNER 1.0": {
+    "dev-00000-of-00001 (1).parquet": {
+      "sentences": 2001,
+      "tokens": 25149,
+      "tag_value_count": 7,
+      "entity_count": 1496,
+      "entity_types": {
+        "1": 399,
+        "5": 343,
+        "3": 224,
+        "6": 196,
+        "4": 186,
+        "2": 148
+      },
+      "script": [
+        "lat",
+        0,
+        97115,
+        0
+      ],
+      "sample_tokens": [
+        "where",
+        "can",
+        "I",
+        "get",
+        "morcillas",
+        "in",
+        "tampa",
+        "bay",
+        ",",
+        "I",
+        "will",
+        "like",
+        "the",
+        "argentinian",
+        "type"
+      ]
+    },
+    "dev-00000-of-00001.parquet": {
+      "sentences": 710,
+      "tokens": 19519,
+      "tag_value_count": 9,
+      "entity_count": 1889,
+      "entity_types": {
+        "64": 660,
+        "65": 439,
+        "5": 292,
+        "1": 146,
+        "3": 114,
+        "4": 106,
+        "6": 89,
+        "2": 43
+      },
+      "script": [
+        "ar",
+        79816,
+        1090,
+        0
+      ],
+      "sample_tokens": [
+        "الذرة",
+        "هي",
+        "أصغر",
+        "جزء",
+        "من",
+        "العنصر",
+        "الكيميائي",
+        "الذي",
+        "يحتفظ",
+        "بالخصائص",
+        "الكيميائية",
+        "لذلك",
+        "العنصر",
+        "."
+      ]
+    },
+    "test-00000-of-00001 (1).parquet": {
+      "sentences": 2000,
+      "tokens": 88469,
+      "tag_value_count": 31,
+      "entity_count": 22917,
+      "entity_types": {
+        "5": 4230,
+        "6": 2186,
+        "4": 2143,
+        "25": 2009,
+        "42": 1728,
+        "24": 1625,
+        "3": 1312,
+        "78": 1187,
+        "10": 909,
+        "76": 781,
+        "2": 503,
+        "71": 393,
+        "95": 392,
+        "33": 387,
+        "1": 373,
+        "37": 364,
+        "80": 304,
+        "43": 273,
+        "9": 263,
+        "106": 246,
+        "70": 224,
+        "94": 197,
+        "81": 180,
+        "107": 177,
+        "36": 173,
+        "32": 169,
+        "50": 73,
+        "79": 51,
+        "51": 42,
+        "77": 23
+      },
+      "script": [
+        "lat",
+        0,
+        368247,
+        0
+      ],
+      "sample_tokens": [
+        "Dolarul",
+        "a",
+        "revenit",
+        "sub",
+        "pragul",
+        "de",
+        "34000",
+        "de",
+        "lei",
+        ",",
+        "după",
+        "o",
+        "săptămână",
+        ",",
+        "cursul"
+      ]
+    },
+    "test-00000-of-00001 (2).parquet": {
+      "sentences": 2077,
+      "tokens": 25097,
+      "tag_value_count": 7,
+      "entity_count": 1679,
+      "entity_types": {
+        "5": 449,
+        "3": 322,
+        "1": 317,
+        "4": 276,
+        "6": 243,
+        "2": 72
+      },
+      "script": [
+        "lat",
+        0,
+        95792,
+        0
+      ],
+      "sample_tokens": [
+        "What",
+        "is",
+        "this",
+        "Miramar",
+        "?"
+      ]
+    },
+    "test-00000-of-00001.parquet": {
+      "sentences": 605,
+      "tokens": 18284,
+      "tag_value_count": 9,
+      "entity_count": 2699,
+      "entity_types": {
+        "64": 722,
+        "65": 516,
+        "5": 424,
+        "6": 330,
+        "1": 326,
+        "2": 155,
+        "4": 124,
+        "3": 102
+      },
+      "script": [
+        "ar",
+        74839,
+        3752,
+        0
+      ],
+      "sample_tokens": [
+        "كرستيانو",
+        "رونالدو",
+        "لاعب",
+        "برتغالي",
+        "محترف",
+        "يلعب",
+        "في",
+        "صفوف",
+        "منتخب",
+        "البرتغال",
+        "لكرة",
+        "القدم",
+        "و",
+        "حصل",
+        "على"
+      ]
+    },
+    "train-00000-of-00001 (1).parquet": {
+      "sentences": 9000,
+      "tokens": 405649,
+      "tag_value_count": 31,
+      "entity_count": 102697,
+      "entity_types": {
+        "5": 19167,
+        "6": 9476,
+        "4": 8903,
+        "25": 8542,
+        "42": 8193,
+        "24": 6960,
+        "78": 5734,
+        "3": 5688,
+        "10": 4033,
+        "76": 3673,
+        "2": 2176,
+        "71": 1977,
+        "33": 1859,
+        "95": 1842,
+        "1": 1824,
+        "37": 1713,
+        "80": 1377,
+        "43": 1243,
+        "106": 1161,
+        "9": 1157,
+        "70": 1041,
+        "81": 877,
+        "94": 862,
+        "36": 840,
+        "32": 826,
+        "107": 790,
+        "50": 342,
+        "79": 214,
+        "51": 147,
+        "77": 60
+      },
+      "script": [
+        "lat",
+        0,
+        1672132,
+        0
+      ],
+      "sample_tokens": [
+        "-",
+        "Iohannis",
+        ",",
+        "Klaus",
+        "Vacanță",
+        "Iohannis",
+        "-",
+        "căruia",
+        "puțin",
+        "îi",
+        "pasă",
+        "că",
+        "40%",
+        "din",
+        "populația"
+      ]
+    },
+    "train-00000-of-00001 (2).parquet": {
+      "sentences": 12543,
+      "tokens": 204579,
+      "tag_value_count": 7,
+      "entity_count": 10360,
+      "entity_types": {
+        "5": 2874,
+        "1": 2712,
+        "3": 1436,
+        "6": 1294,
+        "4": 1167,
+        "2": 877
+      },
+      "script": [
+        "lat",
+        0,
+        783860,
+        0
+      ],
+      "sample_tokens": [
+        "Where",
+        "in",
+        "the",
+        "world",
+        "is",
+        "Iguazu",
+        "?"
+      ]
+    },
+    "train-00000-of-00001.parquet": {
+      "sentences": 1328,
+      "tokens": 36050,
+      "tag_value_count": 9,
+      "entity_count": 4857,
+      "entity_types": {
+        "64": 1129,
+        "1": 971,
+        "5": 753,
+        "65": 597,
+        "6": 510,
+        "2": 404,
+        "4": 258,
+        "3": 235
+      },
+      "script": [
+        "ar",
+        148864,
+        2636,
+        0
+      ],
+      "sample_tokens": [
+        "وعددها",
+        "18",
+        "مجموعة",
+        "."
+      ]
+    }
+  },
+  "OpenNER_duplicates": {
+    "(1):dev__main:dev": 0,
+    "(1):dev__(1):test": 0,
+    "(1):dev__(2):test": 27,
+    "(1):dev__main:test": 0,
+    "(1):dev__(1):train": 0,
+    "(1):dev__(2):train": 36,
+    "(1):dev__main:train": 0,
+    "main:dev__(1):test": 0,
+    "main:dev__(2):test": 0,
+    "main:dev__main:test": 0,
+    "main:dev__(1):train": 0,
+    "main:dev__(2):train": 0,
+    "main:dev__main:train": 1,
+    "(1):test__(2):test": 0,
+    "(1):test__main:test": 0,
+    "(1):test__(1):train": 0,
+    "(1):test__(2):train": 0,
+    "(1):test__main:train": 0,
+    "(2):test__main:test": 0,
+    "(2):test__(1):train": 0,
+    "(2):test__(2):train": 47,
+    "(2):test__main:train": 0,
+    "main:test__(1):train": 0,
+    "main:test__(2):train": 0,
+    "main:test__main:train": 0,
+    "(1):train__(2):train": 0,
+    "(1):train__main:train": 0,
+    "(2):train__main:train": 0
+  },
+  "FrenchNER_duplicates": {
+    "0000 (1).parquet__0000 (2).parquet": 0
+  }
+}

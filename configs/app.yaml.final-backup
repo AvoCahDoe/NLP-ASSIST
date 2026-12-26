@@ -1,0 +1,127 @@
+# PDF NLP Assistant - configuration applicative
+# Toute valeur peut etre surchargee par une variable d'environnement PDFNLP_*
+# Les chemins relatifs sont resolus depuis la racine du projet.
+
+app_name: "PDF NLP Assistant"
+version: "0.1.0"
+environment: "development"     # development | test | production
+debug: false
+config_version: "1.0"
+
+storage:
+  root: "storage"
+  uploads: "storage/uploads"
+  processed: "storage/processed"
+  results: "storage/results"
+  cache: "storage/cache"
+  temp: "storage/temp"
+
+logging:
+  level: "INFO"                # DEBUG | INFO | WARNING | ERROR
+  dir: "logs"
+  max_bytes: 10485760          # 10 MB
+  backup_count: 5
+  console: true
+
+limits:
+  max_upload_size_mb: 50
+  max_pages: 500
+  task_timeout_seconds: 300
+
+resources:
+  ram_safety_margin_gb: 3.0
+  max_heavy_models: 1
+  max_light_models: 4
+  heavy_model_threshold_mb: 300
+  idle_unload_seconds: 600
+  allow_cuda: true
+  force_cpu: false
+
+licenses:
+  mode: "ACADEMIC"             # ACADEMIC | NON_COMMERCIAL | COMMERCIAL
+  fail_closed: true
+
+models:
+  registry_file: "configs/models.yaml"
+  task_graph_file: "configs/tasks.yaml"
+  weights_dir: "storage/models"
+  load_policy: "lazy"          # lazy | eager (eager interdit sur cette machine)
+
+api:
+  host: "127.0.0.1"
+  port: 8000
+  cors_origins:
+    - "http://127.0.0.1:8501"
+    - "http://localhost:8501"
+
+ui:
+  api_base_url: "http://127.0.0.1:8000"
+  request_timeout_seconds: 2.0
+
+# Limites PDF/OCR/layout (phase 06.2). Traitement page par page, CPU uniquement.
+pdf:
+  tesseract_executable: 'C:\Program Files\Tesseract-OCR\tesseract.exe'
+  tessdata_dir: 'C:\Program Files\Tesseract-OCR\tessdata'
+  default_ocr_dpi: 300
+  max_ocr_dpi: 400
+  max_image_pixels: 40000000
+  min_native_chars: 25
+  scanned_max_chars: 20
+  max_ocr_pages_per_run: 100
+  ocr_timeout_seconds: 120
+  page_batch_size: 4
+  temp_retention_hours: 24
+  max_tables_per_page: 20
+  max_table_rows: 500
+  max_table_columns: 50
+  max_words_per_page: 20000
+  max_layout_elements_per_page: 5000
+  enable_docling: false          # adaptateur optionnel, aucun poids telecharge
+  allow_encrypted: false         # un PDF chiffre est refuse par defaut
+
+# Limites et options linguistiques (phase 06.3). CPU uniquement, chargement paresseux.
+# Aucun poids ni corpus n'est telecharge automatiquement par ces valeurs.
+linguistic:
+  max_text_chars: 50000
+  max_tokens: 12000
+  max_sentences: 2000
+  max_paragraphs: 500
+  min_language_chars: 20
+  hmm_pos_train_sentences: 800
+  hmm_pos_eval_sentences: 300
+  hmm_ner_train_rows: 700
+  hmm_ner_eval_rows: 85
+  enable_hmm_pos: true
+  enable_hmm_ner_academic: true
+  enable_spacy_demos: true
+  arabic_remove_diacritics: true
+  arabic_normalize_alef: true
+  arabic_normalize_ya: true
+  arabic_normalize_ta_marbuta: false
+  arabic_normalize_hamza: false
+  remove_stopwords_default: false
+  ud_models_dir: "storage/models/ud"
+  ner_weights_dir: "storage/models/ner"
+  constituency_weights_dir: "storage/models/benepar"
+  ner_datasets_dir: "DATASETS/NER"
+  ud_datasets_dir: "DATASETS/parsing"
+
+# Local generation limits: no automatic model downloads.
+generation:
+  max_summarization_chars: 300000
+  summary_chunk_sentences: 80
+  summary_max_sentences: 100
+  max_translation_chars: 200000
+  translation_chunk_chars: 1500
+  translation_batch_size: 4
+  translation_max_chunks: 500
+
+# Speech upload and CPU inference bounds; no model download is triggered.
+speech:
+  max_audio_upload_mb: 50
+  max_audio_duration_seconds: 1800
+  min_sample_rate_hz: 8000
+  max_sample_rate_hz: 192000
+  max_audio_channels: 2
+  cpu_threads: 4
+  allowed_formats: ["wav", "mp3", "flac", "m4a"]

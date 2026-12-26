@@ -1,0 +1,1033 @@
+models:
+- architecture: null
+  availability: not_applicable
+  binary_name: null
+  commercial_use: true
+  device:
+  - CPU
+  display_name: pypdf
+  id: pypdf
+  import_name: pypdf
+  kind: LIBRARY
+  languages: []
+  license: MIT
+  license_status: VERIFIED
+  tasks:
+  - PDF_EXTRACTION
+  memory_est_mb: null
+  size_mb: null
+  notes: Extraction de PDF natifs.
+  params: null
+  params_verified: false
+  provider: pypdf community
+  role: PRODUCTION
+  source: PyPI
+- architecture: Transformer encodeur-decodeur
+  availability: available
+  binary_name: null
+  commercial_use: true
+  device:
+  - CPU
+  display_name: facebook/m2m100_418M
+  id: m2m100-418m
+  import_name: null
+  kind: MODEL
+  languages:
+  - ar
+  - fr
+  - en
+  license: MIT
+  license_status: VERIFIED
+  tasks:
+  - TRANSLATION
+  memory_est_mb: 3000.0
+  size_mb: 1936.0
+  notes: Licence MIT verifiee sur la carte officielle; poids complets sous storage/models/phase2/m2m100-418m, revision 55c2e61bbf05dfb8d7abccdc3fae6fc8512fd636.
+  params: 418000000
+  params_verified: true
+  provider: Meta AI
+  role: PRODUCTION
+  source: Hugging Face
+- architecture: null
+  availability: not_applicable
+  binary_name: null
+  commercial_use: null
+  device:
+  - CPU
+  display_name: pdfplumber
+  id: pdfplumber
+  import_name: pdfplumber
+  kind: LIBRARY
+  languages: []
+  license: Non verifie
+  license_status: NOT_VERIFIED
+  memory_est_mb: null
+  notes: Mots, bbox et tables. Licence non verifiee.
+  params: null
+  params_verified: false
+  provider: pdfplumber community
+  role: PRODUCTION
+  size_mb: null
+  source: PyPI
+  tasks:
+  - PDF_EXTRACTION
+- architecture: null
+  availability: not_applicable
+  binary_name: null
+  commercial_use: false
+  device:
+  - CPU
+  display_name: PyMuPDF
+  id: pymupdf
+  import_name: fitz
+  kind: LIBRARY
+  languages: []
+  license: AGPL-3.0 ou commercial
+  license_status: VERIFIED
+  memory_est_mb: null
+  notes: 'Copyleft fort: exclu par defaut. Alternative rapide si AGPL accepte.'
+  params: null
+  params_verified: false
+  provider: Artifex
+  role: ACADEMIC
+  size_mb: null
+  source: PyPI
+  tasks:
+  - PDF_EXTRACTION
+- architecture: LSTM OCR
+  availability: not_downloaded
+  binary_name: tesseract
+  commercial_use: true
+  device:
+  - CPU
+  display_name: Tesseract 5
+  id: tesseract
+  import_name: pytesseract
+  kind: BINARY
+  languages:
+  - ar
+  - fr
+  - en
+  license: Apache-2.0
+  license_status: VERIFIED
+  memory_est_mb: null
+  notes: 'Packs ara/fra/eng: existence verifiee, qualite NON mesuree.'
+  params: null
+  params_verified: false
+  provider: Google / OSS
+  role: PRODUCTION
+  size_mb: null
+  source: tesseract-ocr
+  tasks:
+  - OCR
+- architecture: Det + reconnaisseur
+  availability: not_applicable
+  binary_name: null
+  commercial_use: true
+  device:
+  - CPU
+  - CUDA
+  display_name: PaddleOCR
+  id: paddleocr
+  import_name: paddleocr
+  kind: LIBRARY
+  languages:
+  - ar
+  - fr
+  - en
+  license: Apache-2.0
+  license_status: VERIFIED
+  memory_est_mb: null
+  notes: Support arabe partiellement verifie. Second recours.
+  params: null
+  params_verified: false
+  provider: Baidu
+  role: ACADEMIC
+  size_mb: null
+  source: PyPI
+  tasks:
+  - OCR
+- architecture: Pipeline layout + tables
+  availability: not_applicable
+  binary_name: null
+  commercial_use: true
+  device:
+  - CPU
+  - CUDA
+  display_name: Docling
+  id: docling
+  import_name: docling
+  kind: LIBRARY
+  languages:
+  - en
+  - fr
+  license: MIT (code)
+  license_status: VERIFIED
+  memory_est_mb: null
+  notes: Licence des POIDS de layout NON verifiee. Support arabe non valide.
+  params: null
+  params_verified: false
+  provider: IBM
+  role: PRODUCTION
+  size_mb: null
+  source: PyPI
+  tasks:
+  - PDF_LAYOUT
+- architecture: DETR
+  availability: available
+  binary_name: null
+  commercial_use: true
+  device:
+  - CPU
+  - CUDA
+  display_name: Table Transformer
+  id: table-transformer
+  import_name: null
+  kind: MODEL
+  languages:
+  - en
+  license: MIT
+  license_status: VERIFIED
+  memory_est_mb: 400.0
+  notes: Detection de regions de tableaux; licence MIT et revision officielle 2357cbe2b5a5d1c03e54f32764f06058933b65ab, poids locaux sous storage/models/phase2/table-transformer.
+  params: 28800000
+  params_verified: true
+  provider: Microsoft
+  role: PRODUCTION
+  size_mb: 115.0
+  source: Hugging Face
+  tasks:
+  - PDF_LAYOUT
+- architecture: LayoutLM v3
+  availability: not_downloaded
+  binary_name: null
+  commercial_use: false
+  device:
+  - CPU
+  - CUDA
+  display_name: LayoutLMv3
+  id: layoutlmv3
+  import_name: null
+  kind: MODEL
+  languages:
+  - en
+  license: CC-BY-NC-SA-4.0
+  license_status: VERIFIED
+  memory_est_mb: 1200.0
+  notes: Non commercial + ShareAlike. Entrainement layout local impossible (pas d'annotations).
+  params: null
+  params_verified: false
+  provider: Microsoft
+  role: ACADEMIC
+  size_mb: null
+  source: Hugging Face
+  tasks:
+  - PDF_LAYOUT
+- architecture: XLM-R encoder
+  availability: available
+  binary_name: null
+  commercial_use: true
+  device:
+  - CPU
+  - CUDA
+  display_name: BGE-M3
+  id: bge-m3
+  import_name: null
+  kind: MODEL
+  languages:
+  - ar
+  - fr
+  - en
+  license: MIT
+  license_status: VERIFIED
+  memory_est_mb: 3000.0
+  notes: Poids officiels verifies (revision 5617a9f61b028005a4858fdac845db406aefb181), sous storage/models/phase2/bge-m3. MIT; inférence CPU validee, 1024 dimensions.
+  params: 569000000
+  params_verified: true
+  provider: BAAI
+  role: PRODUCTION
+  size_mb: 2276.0
+  source: Hugging Face
+  tasks:
+  - EMBEDDINGS
+- architecture: MiniLM
+  availability: not_downloaded
+  binary_name: null
+  commercial_use: true
+  device:
+  - CPU
+  display_name: paraphrase-multilingual-MiniLM-L12-v2
+  id: minilm-multilingual
+  import_name: null
+  kind: MODEL
+  languages:
+  - ar
+  - fr
+  - en
+  license: Apache-2.0
+  license_status: VERIFIED
+  memory_est_mb: 620.0
+  notes: 384 dims. Modele CPU par defaut.
+  params: 118000000
+  params_verified: true
+  provider: SBERT
+  role: PRODUCTION
+  size_mb: 471.0
+  source: Hugging Face
+  tasks:
+  - EMBEDDINGS
+- architecture: XLM-R large
+  availability: available
+  binary_name: null
+  commercial_use: true
+  device:
+  - CPU
+  - CUDA
+  display_name: multilingual-e5-large
+  id: e5-large
+  import_name: null
+  kind: MODEL
+  languages:
+  - ar
+  - fr
+  - en
+  license: MIT
+  license_status: VERIFIED
+  memory_est_mb: 3000.0
+  notes: Poids officiels verifies (revision 3d7cfbdacd47fdda877c5cd8a79fbcc4f2a574f3), sous storage/models/phase2/e5-large. MIT; inférence CPU validee, 1024 dimensions.
+  params: 560000000
+  params_verified: true
+  provider: Microsoft
+  role: ACADEMIC
+  size_mb: 2240.0
+  source: Hugging Face
+  tasks:
+  - EMBEDDINGS
+- architecture: BERT dual encoder
+  availability: available
+  binary_name: null
+  commercial_use: true
+  device:
+  - CPU
+  - CUDA
+  display_name: LaBSE
+  id: labse
+  import_name: null
+  kind: MODEL
+  languages:
+  - ar
+  - fr
+  - en
+  license: Apache-2.0
+  license_status: VERIFIED
+  memory_est_mb: 1800.0
+  notes: Carte officielle sentence-transformers/LaBSE; licence Apache-2.0; poids locaux sous storage/models/phase2/labse, revision 836121a0533e5664b21c7aacc5d22951f2b8b25b. Inférence CPU validee.
+  params: 470927360
+  params_verified: true
+  provider: Google
+  role: ACADEMIC
+  size_mb: 1884.0
+  source: Hugging Face
+  tasks:
+  - EMBEDDINGS
+- architecture: Bi-LSTM + biaffine
+  availability: not_applicable
+  binary_name: null
+  commercial_use: true
+  device:
+  - CPU
+  display_name: Stanza
+  id: stanza
+  import_name: stanza
+  kind: LIBRARY
+  languages:
+  - ar
+  - fr
+  - en
+  license: Apache-2.0
+  license_status: VERIFIED
+  memory_est_mb: 900.0
+  notes: Stanza production uses explicit UD Arabic-PADT/French-GSD/English-EWT nocharlm
+    packages; French-GSD XPOS may be absent.
+  params: null
+  params_verified: false
+  provider: Stanford NLP
+  role: PRODUCTION
+  size_mb: null
+  source: PyPI
+  tasks:
+  - POS_TAGGING
+  - DEPENDENCY_PARSING
+- architecture: Chart parser neuronal
+  availability: not_applicable
+  binary_name: null
+  commercial_use: null
+  device:
+  - CPU
+  display_name: Benepar
+  id: benepar
+  import_name: benepar
+  kind: LIBRARY
+  languages:
+  - en
+  license: Non verifie
+  license_status: NOT_VERIFIED
+  memory_est_mb: 600.0
+  notes: Demonstration anglaise uniquement. Aucun treebank local. Support ar/fr non
+    verifie.
+  params: null
+  params_verified: false
+  provider: Berkeley
+  role: ACADEMIC
+  size_mb: null
+  source: PyPI
+  tasks:
+  - CONSTITUENCY_PARSING
+- architecture: XLM-R base
+  availability: not_downloaded
+  binary_name: null
+  commercial_use: null
+  device:
+  - CPU
+  - CUDA
+  display_name: XLM-RoBERTa base
+  id: xlm-roberta-base
+  import_name: null
+  kind: MODEL
+  languages:
+  - ar
+  - fr
+  - en
+  license: Non verifie
+  license_status: NOT_VERIFIED
+  memory_est_mb: 2100.0
+  notes: Multilingue de base, non fine-tune pour NER/POS/classification. Licence non verifiee; usage bloque en attendant sa verification.
+  params: 278000000
+  params_verified: false
+  provider: Meta AI
+  role: PRODUCTION
+  size_mb: 1112.0
+  source: Hugging Face
+  tasks:
+  - NER
+  - CLASSIFICATION
+  - POS_TAGGING
+- architecture: BERT base
+  availability: not_downloaded
+  binary_name: null
+  commercial_use: true
+  device:
+  - CPU
+  display_name: dslim/bert-base-NER
+  id: dslim/bert-base-NER
+  import_name: transformers
+  kind: MODEL
+  languages:
+  - en
+  license: MIT
+  license_status: VERIFIED
+  memory_est_mb: 500.0
+  notes: 'Checkpoint NER fine-tune anglais (9 labels BIO), CPU compatible; ne pas utiliser pour ar/fr.'
+  params: 110000000
+  params_verified: true
+  provider: dslim
+  role: PRODUCTION
+  size_mb: 500.0
+  source: Hugging Face
+  tasks:
+  - NER
+- architecture: XLM-R base
+  availability: not_downloaded
+  binary_name: null
+  commercial_use: true
+  device:
+  - CPU
+  display_name: Davlan xlm-roberta-base NER HRL
+  id: Davlan/xlm-roberta-base-ner-hrl
+  import_name: transformers
+  kind: MODEL
+  languages:
+  - ar
+  - fr
+  - en
+  license: AFL-3.0
+  license_status: VERIFIED
+  memory_est_mb: 500.0
+  notes: 'XLM-R base fine-tuned for NER with hierarchical label representation. Multilingual:
+    ar/fr/en. 9 BIO labels. AFL-3.0 licence. Alternative to dslim/bert-base-NER.'
+  params: 110000000
+  params_verified: true
+  provider: Davlan
+  role: PRODUCTION
+  size_mb: 500.0
+  source: Hugging Face
+  tasks:
+  - NER
+- architecture: BERT base
+  availability: not_downloaded
+  binary_name: null
+  commercial_use: true
+  device:
+  - CPU
+  - CUDA
+  display_name: CAMeLBERT-MSA
+  id: camelbert-msa
+  import_name: null
+  kind: MODEL
+  languages:
+  - ar
+  license: Apache-2.0
+  license_status: VERIFIED
+  memory_est_mb: 600.0
+  notes: Arabe MSA, checkpoint BERT de base sans poids NER fine-tune verifies; non operationnel en NER.
+  params: 110000000
+  params_verified: false
+  provider: CAMeL Lab
+  role: PRODUCTION
+  size_mb: 440.0
+  source: Hugging Face
+  tasks:
+  - NER
+- architecture: RoBERTa base
+  availability: not_downloaded
+  binary_name: null
+  commercial_use: true
+  device:
+  - CPU
+  - CUDA
+  display_name: CamemBERT base
+  id: camembert-base
+  import_name: null
+  kind: MODEL
+  languages:
+  - fr
+  license: MIT
+  license_status: VERIFIED
+  memory_est_mb: 600.0
+  notes: Checkpoint CamemBERT de base, sans poids NER fine-tune verifies; non operationnel en NER.
+  params: 110000000
+  params_verified: true
+  provider: Inria
+  role: PRODUCTION
+  size_mb: 440.0
+  source: Hugging Face
+  tasks:
+  - NER
+- architecture: SVM lineaire
+  availability: not_downloaded
+  binary_name: null
+  commercial_use: true
+  device:
+  - CPU
+  display_name: TF-IDF + SVM lineaire
+  id: svm-linear
+  import_name: sklearn
+  kind: ALGORITHM
+  languages:
+  - ar
+  - fr
+  - en
+  license: Code du projet (aucun poids tiers)
+  license_status: VERIFIED
+  memory_est_mb: 120.0
+  notes: Modele entraine par le projet. Licence de scikit-learn non reverifiee.
+  params: null
+  params_verified: false
+  provider: Projet (scikit-learn)
+  role: PRODUCTION
+  size_mb: null
+  source: Entraine localement sur les datasets du projet
+  tasks:
+  - CLASSIFICATION
+- architecture: BART large
+  availability: not_downloaded
+  binary_name: null
+  commercial_use: true
+  device:
+  - CPU
+  - CUDA
+  display_name: BART-large-CNN
+  id: bart-large-cnn
+  import_name: null
+  kind: MODEL
+  languages:
+  - en
+  license: MIT
+  license_status: VERIFIED
+  memory_est_mb: 2110.0
+  notes: Anglais uniquement. Fenetre 1024 tokens.
+  params: 406000000
+  params_verified: true
+  provider: Meta AI
+  role: PRODUCTION
+  size_mb: 1624.0
+  source: Hugging Face
+  tasks:
+  - SUMMARIZATION
+- architecture: T5 encoder-decoder
+  availability: not_downloaded
+  binary_name: null
+  commercial_use: true
+  device:
+  - CPU
+  - CUDA
+  display_name: mT5-base
+  id: mt5-base
+  import_name: null
+  kind: MODEL
+  languages:
+  - ar
+  - fr
+  - en
+  license: Apache-2.0
+  license_status: VERIFIED
+  memory_est_mb: 3020.0
+  notes: 'Omis de PRODUCTION_MODELS_MATRIX.csv (C2): retabli ici. Aucun poids local;
+    taille non verifiee (~580M).'
+  params: 580000000
+  params_verified: false
+  provider: Google
+  role: PRODUCTION
+  size_mb: 2320.0
+  source: Hugging Face
+  tasks:
+  - SUMMARIZATION
+- architecture: T5 encoder-decoder
+  availability: not_downloaded
+  binary_name: null
+  commercial_use: false
+  device:
+  - CPU
+  - CUDA
+  display_name: mT5-multilingual-XLSum
+  id: mT5_multilingual_XLSum
+  import_name: null
+  kind: MODEL
+  languages:
+  - ar
+  - fr
+  - en
+  license: CC-BY-NC-SA-4.0
+  license_status: VERIFIED
+  memory_est_mb: 4000.0
+  notes: "Licence CC-BY-NC-SA-4.0; usage academique/non commercial seulement. Poids locaux sous storage/models/phase2/mT5_multilingual_XLSum, revision 2437a524effdbadc327ced84595508f1e32025b3."
+  params: null
+  params_verified: false
+  provider: csebuetnlp
+  role: ACADEMIC
+  size_mb: 2330.0
+  source: Hugging Face
+  tasks:
+  - SUMMARIZATION
+- architecture: NLLB encoder-decoder
+  availability: not_downloaded
+  binary_name: null
+  commercial_use: false
+  device:
+  - CPU
+  - CUDA
+  display_name: NLLB-200-distilled-600M
+  id: nllb-600m
+  import_name: null
+  kind: MODEL
+  languages:
+  - ar
+  - fr
+  - en
+  - ary
+  license: CC-BY-NC-4.0
+  license_status: VERIFIED
+  memory_est_mb: 3120.0
+  notes: '200 langues. NON COMMERCIAL: autorise en academique uniquement.'
+  params: 600000000
+  params_verified: true
+  provider: Meta AI
+  role: PRODUCTION
+  size_mb: 2400.0
+  source: Hugging Face
+  tasks:
+  - TRANSLATION
+- architecture: mBART
+  availability: not_downloaded
+  binary_name: null
+  commercial_use: null
+  device:
+  - CPU
+  - CUDA
+  display_name: mBART-50 many-to-many
+  id: mbart-50
+  import_name: null
+  kind: MODEL
+  languages:
+  - ar
+  - fr
+  - en
+  license: Non verifie
+  license_status: LICENSE_PENDING_VERIFICATION
+  memory_est_mb: 3180.0
+  notes: 'C1: licence NON verifiee. Bloque en commercial tant que non tranchee.'
+  params: 611000000
+  params_verified: false
+  provider: Meta AI
+  role: PRODUCTION
+  size_mb: 2444.0
+  source: Hugging Face
+  tasks:
+  - TRANSLATION
+- architecture: MarianMT
+  availability: available
+  binary_name: null
+  commercial_use: true
+  device:
+  - CPU
+  display_name: Helsinki-NLP opus-mt-ar-fr
+  id: opus-mt-ar-fr
+  import_name: null
+  kind: MODEL
+  languages:
+  - ar
+  - fr
+  license: Apache-2.0
+  license_status: VERIFIED
+  memory_est_mb: 320.0
+  notes: Licence Apache-2.0 verifiee sur la carte officielle; poids locaux sous storage/models/phase2/opus-mt-ar-fr, revision e507d7bc850855f060e6bbe4751bb03141b99b7d. BLEU publie non mesure ici.
+  params: null
+  params_verified: false
+  provider: Helsinki-NLP
+  role: ACADEMIC
+  size_mb: 311.1
+  source: Hugging Face
+  tasks:
+  - TRANSLATION
+- architecture: Whisper encoder-decoder
+  availability: not_downloaded
+  binary_name: null
+  commercial_use: null
+  device:
+  - CPU
+  - CUDA
+  display_name: Whisper small
+  id: whisper-small
+  import_name: null
+  kind: MODEL
+  languages:
+  - ar
+  - fr
+  - en
+  license: Apache-2.0 (carte HF) / MIT (GitHub)
+  license_status: NOT_VERIFIED
+  memory_est_mb: 1270.0
+  notes: Contradiction de licence non levee. Support darija NON verifie.
+  params: 244000000
+  params_verified: true
+  provider: OpenAI
+  role: PRODUCTION
+  size_mb: 976.0
+  source: Hugging Face / GitHub
+  tasks:
+  - SPEECH_TO_TEXT
+- architecture: wav2vec2 based
+  availability: not_downloaded
+  binary_name: null
+  commercial_use: false
+  device:
+  - CUDA
+  display_name: MMS ASR
+  id: mms-asr
+  import_name: null
+  kind: MODEL
+  languages:
+  - ar
+  - fr
+  - en
+  - ary
+  license: CC-BY-NC-4.0
+  license_status: VERIFIED
+  memory_est_mb: 5200.0
+  notes: 'Non commercial. ~1B parametres: exclu du CPU par defaut. Darija non verifiee.'
+  params: 1000000000
+  params_verified: false
+  provider: Meta AI
+  role: ACADEMIC
+  size_mb: 4000.0
+  source: Hugging Face
+  tasks:
+  - SPEECH_TO_TEXT
+- architecture: SpeechT5
+  availability: not_downloaded
+  binary_name: null
+  commercial_use: true
+  device:
+  - CPU
+  display_name: SpeechT5
+  id: speecht5
+  import_name: null
+  kind: MODEL
+  languages:
+  - en
+  license: MIT
+  license_status: VERIFIED
+  memory_est_mb: 1600.0
+  notes: Checkpoint TTS anglais uniquement.
+  params: null
+  params_verified: false
+  provider: Microsoft
+  role: ACADEMIC
+  size_mb: null
+  source: Hugging Face
+  tasks:
+  - TEXT_TO_SPEECH
+- architecture: VITS
+  availability: not_downloaded
+  binary_name: null
+  commercial_use: false
+  device:
+  - CPU
+  - CUDA
+  display_name: MMS-TTS
+  id: mms-tts
+  import_name: null
+  kind: MODEL
+  languages:
+  - ar
+  - fr
+  - en
+  license: CC-BY-NC-4.0
+  license_status: VERIFIED
+  memory_est_mb: 1200.0
+  notes: Entree generique; le runtime utilise les variantes exactes mms-tts-ara, mms-tts-fra et mms-tts-eng ci-dessous. Usage non commercial uniquement.
+  params: null
+  params_verified: false
+  provider: Meta AI
+  role: ACADEMIC
+  size_mb: null
+  source: Hugging Face
+  tasks:
+  - TEXT_TO_SPEECH
+- architecture: null
+  availability: not_applicable
+  binary_name: null
+  commercial_use: null
+  device:
+  - CPU
+  display_name: WeasyPrint
+  id: weasyprint
+  import_name: weasyprint
+  kind: LIBRARY
+  languages:
+  - ar
+  - fr
+  - en
+  license: BSD-3-Clause
+  license_status: NOT_VERIFIED
+  memory_est_mb: null
+  notes: RTL via Pango/HarfBuzz. Dependance native GTK sous Windows. Licence non reverifie.
+  params: null
+  params_verified: false
+  provider: WeasyPrint
+  role: PRODUCTION
+  size_mb: null
+  source: PyPI
+  tasks:
+  - PDF_EXPORT
+- architecture: CBOW Word2Vec
+  availability: not_downloaded
+  binary_name: null
+  commercial_use: null
+  device:
+  - CPU
+  display_name: Word2Vec CBOW
+  id: word2vec-cbow
+  import_name: pdf_nlp_assistant.services.word2vec_service
+  kind: MODEL
+  languages:
+  - ar
+  license: Code du projet (aucun poids tiers)
+  license_status: NOT_VERIFIED
+  memory_est_mb: 50.0
+  notes: Entraîné sur 1000 documents arabes (0000.parquet); vocabulaire 19733 mots;
+    dimension 100; 5 epochs; seed 42. Licence non vérifiée.
+  params: null
+  params_verified: false
+  provider: Projet (PyTorch)
+  role: ACADEMIC
+  size_mb: 50.0
+  source: model resultats/cbow_model.pt
+  tasks:
+  - WORD2VEC_EMBEDDING
+  - WORD2VEC_COSINE_SIMILARITY
+  - WORD2VEC_NEAREST_NEIGHBORS
+  - WORD2VEC_COMPARE_MODELS
+- architecture: Skip-Gram Word2Vec
+  availability: not_downloaded
+  binary_name: null
+  commercial_use: null
+  device:
+  - CPU
+  display_name: Word2Vec Skip-Gram
+  id: word2vec-skipgram
+  import_name: pdf_nlp_assistant.services.word2vec_service
+  kind: MODEL
+  languages:
+  - ar
+  license: Code du projet (aucun poids tiers)
+  license_status: NOT_VERIFIED
+  memory_est_mb: 50.0
+  notes: Entraîné sur 1000 documents arabes (0000.parquet); vocabulaire 19733 mots;
+    dimension 100; 5 epochs; seed 42. Licence non vérifiée.
+  params: null
+  params_verified: false
+  provider: Projet (PyTorch)
+  role: ACADEMIC
+  size_mb: 50.0
+  source: model resultats/skipgram_model.pt
+  tasks:
+  - WORD2VEC_EMBEDDING
+  - WORD2VEC_COSINE_SIMILARITY
+  - WORD2VEC_NEAREST_NEIGHBORS
+  - WORD2VEC_COMPARE_MODELS
+- architecture: LSTM IMDB Sentiment
+  availability: available
+  binary_name: null
+  commercial_use: null
+  device:
+  - CPU
+  display_name: LSTM IMDB Sentiment
+  id: lstm-imdb
+  import_name: pdf_nlp_assistant.services.rnn_sentiment_service
+  kind: MODEL
+  languages:
+  - en
+  license: Code du projet (aucun poids tiers)
+  license_status: NOT_VERIFIED
+  memory_est_mb: 200.0
+  notes: 'Entraine localement sur 22500 exemples train, 2500 validation et evalue sur 25000 test; test accuracy 56.11%; licence du dataset IMDB non verifiee, usage academique uniquement.'
+  params: null
+  params_verified: false
+  provider: Projet (TensorFlow/Keras)
+  role: ACADEMIC
+  size_mb: 200.0
+  source: model resultats/RNN_LSTM_GRU_IMDB_COMPARISON/lstm_imdb.keras
+  tasks:
+  - SENTIMENT_LSTM
+- architecture: GRU IMDB Sentiment
+  availability: available
+  binary_name: null
+  commercial_use: null
+  device:
+  - CPU
+  display_name: GRU IMDB Sentiment
+  id: gru-imdb
+  import_name: pdf_nlp_assistant.services.rnn_sentiment_service
+  kind: MODEL
+  languages:
+  - en
+  license: Code du projet (aucun poids tiers)
+  license_status: NOT_VERIFIED
+  memory_est_mb: 200.0
+  notes: 'Entraine localement sur 22500 exemples train, 2500 validation et evalue sur 25000 test; test accuracy 50.61%; licence du dataset IMDB non verifiee, usage academique uniquement.'
+  params: null
+  params_verified: false
+  provider: Projet (TensorFlow/Keras)
+  role: ACADEMIC
+  size_mb: 200.0
+  source: model resultats/RNN_LSTM_GRU_IMDB_COMPARISON/gru_imdb.keras
+  tasks:
+  - SENTIMENT_GRU
+- architecture: SimpleRNN IMDB Sentiment
+  availability: available
+  binary_name: null
+  commercial_use: null
+  device:
+  - CPU
+  display_name: SimpleRNN IMDB Sentiment
+  id: simplernn-imdb
+  import_name: pdf_nlp_assistant.services.rnn_sentiment_service
+  kind: MODEL
+  languages:
+  - en
+  license: Code du projet (aucun poids tiers)
+  license_status: NOT_VERIFIED
+  memory_est_mb: 200.0
+  notes: 'Entraine localement sur 22500 exemples train, 2500 validation et evalue sur 25000 test; test accuracy 50.07%; licence du dataset IMDB non verifiee, usage academique uniquement.'
+  params: null
+  params_verified: false
+  provider: Projet (TensorFlow/Keras)
+  role: ACADEMIC
+  size_mb: 200.0
+  source: model resultats/RNN_LSTM_GRU_IMDB_COMPARISON/simplernn_imdb.keras
+  tasks:
+  - SENTIMENT_SIMPLERNN
+- architecture: VITS
+  availability: not_downloaded
+  binary_name: null
+  commercial_use: false
+  device:
+  - CPU
+  display_name: facebook/mms-tts-ara
+  id: mms-tts-ara
+  import_name: null
+  kind: MODEL
+  languages:
+  - ar
+  license: CC-BY-NC-4.0
+  license_status: VERIFIED
+  memory_est_mb: null
+  notes: Variante MMS-TTS arabe resolue depuis le cache Hugging Face local; usage non commercial uniquement.
+  params: null
+  params_verified: false
+  provider: Meta AI
+  role: ACADEMIC
+  size_mb: null
+  source: Hugging Face
+  tasks:
+  - TEXT_TO_SPEECH
+- architecture: VITS
+  availability: not_downloaded
+  binary_name: null
+  commercial_use: false
+  device:
+  - CPU
+  display_name: facebook/mms-tts-fra
+  id: mms-tts-fra
+  import_name: null
+  kind: MODEL
+  languages:
+  - fr
+  license: CC-BY-NC-4.0
+  license_status: VERIFIED
+  memory_est_mb: null
+  notes: Variante MMS-TTS francaise resolue depuis le cache Hugging Face local; usage non commercial uniquement.
+  params: null
+  params_verified: false
+  provider: Meta AI
+  role: ACADEMIC
+  size_mb: null
+  source: Hugging Face
+  tasks:
+  - TEXT_TO_SPEECH
+- architecture: VITS
+  availability: not_downloaded
+  binary_name: null
+  commercial_use: false
+  device:
+  - CPU
+  display_name: facebook/mms-tts-eng
+  id: mms-tts-eng
+  import_name: null
+  kind: MODEL
+  languages:
+  - en
+  license: CC-BY-NC-4.0
+  license_status: VERIFIED
+  memory_est_mb: null
+  notes: Variante MMS-TTS anglaise resolue depuis le cache Hugging Face local; usage non commercial uniquement.
+  params: null
+  params_verified: false
+  provider: Meta AI
+  role: ACADEMIC
+  size_mb: null
+  source: Hugging Face
+  tasks:
+  - TEXT_TO_SPEECH
+schema_version: '1.0'

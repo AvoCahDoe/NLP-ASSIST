@@ -1,0 +1,5 @@
+﻿dataset;fichier;taille_octets;sha256;parquet_magic_ok;lignes_metadonnees;row_groups;colonnes;lecture_ok
+FrenchNER 4 Entities;0000 (1).parquet;2525435;fc532c04d992f3623a9a4822101af311041c19da92cef6d21b2193225b2a2f84;True;24131;25;tokens,ner_tags,dataset;True
+FrenchNER 4 Entities;0000 (2).parquet;3361643;cb72e0481be8efcbc65891612d8513717dc6038f4011b4d2b85ff8b145cfd648;True;31885;32;tokens,ner_tags,dataset;True
+AdminSet-NER;0000 (1).parquet;166382;bbcc825249b3ce7f92eef6f042e0c0b961d34ba34450401abad647b8fe15fb16;True;729;1;tokens,ner_tags;True
+AdminSet-NER;0000 (2).parquet;30798;c5b2e22b692d00f85de557a848a767ca6cba6135c33842c870eede242057ad30;True;85;1;tokens,ner_tags;True

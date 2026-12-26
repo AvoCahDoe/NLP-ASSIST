@@ -1,0 +1,65 @@
+﻿Tache;Dataset;Fichier;Format;Octets;Taille;Elements;Unite;Langues;Role;Statut;Remarques
+Summarization;XSum;train.parquet;Parquet;299612457;285,73 Mo;204045;lignes;English;train;Vérifié;
+Summarization;XSum;validation.parquet;Parquet;16447668;15,69 Mo;11332;lignes;English;validation;Vérifié;
+Summarization;XSum;test.parquet;Parquet;16731226;15,96 Mo;11334;lignes;English;test;Vérifié;
+Summarization;CNN/DailyMail;test-00000-of-00001.parquet;Parquet;30000471;28,61 Mo;11490;lignes;English;train/val/test;Vérifié;
+Summarization;CNN/DailyMail;train-00000-of-00003.parquet;Parquet;256540614;244,66 Mo;95705;lignes;English;train/val/test;Vérifié;
+Summarization;CNN/DailyMail;train-00001-of-00003.parquet;Parquet;256588241;244,70 Mo;95704;lignes;English;train/val/test;Vérifié;
+Summarization;CNN/DailyMail;train-00002-of-00003 (1).parquet;Parquet;259300551;247,29 Mo;95704;lignes;English;train/val/test;Vérifié (doublon exact);Shard identique à train-00002-of-00003.parquet (SHA-256)
+Summarization;CNN/DailyMail;train-00002-of-00003.parquet;Parquet;259300551;247,29 Mo;95704;lignes;English;train/val/test;Vérifié;
+Summarization;CNN/DailyMail;validation-00000-of-00001.parquet;Parquet;34664725;33,06 Mo;13368;lignes;English;train/val/test;Vérifié;
+Summarization;XL-Sum Arabic;train.parquet;Parquet;95089742;90,68 Mo;37519;lignes;Arabic;train;Vérifié;
+Summarization;XL-Sum Arabic;validation.parquet;Parquet;10623248;10,13 Mo;4689;lignes;Arabic;validation;Vérifié;
+Summarization;XL-Sum Arabic;test.parquet;Parquet;10601210;10,11 Mo;4689;lignes;Arabic;test;Vérifié;
+Translation;FLORES-200;dev.parquet;Parquet;21520207;20,52 Mo;997;phrases x 204 langues;204 langues (dont arb, fra, eng);benchmark;Vérifié;
+Translation;FLORES-200;devtest.parquet;Parquet;22504723;21,46 Mo;1012;phrases x 204 langues;204 langues (dont arb, fra, eng);benchmark;Vérifié;
+Translation;MultiUN;train-00000-of-00009.parquet;Parquet;215452068;205,47 Mo;1084348;paires ar-en;Arabic-English;train (shard 1/9);Vérifié (incomplet);1 shard sur 9
+Translation;MultiUN;train-00000-of-00010.parquet;Parquet;210922105;201,15 Mo;992957;paires ar-fr;Arabic-French;train (shard 1/10);Vérifié (incomplet);1 shard sur 10
+NER;ANERCorp;test-00000-of-00001-245173671c05c71a (2).parquet;Parquet;175408;171,30 Ko;25008;tokens;Arabic;test;Vérifié;token-level, pas de frontières de phrases
+NER;OpenNER 1.0;train-00000-of-00001.parquet;Parquet;759320;741,52 Ko;36050;tokens;Arabe;train;Vérifié;"1328 phrases; 9 labels utilisés"
+NER;OpenNER 1.0;dev-00000-of-00001.parquet;Parquet;411079;401,44 Ko;19519;tokens;Arabe;dev;Vérifié;"710 phrases; 9 labels utilisés"
+NER;OpenNER 1.0;test-00000-of-00001.parquet;Parquet;387642;378,56 Ko;18284;tokens;Arabe;test;Vérifié;"605 phrases; 9 labels utilisés"
+NER;OpenNER 1.0;train-00000-of-00001 (2).parquet;Parquet;3423442;3,26 Mo;204579;tokens;Anglais;train;Vérifié;"12543 phrases; 7 labels utilisés"
+NER;OpenNER 1.0;dev-00000-of-00001 (1).parquet;Parquet;429337;419,27 Ko;25149;tokens;Anglais;dev;Vérifié;"2001 phrases; 7 labels utilisés"
+NER;OpenNER 1.0;test-00000-of-00001 (2).parquet;Parquet;428717;418,67 Ko;25097;tokens;Anglais;test;Vérifié;"2077 phrases; 7 labels utilisés"
+NER;OpenNER 1.0;train-00000-of-00001 (1).parquet;Parquet;6977933;6,65 Mo;405649;tokens;Roumain;train;Vérifié;"9000 phrases; 31 labels utilisés"
+NER;OpenNER 1.0;test-00000-of-00001 (1).parquet;Parquet;1529559;1,46 Mo;88469;tokens;Roumain;test;Vérifié;"2000 phrases; 31 labels utilisés"
+NER;AdminSet-NER;0000 (1).parquet;Parquet;166382;162,48 Ko;46195;tokens;French;non spécifié;Vérifié;729 segments
+NER;AdminSet-NER;0000 (2).parquet;Parquet;30798;30,08 Ko;6786;tokens;French;non spécifié;Vérifié;85 segments
+NER;FrenchNER 4 Entities;0000 (1).parquet;Parquet;2525435;2,41 Mo;614347;tokens;French;non spécifié;Vérifié;"24131 segments; sources multinerd/wikiner/multiconer"
+NER;FrenchNER 4 Entities;0000 (2).parquet;Parquet;3361643;3,21 Mo;812847;tokens;French;non spécifié;Vérifié;"31885 segments; sources multinerd/wikiner/multiconer"
+Classification;Arabic News Classification;0000.parquet;Parquet;41910347;39,97 Mo;28000;documents;Arabic;aucun split;Vérifié;4 classes équilibrées
+Classification;Multilingual Document Classification;0000.parquet;Parquet;222929876;212,60 Mo;100000;documents;"100 langues (dont ary, arz, ars, arb, fra; pas eng)";aucun split;Vérifié;"25 colonnes de métadonnées; labels primaires/secondaires"
+Embeddings;MIRACL (French);train-00000-of-00001.parquet;Parquet;47743253;45,53 Mo;232100;triplets (anchor, positive, negative);French;train;Vérifié;
+Embeddings;MIRACL (English);train-00000-of-00003 (1).parquet;Parquet;41766741;39,83 Mo;263300;triplets (anchor, positive, negative);English;train;Vérifié;
+Embeddings;MIRACL (Arabic);train-00000-of-00003.parquet;Parquet;63397968;60,46 Mo;207234;triplets (anchor, positive, negative);Arabic;train;Vérifié;
+Embeddings;MIRACL (English);train-00001-of-00003 (1).parquet;Parquet;46736356;44,57 Mo;263300;triplets (anchor, positive, negative);English;train;Vérifié;
+Embeddings;MIRACL (Arabic);train-00001-of-00003.parquet;Parquet;70592786;67,32 Mo;207233;triplets (anchor, positive, negative);Arabic;train;Vérifié;
+Embeddings;MIRACL (English);train-00002-of-00003 (1).parquet;Parquet;49059623;46,79 Mo;263300;triplets (anchor, positive, negative);English;train;Vérifié;
+Embeddings;MIRACL (Arabic);train-00002-of-00003.parquet;Parquet;56365973;53,75 Mo;207233;triplets (anchor, positive, negative);Arabic;train;Vérifié;
+Embeddings;WikiMatrix;train-00000-of-00001 (1).parquet;Parquet;201664696;192,32 Mo;1024061;paires parallèles;English ↔ multilingue (majoritairement fra);train/dev;Vérifié;
+Embeddings;WikiMatrix;dev-00000-of-00001 (1).parquet;Parquet;97428;95,14 Ko;1000;paires parallèles;English ↔ multilingue (majoritairement fra);train/dev;Vérifié;
+Embeddings;STS17;ar-ar.jsonl.gz;JSONL.GZ;10849;10,59 Ko;250;paires de similarité;{'ar-ar': 250};benchmark;Vérifié;
+Embeddings;STS17;en-ar.jsonl.gz;JSONL.GZ;11752;11,48 Ko;250;paires de similarité;{'en-ar': 250};benchmark;Vérifié;
+Embeddings;STS17;en-en.jsonl.gz;JSONL.GZ;8857;8,65 Ko;250;paires de similarité;{'en-en': 250};benchmark;Vérifié;
+Embeddings;STS17;fr-en.jsonl.gz;JSONL.GZ;10472;10,23 Ko;250;paires de similarité;{'fr-en': 250};benchmark;Vérifié;
+POS Tagging + Dependency Parsing;UD Arabic-PADT;UD_Arabic-PADT-master.zip;ZIP (CoNLL-U);10323756;9,85 Mo;282384;tokens (3 splits);ar;train/dev/test;Vérifié;"7664 phrases; copie identique dans DATASETS/parsing (même SHA-256; comptée une fois)"
+POS Tagging + Dependency Parsing;UD English-EWT;UD_English-EWT-master.zip;ZIP (CoNLL-U);8298531;7,91 Mo;254820;tokens (3 splits);en;train/dev/test;Vérifié;"16622 phrases; copie identique dans DATASETS/parsing (même SHA-256; comptée une fois)"
+POS Tagging + Dependency Parsing;UD French-GSD;UD_French-GSD-master.zip;ZIP (CoNLL-U);4954318;4,72 Mo;400203;tokens (3 splits);fr;train/dev/test;Vérifié;"16342 phrases; copie identique dans DATASETS/parsing (même SHA-256; comptée une fois)"
+Speech ASR;FLEURS;test-00000-of-00001 (1).parquet;Parquet (Audio);445464011;424,83 Mo;676;utterances;French;test;Vérifié;"1.9511 h; 16 kHz"
+Speech ASR;FLEURS;test-00000-of-00001 (2).parquet;Parquet (Audio);401722686;383,11 Mo;647;utterances;English;test;Vérifié;"1.7744 h; 16 kHz"
+Speech ASR;FLEURS;test-00000-of-00001.parquet;Parquet (Audio);297346205;283,57 Mo;428;utterances;Arabic;test;Vérifié;"1.3015 h; 16 kHz"
+Speech ASR;FLEURS;train-00000-of-00001 (1).parquet;Parquet (Audio);2315335738;2,16 Go;3193;utterances;French;train;Vérifié;"10.323 h; 16 kHz"
+Speech ASR;FLEURS;train-00000-of-00001 (2).parquet;Parquet (Audio);1721501976;1,60 Go;2602;utterances;English;train;Vérifié;"7.4908 h; 16 kHz"
+Speech ASR;FLEURS;train-00000-of-00003.parquet;Parquet (Audio);462625354;441,19 Mo;702;utterances;Arabic;train;Vérifié;"2.0259 h; 16 kHz"
+Speech ASR;FLEURS;train-00001-of-00003.parquet;Parquet (Audio);463985505;442,49 Mo;701;utterances;Arabic;train;Vérifié;"2.0304 h; 16 kHz"
+Speech ASR;FLEURS;train-00002-of-00003.parquet;Parquet (Audio);455078323;434,00 Mo;701;utterances;Arabic;train;Vérifié;"1.9931 h; 16 kHz"
+Speech ASR;FLEURS;validation-00000-of-00001 (1).parquet;Parquet (Audio);181982657;173,55 Mo;289;utterances;French;validation;Vérifié;"0.7952 h; 16 kHz"
+Speech ASR;FLEURS;validation-00000-of-00001 (2).parquet;Parquet (Audio);236549523;225,59 Mo;394;utterances;English;validation;Vérifié;"1.0459 h; 16 kHz"
+Speech ASR;FLEURS;validation-00000-of-00001.parquet;Parquet (Audio);200048909;190,78 Mo;295;utterances;Arabic;validation;Vérifié;"0.8744 h; 16 kHz"
+Speech ASR;LibriSpeech;dev-clean.tar.gz;TAR.GZ (FLAC);337926286;322,27 Mo;2703;fichiers FLAC;English;dev-clean.tar.gz;Vérifié;"5.388 h; 16 kHz mono 16 bits; transcriptions 100%"
+Speech ASR;LibriSpeech;test-clean.tar.gz;TAR.GZ (FLAC);346663984;330,60 Mo;2620;fichiers FLAC;English;test-clean.tar.gz;Vérifié;"5.403 h; 16 kHz mono 16 bits; transcriptions 100%"
+Speech ASR;LibriSpeech;train-clean-100.tar.gz;TAR.GZ (FLAC);6387309499;5,95 Go;28539;fichiers FLAC;English;train-clean;Vérifié;"100.591 h; 16 kHz mono 16 bits; transcriptions 100%"
+Speech ASR;DVOICE v2.0 Darija;v2.0.darija.tar.gz;TAR.GZ (WAV+TSV);1487454906;1,39 Go;13686;fichiers WAV;Darija marocaine;train/dev/test (CSV);Vérifié;"13.504 h audio; 11346 lignes CSV; 6 variantes d'augmentation; fuite par clip de base entre splits"
+PDF Documents;DocLayNet;DocLayNet_extra.zip;ZIP (PDF+JSON);8008878198;7,46 Go;81473;PDF;Non vérifié;aucun split;Vérifié;"81471 JSON de cellules texte; 81471 pages PDF appariées; pas de catégories de layout dans l'échantillon"
+PDF Documents;GovDocs1;03_GOVDOCS1_SAMPLE/sample/*.pdf;PDF;2978685066;2,77 Go;5000;PDF;Non vérifié;aucun split;Vérifié;échantillon: médiane 11.0 pages, 190/200 avec texte extractible

@@ -1,0 +1,14 @@
+﻿Task;Academic_Baseline;DL_Model;Pretrained_Model;Production_Model;Alternative
+Summarization;TF-IDF / TextRank / LSA;LSTM Seq2Seq + Attention;facebook/bart-large-cnn (EN), google/mt5-base (AR/FR);bart-large-cnn (EN), mT5-base fine-tune XL-Sum (AR);mBART-50 (multilingue)
+Translation;Seq2Seq LSTM + Attention;Transformer from scratch;facebook/mbart-large-50-many-to-many-mmt;"mBART-50 ; opus-mt ar-fr pour CPU";NLLB-200-distilled-600M (non commercial)
+NER (arabe);CRF;Bi-LSTM-CRF;CAMeLBERT-MSA;CAMeLBERT-MSA;XLM-R-base
+NER (francais);CRF;Bi-LSTM-CRF;almanach/camembert-base;CamemBERT-base;XLM-R-base
+NER (anglais);CRF;Bi-LSTM-CRF;XLM-R-base / mBERT;XLM-R-base;bert-base-multilingual-cased
+Classification;TF-IDF + SVM;CNN + LSTM;XLM-R-base;"XLM-R-base (GPU) ; SVM lineaire (CPU)";CamemBERT / CAMeLBERT par langue
+Embeddings / retrieval;"TF-IDF + cosine ; Word2Vec";Word2Vec SG + negative sampling;BAAI/bge-m3;"bge-m3 (GPU) ; MiniLM (CPU)";multilingual-e5-large, LaBSE
+POS Tagging;CRF;Bi-LSTM-CRF;Stanza / UDPipe 2;Stanza;XLM-R token classification
+Dependency Parsing;Parser transition-based;Biaffine parser;Stanza / UDPipe 2;Stanza;Trankit
+Constituency Parsing;Parser transition-based (theorie);Neural constituency parser (theorie);Benepar (demonstration EN);Benepar (demonstration);Stanza constituency
+ASR;HMM-GMM;LSTM + CTC;openai/whisper-small;"whisper-small ; MMS pour darija si verifie";XLS-R-300m fine-tune
+TTS;Regles phonologiques (theorie);Non applicable;XTTS-v2 / MMS-TTS / SpeechT5;XTTS-v2 (demonstration, non commercial);MMS-TTS (CC-BY-NC)
+PDF / Document AI;pypdf + regex;LayoutLMv3 (si annotations);Docling + Table Transformer;Docling + pypdf + Tesseract;"PaddleOCR ; PyMuPDF (AGPL)"

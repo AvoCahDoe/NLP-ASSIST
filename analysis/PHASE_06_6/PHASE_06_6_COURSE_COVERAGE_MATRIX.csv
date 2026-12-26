@@ -1,0 +1,26 @@
+Concept,Implementation status,Evidence
+Phonetics,Not implemented,No phonetic feature extraction or analysis service
+Phonology,Not implemented,No phonological analysis service
+Morphology,Existing adjacent NLP capability only,Existing M04 linguistic pipeline; no speech morphology adapter added
+Speech recognition,Implemented with unavailable local adapter,POST /api/speech/transcribe; requires local Whisper-small and Faster-Whisper
+Speech synthesis,Implemented with unavailable local adapter,POST /api/speech/synthesize; English SpeechT5 local-only
+Statistical speech recognition,Not implemented,No statistical ASR trainer or inference engine
+N-grams,Not implemented,No speech language-model implementation
+HMM,Not implemented,No HMM decoder or acoustic model
+Acoustic models,Unavailable,No local ASR weights/runtime
+Language models,Unavailable,Whisper adapter requires local weights; none found
+CNN,Not implemented,No CNN speech model implementation
+RNN,Not implemented,No RNN speech model implementation
+LSTM,Not implemented,No LSTM speech model implementation
+GRU,Not implemented,No GRU speech model implementation
+Seq2Seq,Not implemented,No independent Seq2Seq speech model implementation
+Encoder-Decoder,Not implemented,No independent encoder-decoder speech implementation
+Attention,Not implemented,No attention speech model implementation
+Transformers,Runtime adapter only,SpeechT5 and Faster-Whisper loaders are local-only; required runtime/assets unavailable
+Whisper-small,Adapter implemented but unavailable,Registry entry whisper-small; no local weights or Faster-Whisper
+XLS-R,Unavailable,No registry record, adapter, runtime, or local weights
+MMS ASR,Unavailable,Registry candidate is CUDA-only and no weights/adapter available
+Statistical speech synthesis,Not implemented,No statistical TTS pipeline
+Neural TTS,Implemented with unavailable local adapter,SpeechT5 English adapter; no local weights
+SpeechT5,Adapter implemented but unavailable,Requires local processor/model, vocoder, speaker embedding and dependencies
+XTTS-v2,Disabled,CPML restrictions; remains disabled by default and no adapter is enabled

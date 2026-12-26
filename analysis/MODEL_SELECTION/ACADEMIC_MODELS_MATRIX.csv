@@ -1,0 +1,75 @@
+﻿Chapitre;Technique / Architecture;Categorie (1 Academic Experiment, 2 Baseline, 3 Pretrained, 4 Production, 5 Tool/Algorithm, 6 Theoretical);Usage dans le projet;Framework suggere;Metrique;Disponibilite des donnees
+4. Deep Learning;CNN;1 Academic Experiment;Classification de texte (Arabic News);PyTorch;Accuracy, macro-F1;Donnees disponibles
+4. Deep Learning;RNN;1 Academic Experiment;Sequence labeling / classification;PyTorch;Accuracy, F1;Donnees disponibles
+4. Deep Learning;LSTM;1 Academic Experiment;POS/NER/classification;PyTorch;Accuracy, F1;Donnees disponibles
+4. Deep Learning;GRU;1 Academic Experiment;Variante LSTM;PyTorch;Accuracy, F1;Donnees disponibles
+4. Deep Learning;Seq2Seq;1 Academic Experiment;Traduction, resume;PyTorch;BLEU, ROUGE;Donnees disponibles
+4. Deep Learning;Encoder-Decoder;1 Academic Experiment;Traduction, resume;PyTorch;BLEU, ROUGE;Donnees disponibles
+4. Deep Learning;Attention;1 Academic Experiment;Traduction, resume;PyTorch;BLEU, ROUGE;Donnees disponibles
+4. Deep Learning;Bi-LSTM;1 Academic Experiment;POS/NER;PyTorch;F1;Donnees disponibles
+4. Deep Learning;CRF;1 Academic Experiment;Couche de sortie sequence;PyTorch / sklearn-crfsuite;F1;Donnees disponibles
+4. Deep Learning;Bi-LSTM-CRF;1 Academic Experiment;POS/NER;PyTorch;F1;Donnees disponibles
+4. Deep Learning;Transformers;3 Pretrained Model;Fine-tuning NLP;transformers (a installer);Selon tache;Poids externes requis
+4. Deep Learning;BERT;3 Pretrained Model;Fine-tuning comprehension;transformers;F1, accuracy;Poids externes requis
+4. Deep Learning;GPT;3 Pretrained Model;Generation / resume;transformers;ROUGE, perplexite;"Poids externes; API vs open-weight a distinguer"
+4. Deep Learning;T5;3 Pretrained Model;Traduction, resume;transformers;BLEU, ROUGE;Poids externes requis
+4. Deep Learning;CNN + LSTM;1 Academic Experiment;Classification / sequences;PyTorch;Accuracy, F1;Donnees disponibles
+4. Components;Embedding Layer;1 Academic Experiment;Composant de toutes les architectures;PyTorch;N/A;Donnees disponibles
+4. Components;Convolution;1 Academic Experiment;Composant CNN;PyTorch;N/A;Donnees disponibles
+4. Components;Feature Maps;1 Academic Experiment;Composant CNN;PyTorch;N/A;Donnees disponibles
+4. Components;Max Pooling;1 Academic Experiment;Composant CNN;PyTorch;N/A;Donnees disponibles
+4. Components;Dropout;1 Academic Experiment;Regularisation;PyTorch;N/A;Pas de donnees requises
+4. Components;Dense Layers;1 Academic Experiment;Composant;PyTorch;N/A;Pas de donnees requises
+4. Components;Softmax;1 Academic Experiment;Sortie multi-classes;PyTorch;N/A;Donnees disponibles
+4. Components;Sigmoid;1 Academic Experiment;Sortie multi-label;PyTorch;N/A;Multi-label partiel (Multilingual secondaires)
+1. NLP Fundamentals;N-Grams;2 Baseline Model;Modele de langue;sklearn / code;Perplexite;Corpus texte abondants
+1. NLP Fundamentals;Hidden Markov Models;2 Baseline Model;POS, sequence labeling;hmmlearn (a installer) / code;Accuracy, F1;POS gold disponible
+1. NLP Fundamentals;Machine Translation;1 Academic Experiment;Traduction PDF;PyTorch / transformers;BLEU, chrF++;MultiUN + FLORES
+1. NLP Fundamentals;Text Summarization;1 Academic Experiment;Resume PDF;PyTorch / transformers;ROUGE, BERTScore;XSum, CNN, XL-Sum
+1. NLP Fundamentals;Information Extraction;1 Academic Experiment;Extraction PDF;PyTorch / transformers;F1 entites;OpenNER, ANERCorp, AdminSet, FrenchNER
+1. NLP Fundamentals;Phonetics / Phonology;6 Theoretical Demonstration;Commande vocale;Analyse audio (a definir);Qualitatif;Aucune annotation phonetique
+1. NLP Fundamentals;Morphology;5 Linguistic Tool / Algorithm;POS/FEATS;Stanza / UDPipe;Accuracy;UD disponible
+1. NLP Fundamentals;Syntax;1 Academic Experiment;Parsing;PyTorch;UAS, LAS;UD disponible
+1. NLP Fundamentals;Semantics;1 Academic Experiment;Recherche semantique;sentence-transformers (a installer);Spearman, Recall@K;STS17, MIRACL
+1. NLP Fundamentals;Pragmatics;6 Theoretical Demonstration;Comprehension documentaire;N/A;Qualitatif;Aucune donnee annotee
+1. NLP Fundamentals;Discourse Analysis;6 Theoretical Demonstration;Structure du document;N/A;Qualitatif;Pas d'annotations discursives
+1. NLP Fundamentals;Speech Recognition;1 Academic Experiment;ASR;PyTorch / transformers;WER, CER;FLEURS, LibriSpeech, DVOICE
+1. NLP Fundamentals;Speech Synthesis;6 Theoretical Demonstration;TTS;XTTS / MMS-TTS / SpeechT5;MOS (Non verifie);Aucun dataset TTS
+2. Preprocessing;Word Tokenization;5 Linguistic Tool / Algorithm;Pretraitement;code / stanza;Qualitatif;Donnees UD
+2. Preprocessing;Sentence Tokenization;5 Linguistic Tool / Algorithm;Pretraitement;code / stanza;Qualitatif;Donnees UD
+2. Preprocessing;Normalization;5 Linguistic Tool / Algorithm;Pretraitement;code;Qualitatif;Toutes langues
+2. Preprocessing;Case Folding;5 Linguistic Tool / Algorithm;Pretraitement;code;Qualitatif;fr/en
+2. Preprocessing;Punctuation Removal;5 Linguistic Tool / Algorithm;Pretraitement;code;Qualitatif;Toutes langues
+2. Preprocessing;Abbreviation Normalization;5 Linguistic Tool / Algorithm;Pretraitement;code + regles;Qualitatif;Pas d'annotations gold
+2. Preprocessing;Number Normalization;5 Linguistic Tool / Algorithm;Pretraitement;code;Qualitatif;Toutes langues
+2. Preprocessing;Emoji Processing;5 Linguistic Tool / Algorithm;Pretraitement;code;Qualitatif;Frequence non mesuree
+2. Preprocessing;Stopword Removal;5 Linguistic Tool / Algorithm;Pretraitement;code + listes;Qualitatif;Pas de dataset requis
+2. Preprocessing;Porter Stemmer;5 Linguistic Tool / Algorithm;Racinisation anglaise;nltk (a installer);Qualitatif;Corpus anglais
+2. Preprocessing;Snowball Stemmer;5 Linguistic Tool / Algorithm;Racinisation multilingue;nltk;Qualitatif;Corpus fr/en
+2. Preprocessing;Lancaster Stemmer;5 Linguistic Tool / Algorithm;Racinisation anglaise;nltk;Qualitatif;Corpus anglais
+2. Preprocessing;Lemmatization;5 Linguistic Tool / Algorithm;Lemmes;stanza / code;Accuracy;Lemmes gold UD
+2. Preprocessing;WordNet Lemmatizer;5 Linguistic Tool / Algorithm;Lemmatisation anglaise;nltk + WordNet;Qualitatif;WordNet non present sur disque
+2. Linguistic Analysis;POS Tagging;1 Academic Experiment;Etiquetage PDF;PyTorch / stanza;Accuracy, F1;UD disponible
+2. Linguistic Analysis;Named Entity Recognition;1 Academic Experiment;Entites PDF;PyTorch / transformers;F1 entites;NER disponible
+2. Linguistic Analysis;Rule-based Matching;5 Linguistic Tool / Algorithm;Patterns administratifs;spacy (a installer);Precision;Pas de dataset requis
+2. Linguistic Analysis;spaCy Matcher;5 Linguistic Tool / Algorithm;Patterns;spacy;Precision;Pas de dataset requis
+2. Linguistic Analysis;PhraseMatcher;5 Linguistic Tool / Algorithm;Expressions;spacy;Precision;Pas de dataset requis
+2. Linguistic Analysis;DependencyMatcher;5 Linguistic Tool / Algorithm;Patterns syntaxiques;spacy;Precision;UD disponible
+2. Linguistic Analysis;Dependency Parsing;1 Academic Experiment;Parsing PDF;PyTorch / stanza;UAS, LAS;UD disponible
+2. Linguistic Analysis;Constituency Parsing;6 Theoretical Demonstration;Groupes syntaxiques;benepar / stanza;Bracket F1;Aucun treebank local
+3. Text Representation;One-Hot Encoding;5 Linguistic Tool / Algorithm;Representation de base;sklearn;Qualitatif;Pas de dataset requis
+3. Text Representation;Bag of Words;2 Baseline Model;Classification;sklearn;Accuracy, F1;Classification disponible
+3. Text Representation;Unigram / Bigram / Trigram / N-Grams;2 Baseline Model;Modeles de langue, TF-IDF;sklearn;Perplexite, F1;Corpus texte
+3. Text Representation;TF-IDF;2 Baseline Model;Classification, retrieval;sklearn;F1, Recall@K;Classification, MIRACL
+3. Text Representation;Word2Vec (CBOW, Skip-Gram);1 Academic Experiment;Embeddings de mots;gensim (a installer);Similarite;Texte brut disponible
+3. Text Representation;Negative Sampling;1 Academic Experiment;Word2Vec;gensim / code;Similarite;MIRACL negatives
+3. Text Representation;Hierarchical Softmax;1 Academic Experiment;Word2Vec;code;Similarite;Texte brut
+3. Text Representation;GloVe;1 Academic Experiment;Embeddings de mots;code / glove-python;Similarite;Texte brut
+3. Text Representation;FastText;1 Academic Experiment;Embeddings subword;fasttext (a installer);Similarite;Texte brut
+3. Text Representation;Cosine Similarity;5 Linguistic Tool / Algorithm;Similarite;numpy;Spearman;STS17
+ML;Rule-based NLP;5 Linguistic Tool / Algorithm;Extraction;code;Precision;Pas de dataset requis
+ML;Regex;5 Linguistic Tool / Algorithm;Extraction;code;Precision;Pas de dataset requis
+ML;N-Gram Language Models;2 Baseline Model;Generation, detection;code;Perplexite;Corpus texte
+ML;Conditional Random Fields;2 Baseline Model;NER, POS;sklearn-crfsuite;F1;Sequences disponibles
+ML;Classification Models;2 Baseline Model;Classification documents;sklearn;Accuracy, F1;Arabic News, Multilingual
+ML;Sequence Labeling;1 Academic Experiment;POS/NER;PyTorch;F1;UD, OpenNER

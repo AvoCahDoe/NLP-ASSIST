@@ -1,0 +1,247 @@
+{
+  "02_ARABIC_SUMMARIZATION": {
+    "test.parquet": {
+      "rows": 260,
+      "nulls": {
+        "title": 0,
+        "article": 0,
+        "summary": 0,
+        "topic": 0
+      },
+      "empty": {
+        "title": 0,
+        "article": 0,
+        "summary": 0,
+        "topic": 0
+      }
+    },
+    "train.parquet": {
+      "rows": 2075,
+      "nulls": {
+        "title": 0,
+        "article": 0,
+        "summary": 0,
+        "topic": 0
+      },
+      "empty": {
+        "title": 0,
+        "article": 0,
+        "summary": 0,
+        "topic": 0
+      }
+    },
+    "validation.parquet": {
+      "rows": 259,
+      "nulls": {
+        "title": 0,
+        "article": 0,
+        "summary": 0,
+        "topic": 0
+      },
+      "empty": {
+        "title": 0,
+        "article": 0,
+        "summary": 0,
+        "topic": 0
+      }
+    }
+  },
+  "03_XSUM_EN": {
+    "test.parquet": {
+      "rows": 11334,
+      "nulls": {
+        "document": 0,
+        "summary": 0,
+        "id": 0
+      },
+      "empty": {
+        "document": 1,
+        "summary": 0,
+        "id": 0
+      }
+    },
+    "train.parquet": {
+      "rows": 204045,
+      "nulls": {
+        "document": 0,
+        "summary": 0,
+        "id": 0
+      },
+      "empty": {
+        "document": 28,
+        "summary": 0,
+        "id": 0
+      }
+    },
+    "validation.parquet": {
+      "rows": 11332,
+      "nulls": {
+        "document": 0,
+        "summary": 0,
+        "id": 0
+      },
+      "empty": {
+        "document": 5,
+        "summary": 0,
+        "id": 0
+      }
+    }
+  },
+  "04_CNN_DAILYMAIL_EN": {
+    "test-00000-of-00001.parquet": {
+      "rows": 11490,
+      "nulls": {
+        "article": 0,
+        "highlights": 0,
+        "id": 0
+      },
+      "empty": {
+        "article": 0,
+        "highlights": 0,
+        "id": 0
+      }
+    },
+    "train-00000-of-00003.parquet": {
+      "rows": 95705,
+      "nulls": {
+        "article": 0,
+        "highlights": 0,
+        "id": 0
+      },
+      "empty": {
+        "article": 0,
+        "highlights": 0,
+        "id": 0
+      }
+    },
+    "train-00001-of-00003.parquet": {
+      "rows": 95704,
+      "nulls": {
+        "article": 0,
+        "highlights": 0,
+        "id": 0
+      },
+      "empty": {
+        "article": 0,
+        "highlights": 0,
+        "id": 0
+      }
+    },
+    "train-00002-of-00003 (1).parquet": {
+      "rows": 95704,
+      "nulls": {
+        "article": 0,
+        "highlights": 0,
+        "id": 0
+      },
+      "empty": {
+        "article": 0,
+        "highlights": 0,
+        "id": 0
+      }
+    },
+    "train-00002-of-00003.parquet": {
+      "rows": 95704,
+      "nulls": {
+        "article": 0,
+        "highlights": 0,
+        "id": 0
+      },
+      "empty": {
+        "article": 0,
+        "highlights": 0,
+        "id": 0
+      }
+    },
+    "validation-00000-of-00001.parquet": {
+      "rows": 13368,
+      "nulls": {
+        "article": 0,
+        "highlights": 0,
+        "id": 0
+      },
+      "empty": {
+        "article": 0,
+        "highlights": 0,
+        "id": 0
+      }
+    }
+  },
+  "05_ARXIV_EN": {
+    "test-00000-of-00001.parquet": {
+      "rows": 6440,
+      "nulls": {
+        "article": 0,
+        "abstract": 0
+      },
+      "empty": {
+        "article": 0,
+        "abstract": 0
+      }
+    },
+    "train-00001-of-00015.parquet": {
+      "rows": 13536,
+      "nulls": {
+        "article": 0,
+        "abstract": 0
+      },
+      "empty": {
+        "article": 8,
+        "abstract": 0
+      }
+    }
+  },
+  "XL_SUM_ARABIC": {
+    "test.parquet": {
+      "rows": 4689,
+      "nulls": {
+        "id": 0,
+        "url": 0,
+        "title": 0,
+        "summary": 0,
+        "text": 0
+      },
+      "empty": {
+        "id": 0,
+        "url": 0,
+        "title": 0,
+        "summary": 0,
+        "text": 0
+      }
+    },
+    "train.parquet": {
+      "rows": 37519,
+      "nulls": {
+        "id": 0,
+        "url": 0,
+        "title": 0,
+        "summary": 0,
+        "text": 0
+      },
+      "empty": {
+        "id": 0,
+        "url": 0,
+        "title": 0,
+        "summary": 0,
+        "text": 0
+      }
+    },
+    "validation.parquet": {
+      "rows": 4689,
+      "nulls": {
+        "id": 0,
+        "url": 0,
+        "title": 0,
+        "summary": 0,
+        "text": 0
+      },
+      "empty": {
+        "id": 0,
+        "url": 0,
+        "title": 0,
+        "summary": 0,
+        "text": 0
+      }
+    }
+  }
+}

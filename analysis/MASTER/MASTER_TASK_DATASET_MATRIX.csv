@@ -1,0 +1,12 @@
+﻿Task;Dataset_principal;Secondaire;Training;Validation;Testing;Benchmark;A_exclure;Langues;Statut
+Summarization;XSum (principal EN);CNN/DailyMail, XL-Sum Arabic;XSum train, CNN/DM train (sans doublon);XSum validation;XSum test;Aucun benchmark externe;CNN train-00002-of-00003 (1) (copie exacte);English;READY WITH LIMITATIONS
+Translation;MultiUN (ar-en, ar-fr);FLORES-200 (benchmark);MultiUN shards présents;FLORES dev;FLORES devtest;FLORES-200;Tatoeba (absent);Arabic, French, English;READY WITH LIMITATIONS
+NER;OpenNER 1.0 (arabe: main);ANERCorp (ar), OpenNER (2) (en), AdminSet-NER (fr), FrenchNER 4 Entities (fr);OpenNER main train, OpenNER (2) train, AdminSet, FrenchNER;OpenNER dev;OpenNER test;ANERCorp test (externe arabe);WikiANN (absent), Europeana (absent), OpenNER (1) (roumain/mixte);Arabic, French, English;READY WITH LIMITATIONS
+Classification;Multilingual Document Classification;Arabic News Classification;Multilingual (document type/domain);À construire (aucun split officiel);À construire (aucun split officiel);Aucun;Silent Witness (absent du disque);Arabic, French (pas d'anglais natif);READY WITH LIMITATIONS
+Embeddings;MIRACL;WikiMatrix, STS17 (benchmark);MIRACL train (ar/en/fr);Aucun split officiel;STS17 (benchmark de similarité);STS17;Aucun;Arabic, French, English;READY WITH LIMITATIONS
+POS Tagging;UD Arabic-PADT / UD English-EWT / UD French-GSD (un par langue);Aucun;UD train;UD dev;UD test;Aucun;Aucun;Arabic, French, English;READY
+Dependency Parsing;UD Arabic-PADT / UD English-EWT / UD French-GSD (mêmes fichiers que POS);Aucun;UD train;UD dev;UD test;Aucun;Aucun;Arabic, French, English;READY
+Constituency Parsing;Aucun;Aucun;Aucun;Aucun;Aucun;Aucun;Aucun;Aucun;NOT READY
+Speech ASR;FLEURS (ar_eg, fr_fr, en_us);LibriSpeech (en, propre), DVOICE (darija);FLEURS train, LibriSpeech train-clean-100, DVOICE train;FLEURS validation, LibriSpeech dev-clean;FLEURS test, LibriSpeech test-clean, DVOICE test;LibriSpeech test-clean;Aucun;Arabic (égyptien), Darija, French, English;READY WITH LIMITATIONS
+Speech TTS;Aucun dataset TTS dédié;Corpus ASR (audio+transcription) réutilisables pour expérience TTS;Non défini;Non défini;Non défini;Aucun;Aucun;Arabic, Darija, French, English;NOT READY
+PDF Documents;DocLayNet_extra (PDF+cellules texte);GovDocs1 sample (PDF sans annotations);Non défini;Non défini;Non défini;Aucun;PubLayNet (dossier vide);Non vérifié;READY WITH LIMITATIONS

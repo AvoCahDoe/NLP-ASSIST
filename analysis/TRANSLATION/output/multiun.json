@@ -1,0 +1,503 @@
+{
+  "dataset": "MultiUN",
+  "format": "Parquet",
+  "path": "DATASETS/TRANSLATION/MultiUN",
+  "files": [
+    {
+      "file": "train-00000-of-00009.parquet",
+      "rows": 1084348,
+      "size_mb": 205.471,
+      "field_names": [
+        "ar",
+        "en"
+      ],
+      "source_language": "ar",
+      "target_language": "en",
+      "source_stats": {
+        "label": "ar",
+        "rows": 1084348,
+        "null": 0,
+        "empty": 0,
+        "too_short_lt3_words": 49092,
+        "too_long_gt100_words": 4210,
+        "very_long_gt200_words": 525,
+        "lengths": {
+          "count": 1084348,
+          "mean": 22.59,
+          "median": 20.0,
+          "p05": 3.0,
+          "p95": 52.0,
+          "min": 1,
+          "max": 65559,
+          "buckets": {
+            "0": 0,
+            "1-5": 139645,
+            "6-10": 156508,
+            "11-20": 330082,
+            "21-40": 420218,
+            "41-80": 123205,
+            "81-160": 9303,
+            ">160": 987
+          },
+          "chars_mean": 140.73,
+          "chars_median": 120.0,
+          "chars_max": 405601
+        },
+        "flags": {
+          "replacement_char": 0,
+          "control_char": 0,
+          "mojibake": 1,
+          "url": 3533,
+          "html": 117,
+          "newline": 0,
+          "rtl_controls": 762,
+          "presentation_forms": 981,
+          "arabic_diacritics": 206845,
+          "french_accents": 1349
+        },
+        "rows_arabic_majority": 1058489,
+        "rows_latin_majority": 21883,
+        "mean_arabic_char_ratio": 0.7859,
+        "mean_latin_char_ratio": 0.0172,
+        "flags_share": {
+          "replacement_char": 0.0,
+          "control_char": 0.0,
+          "mojibake": 0.0,
+          "url": 0.0033,
+          "html": 0.0001,
+          "newline": 0.0,
+          "rtl_controls": 0.0007,
+          "presentation_forms": 0.0009,
+          "arabic_diacritics": 0.1908,
+          "french_accents": 0.0012
+        }
+      },
+      "target_stats": {
+        "label": "en",
+        "rows": 1084348,
+        "null": 0,
+        "empty": 0,
+        "too_short_lt3_words": 55368,
+        "too_long_gt100_words": 8109,
+        "very_long_gt200_words": 869,
+        "lengths": {
+          "count": 1084348,
+          "mean": 25.9,
+          "median": 22.0,
+          "p05": 2.0,
+          "p95": 60.0,
+          "min": 1,
+          "max": 56768,
+          "buckets": {
+            "0": 0,
+            "1-5": 131939,
+            "6-10": 128317,
+            "11-20": 273982,
+            "21-40": 438461,
+            "41-80": 178093,
+            "81-160": 17737,
+            ">160": 1664
+          },
+          "chars_mean": 170.37,
+          "chars_median": 146.0,
+          "chars_max": 371250
+        },
+        "flags": {
+          "replacement_char": 0,
+          "control_char": 0,
+          "mojibake": 12,
+          "url": 3619,
+          "html": 150,
+          "newline": 0,
+          "rtl_controls": 79,
+          "presentation_forms": 2,
+          "arabic_diacritics": 1,
+          "french_accents": 10371
+        },
+        "rows_arabic_majority": 0,
+        "rows_latin_majority": 1079242,
+        "mean_arabic_char_ratio": 0.0,
+        "mean_latin_char_ratio": 0.8109,
+        "flags_share": {
+          "replacement_char": 0.0,
+          "control_char": 0.0,
+          "mojibake": 0.0,
+          "url": 0.0033,
+          "html": 0.0001,
+          "newline": 0.0,
+          "rtl_controls": 0.0001,
+          "presentation_forms": 0.0,
+          "arabic_diacritics": 0.0,
+          "french_accents": 0.0096
+        }
+      },
+      "duplicates": {
+        "source_rows_duplicated": 153486,
+        "source_normalized_rows_duplicated": 155210,
+        "target_rows_duplicated": 186164,
+        "pair_rows_duplicated": 126726,
+        "pair_normalized_rows_duplicated": 131185,
+        "unique_source": 930862,
+        "unique_source_normalized": 929138,
+        "unique_target": 898184,
+        "unique_pair": 957622
+      },
+      "identical_source_target_normalized": 14555,
+      "length_ratio_extremes": 17010,
+      "length_ratio_stats": {
+        "count": 1084348,
+        "mean": 1.2021,
+        "median": 1.125,
+        "p05": 0.7037,
+        "p95": 1.7333,
+        "min": 0.0018,
+        "max": 1096.0
+      },
+      "script_checks": {
+        "rows_source_not_arabic_majority": 25859,
+        "rows_source_latin_majority": 20134,
+        "rows_target_arabic_majority": 0,
+        "rows_target_not_latin_majority": 5106,
+        "rows_source_with_nbsp": 45739,
+        "rows_target_with_nbsp": 42589,
+        "rows_source_leading_trailing_ws": 0,
+        "rows_target_leading_trailing_ws": 0
+      },
+      "vocabulary": {
+        "ar": {
+          "sample_texts": 100000,
+          "tokens": 2307620,
+          "unique_tokens": 98638,
+          "type_token_ratio": 0.0427
+        },
+        "en": {
+          "sample_texts": 100000,
+          "tokens": 2664462,
+          "unique_tokens": 36537,
+          "type_token_ratio": 0.0137
+        },
+        "sampling": "1 ligne sur 10 (échantillon systématique, max 100000 lignes)"
+      },
+      "examples": [
+        {
+          "source": "نيويورك، 2 - 27 أيار/مايو 2005",
+          "target": "New York, 2-27 May 2005"
+        },
+        {
+          "source": "بيان مقدم من وفد ماليزيا باسم مجموعة دول عدم الانحياز الأطراف في معاهدة عدم انتشار الأسلحة النووية، في الجلسة العامة لمؤتمر الأطراف في معاهدة عدم انتشار الأسلحة النووية لاستعراض المعاهدة عام 2005، بشأن إقرار جدول الأعمال، نيويورك، 11 أيار/مايو 2005",
+          "target": "Statement by the delegation of Malaysia, on behalf of the Group of Non-Aligned States Parties to the Treaty on the Non-Proliferation of Nuclear Weapons, at the plenary of the 2005 Review Conference of the Parties to the Treaty on the Non-Proliferation of Nuclear Weapons, concerning the adoption of the agenda, New York, 11 May 2005"
+        },
+        {
+          "source": "1 - ترحب دول عدم الانحياز الأطراف في معاهدة عدم انتشار الأسلحة النووية بإقرار جدول أعمال مؤتمر الأطراف في معاهدة عدم انتشار الأسلحة النووية لاستعراض المعاهدة عام 2005.",
+          "target": "The Non-Aligned States Parties to the NPT welcome the adoption of the agenda of the 2005 Review Conference of the Parties to the NPT."
+        }
+      ],
+      "direction": "ar-en",
+      "anomaly_examples": {
+        "latin_in_source": [
+          {
+            "source": "مؤسسة Surgir",
+            "target": "Fondation Surgir"
+          },
+          {
+            "source": "منظمة الأرض الحية (Terre vivante)",
+            "target": "Terre Vivante"
+          },
+          {
+            "source": "مؤسسةEcospirituality",
+            "target": "Ecospirituality Foundation"
+          },
+          {
+            "source": "Europlatforms",
+            "target": "Europlatforms"
+          },
+          {
+            "source": "Evangelical Fellowship of India Commission on Relief",
+            "target": "Evangelical Fellowship of India Commission on Relief"
+          }
+        ],
+        "arabic_in_target": [],
+        "very_long": [
+          {
+            "words_source": 239,
+            "source": "أفغانستان، ألبانيا، الجزائر، أندورا، أنغولا، أنتيغوا وبربودا، الأرجنتين، أرمينيا، النمسا، أذربيجان، جزر البهاما، البحرين، بنغلاديش، بربادوس، بيلاروس، بلجيكا، بليز، بنن، بوتان، بوليفيا، البوسنة والهرسك، بوتسوانا، البرازيل، بروني دار السلام، بلغاريا، بوركينا فاسو، بوروندي، كمبوديا، الكاميرون، الرأس ال"
+          },
+          {
+            "words_source": 234,
+            "source": "أفغانستان، ألبانيا، الجزائر، أندورا، أنغولا، أنتيغوا وبربودا، الأرجنتين، أرمينيا، النمسا، أذربيجان، جزر البهاما، البحرين، بنغلاديش، بربادوس، بيلاروس، بلجيكا، بليز، بنن، بوتان، بوليفيا، البوسنة والهرسك، بوتسوانا، البرازيل، بروني دار السلام، بلغاريا، بوركينا فاسو، بوروندي، كمبوديا، الكاميرون، كندا، ال"
+          },
+          {
+            "words_source": 238,
+            "source": "أفغانستان، ألبانيا، الجزائر، أندورا، أنغولا، أنتيغوا وبربودا، الأرجنتين، أرمينيا، النمسا، أذربيجان، جزر البهاما، البحرين، بنغلاديش، بربادوس، بيلاروس، بلجيكا، بليز، بنن، بوتان، بوليفيا، البوسنة والهرسك، بوتسوانا، البرازيل، بروني دار السلام، بلغاريا، بوركينا فاسو، بوروندي، كمبوديا، الكاميرون، الرأس ال"
+          },
+          {
+            "words_source": 238,
+            "source": "أفغانستان، ألبانيا، الجزائر، أندورا، أنغولا، أنتيغوا وبربودا، الأرجنتين، أرمينيا، أستراليا، النمسا، أذربيجان، جزر البهاما، البحرين، بنغلاديش، بربادوس، بيلاروس، بلجيكا، بليز، بنن، بوتان، بوليفيا، البوسنة والهرسك، بوتسوانا، البرازيل، بروني دار السلام، بلغاريا، بوركينا فاسو، بوروندي، كمبوديا، الكاميرون"
+          },
+          {
+            "words_source": 243,
+            "source": "أفغانستان، ألبانيا، الجزائر، أندورا، أنغولا، أنتيغوا وبربودا، الأرجنتين، أرمينيا، أستراليا، النمسا، أذربيجان، جزر البهاما، البحرين، بنغلاديش، بربادوس، بيلاروس، بلجيكا، بليز، بنن، بوتان، بوليفيا، البوسنة والهرسك، بوتسوانا، البرازيل، بروني دار السلام، بلغاريا، بوركينا فاسو، بوروندي، كمبوديا، الكاميرون"
+          }
+        ]
+      }
+    },
+    {
+      "file": "train-00000-of-00010.parquet",
+      "rows": 992957,
+      "size_mb": 201.151,
+      "field_names": [
+        "ar",
+        "fr"
+      ],
+      "source_language": "ar",
+      "target_language": "fr",
+      "source_stats": {
+        "label": "ar",
+        "rows": 992957,
+        "null": 0,
+        "empty": 0,
+        "too_short_lt3_words": 46095,
+        "too_long_gt100_words": 3849,
+        "very_long_gt200_words": 414,
+        "lengths": {
+          "count": 992957,
+          "mean": 22.6,
+          "median": 20.0,
+          "p05": 3.0,
+          "p95": 52.0,
+          "min": 1,
+          "max": 36995,
+          "buckets": {
+            "0": 0,
+            "1-5": 130652,
+            "6-10": 142430,
+            "11-20": 296756,
+            "21-40": 385397,
+            "41-80": 115451,
+            "81-160": 8716,
+            ">160": 846
+          },
+          "chars_mean": 140.68,
+          "chars_median": 121.0,
+          "chars_max": 233287
+        },
+        "flags": {
+          "replacement_char": 0,
+          "control_char": 0,
+          "mojibake": 1,
+          "url": 3011,
+          "html": 52,
+          "newline": 0,
+          "rtl_controls": 223,
+          "presentation_forms": 834,
+          "arabic_diacritics": 187842,
+          "french_accents": 1347
+        },
+        "rows_arabic_majority": 968815,
+        "rows_latin_majority": 20280,
+        "mean_arabic_char_ratio": 0.7855,
+        "mean_latin_char_ratio": 0.0173,
+        "flags_share": {
+          "replacement_char": 0.0,
+          "control_char": 0.0,
+          "mojibake": 0.0,
+          "url": 0.003,
+          "html": 0.0001,
+          "newline": 0.0,
+          "rtl_controls": 0.0002,
+          "presentation_forms": 0.0008,
+          "arabic_diacritics": 0.1892,
+          "french_accents": 0.0014
+        }
+      },
+      "target_stats": {
+        "label": "fr",
+        "rows": 992957,
+        "null": 0,
+        "empty": 0,
+        "too_short_lt3_words": 47208,
+        "too_long_gt100_words": 11525,
+        "very_long_gt200_words": 959,
+        "lengths": {
+          "count": 992957,
+          "mean": 29.24,
+          "median": 25.0,
+          "p05": 3.0,
+          "p95": 68.0,
+          "min": 1,
+          "max": 48005,
+          "buckets": {
+            "0": 0,
+            "1-5": 109985,
+            "6-10": 106703,
+            "11-20": 211873,
+            "21-40": 389722,
+            "41-80": 218861,
+            "81-160": 26122,
+            ">160": 1992
+          },
+          "chars_mean": 192.72,
+          "chars_median": 166.0,
+          "chars_max": 313333
+        },
+        "flags": {
+          "replacement_char": 0,
+          "control_char": 0,
+          "mojibake": 63,
+          "url": 3008,
+          "html": 1340,
+          "newline": 0,
+          "rtl_controls": 11,
+          "presentation_forms": 2,
+          "arabic_diacritics": 0,
+          "french_accents": 896367
+        },
+        "rows_arabic_majority": 0,
+        "rows_latin_majority": 988125,
+        "mean_arabic_char_ratio": 0.0,
+        "mean_latin_char_ratio": 0.7742,
+        "flags_share": {
+          "replacement_char": 0.0,
+          "control_char": 0.0,
+          "mojibake": 0.0001,
+          "url": 0.003,
+          "html": 0.0013,
+          "newline": 0.0,
+          "rtl_controls": 0.0,
+          "presentation_forms": 0.0,
+          "arabic_diacritics": 0.0,
+          "french_accents": 0.9027
+        }
+      },
+      "duplicates": {
+        "source_rows_duplicated": 145840,
+        "source_normalized_rows_duplicated": 147435,
+        "target_rows_duplicated": 159323,
+        "pair_rows_duplicated": 110728,
+        "pair_normalized_rows_duplicated": 118673,
+        "unique_source": 847117,
+        "unique_source_normalized": 845522,
+        "unique_target": 833634,
+        "unique_pair": 882229
+      },
+      "identical_source_target_normalized": 11304,
+      "length_ratio_extremes": 15979,
+      "length_ratio_stats": {
+        "count": 992957,
+        "mean": 1.3442,
+        "median": 1.2692,
+        "p05": 0.75,
+        "p95": 2.0,
+        "min": 0.0018,
+        "max": 1340.0
+      },
+      "script_checks": {
+        "rows_source_not_arabic_majority": 24142,
+        "rows_source_latin_majority": 18754,
+        "rows_target_arabic_majority": 0,
+        "rows_target_not_latin_majority": 4832,
+        "rows_source_with_nbsp": 41470,
+        "rows_target_with_nbsp": 228094,
+        "rows_source_leading_trailing_ws": 0,
+        "rows_target_leading_trailing_ws": 0
+      },
+      "vocabulary": {
+        "ar": {
+          "sample_texts": 100000,
+          "tokens": 2339347,
+          "unique_tokens": 100203,
+          "type_token_ratio": 0.0428
+        },
+        "fr": {
+          "sample_texts": 100000,
+          "tokens": 3162341,
+          "unique_tokens": 45807,
+          "type_token_ratio": 0.0145
+        },
+        "sampling": "1 ligne sur 9 (échantillon systématique, max 100000 lignes)"
+      },
+      "examples": [
+        {
+          "source": "نيويورك، 2 - 27 أيار/مايو 2005",
+          "target": "New York, 2-27 mai 2005"
+        },
+        {
+          "source": "بيان مقدم من وفد ماليزيا باسم مجموعة دول عدم الانحياز الأطراف في معاهدة عدم انتشار الأسلحة النووية، في الجلسة العامة لمؤتمر الأطراف في معاهدة عدم انتشار الأسلحة النووية لاستعراض المعاهدة عام 2005، بشأن إقرار جدول الأعمال، نيويورك، 11 أيار/مايو 2005",
+          "target": "Déclaration faite par la délégation malaisienne, au nom du Groupe des pays non alignés qui sont Parties au Traité sur la non-prolifération des armes nucléaires, à la séance plénière de la Conférence des Parties chargée d'examiner le Traité sur la non-prolifération des armes nucléaires, concernant l'adoption de l'ordre du jour, tenue à New York le 11 mai 2005"
+        },
+        {
+          "source": "1 - ترحب دول عدم الانحياز الأطراف في معاهدة عدم انتشار الأسلحة النووية بإقرار جدول أعمال مؤتمر الأطراف في معاهدة عدم انتشار الأسلحة النووية لاستعراض المعاهدة عام 2005.",
+          "target": "Les pays non alignés qui sont Parties au TNP se félicitent de l'adoption de l'ordre du jour de la Conférence des Parties chargée d'examiner le Traité sur la non-prolifération des armes nucléaires en 2005."
+        }
+      ],
+      "direction": "ar-fr",
+      "anomaly_examples": {
+        "latin_in_source": [
+          {
+            "source": "مؤسسة Surgir",
+            "target": "Alliance des femmes arabes"
+          },
+          {
+            "source": "منظمة الأرض الحية (Terre vivante)",
+            "target": "Congrégation de Notre-Dame de Charité du Bon Pasteur"
+          },
+          {
+            "source": "صندوق Tearfund",
+            "target": "Earthcorps"
+          },
+          {
+            "source": "Associazione Volontari Per Il Servizion Internazionale",
+            "target": "Egyptian Aids Society"
+          },
+          {
+            "source": "منظمة Earthcorps",
+            "target": "Human Lactation Center"
+          }
+        ],
+        "arabic_in_target": [],
+        "very_long": [
+          {
+            "words_source": 239,
+            "source": "أفغانستان، ألبانيا، الجزائر، أندورا، أنغولا، أنتيغوا وبربودا، الأرجنتين، أرمينيا، النمسا، أذربيجان، جزر البهاما، البحرين، بنغلاديش، بربادوس، بيلاروس، بلجيكا، بليز، بنن، بوتان، بوليفيا، البوسنة والهرسك، بوتسوانا، البرازيل، بروني دار السلام، بلغاريا، بوركينا فاسو، بوروندي، كمبوديا، الكاميرون، الرأس ال"
+          },
+          {
+            "words_source": 234,
+            "source": "أفغانستان، ألبانيا، الجزائر، أندورا، أنغولا، أنتيغوا وبربودا، الأرجنتين، أرمينيا، النمسا، أذربيجان، جزر البهاما، البحرين، بنغلاديش، بربادوس، بيلاروس، بلجيكا، بليز، بنن، بوتان، بوليفيا، البوسنة والهرسك، بوتسوانا، البرازيل، بروني دار السلام، بلغاريا، بوركينا فاسو، بوروندي، كمبوديا، الكاميرون، كندا، ال"
+          },
+          {
+            "words_source": 238,
+            "source": "أفغانستان، ألبانيا، الجزائر، أندورا، أنغولا، أنتيغوا وبربودا، الأرجنتين، أرمينيا، النمسا، أذربيجان، جزر البهاما، البحرين، بنغلاديش، بربادوس، بيلاروس، بلجيكا، بليز، بنن، بوتان، بوليفيا، البوسنة والهرسك، بوتسوانا، البرازيل، بروني دار السلام، بلغاريا، بوركينا فاسو، بوروندي، كمبوديا، الكاميرون، الرأس ال"
+          },
+          {
+            "words_source": 238,
+            "source": "أفغانستان، ألبانيا، الجزائر، أندورا، أنغولا، أنتيغوا وبربودا، الأرجنتين، أرمينيا، أستراليا، النمسا، أذربيجان، جزر البهاما، البحرين، بنغلاديش، بربادوس، بيلاروس، بلجيكا، بليز، بنن، بوتان، بوليفيا، البوسنة والهرسك، بوتسوانا، البرازيل، بروني دار السلام، بلغاريا، بوركينا فاسو، بوروندي، كمبوديا، الكاميرون"
+          },
+          {
+            "words_source": 243,
+            "source": "أفغانستان، ألبانيا، الجزائر، أندورا، أنغولا، أنتيغوا وبربودا، الأرجنتين، أرمينيا، أستراليا، النمسا، أذربيجان، جزر البهاما، البحرين، بنغلاديش، بربادوس، بيلاروس، بلجيكا، بليز، بنن، بوتان، بوليفيا، البوسنة والهرسك، بوتسوانا، البرازيل، بروني دار السلام، بلغاريا، بوركينا فاسو، بوروندي، كمبوديا، الكاميرون"
+          }
+        ]
+      }
+    }
+  ],
+  "directions": [
+    "ar-en",
+    "ar-fr"
+  ],
+  "text_type": "Documents officiels des Nations Unies (administratif / diplomatique / juridique)",
+  "splits": {
+    "train": 2077305,
+    "validation": 0,
+    "test": 0,
+    "comment": "Aucun fichier validation/test présent ; splits à créer soi-même."
+  },
+  "notes": [],
+  "rows_total": 2077305,
+  "pairs_total": 2077305,
+  "cross_file": {
+    "train-00000-of-00009.parquet__train-00000-of-00010.parquet": {
+      "unique_source_shared": 791764,
+      "share_of_smaller_file": 0.9364
+    }
+  }
+}

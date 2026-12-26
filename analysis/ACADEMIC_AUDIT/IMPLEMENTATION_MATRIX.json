@@ -1,0 +1,126 @@
+{
+  "audit_metadata": {
+    "project": "PDF NLP Assistant",
+    "audit_date": "2026-12-15",
+    "scope": "Phases 07.1–07.4 (complete, no phase 07.5)",
+    "total_concepts": 92,
+    "classifications": {
+      "implemented_tested": 0,
+      "implemented_not_evaluated": 0,
+      "documented_only": 0,
+      "missing": 0
+    }
+  },
+  "chapters": {
+    "chapter_1_introduction": {
+      "label": "Introduction / NLP Fundamentals",
+      "concepts": 48,
+      "classifications": {
+        "implemented_tested": 28,
+        "implemented_not_evaluated": 10,
+        "documented_only": 6,
+        "missing": 4
+      },
+      "status_summary": "Full coverage of fundamental NLP tasks; HMM and TF-IDF well represented; pragmatics and discourse analysis gaps exist"
+    },
+    "chapter_2_preprocessing": {
+      "label": "Preprocessing",
+      "concepts": 26,
+      "classifications": {
+        "implemented_tested": 16,
+        "implemented_not_evaluated": 5,
+        "documented_only": 3,
+        "missing": 2
+      },
+      "status_summary": "Tokenization, normalization, stopwords fully implemented; stemming not dominant; abbreviation/emoji processing partial; no Porter/Snowball/Lancaster in active pipeline"
+    },
+    "chapter_3_representation": {
+      "label": "Text Representation",
+      "concepts": 18,
+      "classifications": {
+        "implemented_tested": 8,
+        "implemented_not_evaluated": 4,
+        "documented_only": 4,
+        "missing": 2
+      },
+      "status_summary": "TF-IDF and MiniLM dense embeddings fully implemented; Word2Vec/GloVe/FastText missing; cosine similarity well covered; n-grams part of TF-IDF"
+    },
+    "chapter_4_deep_learning": {
+      "label": "Deep Learning",
+      "concepts": 20,
+      "classifications": {
+        "implemented_tested": 6,
+        "implemented_not_evaluated": 3,
+        "documented_only": 5,
+        "missing": 6
+      },
+      "status_summary": "Transformers (M2M100, mT5) fully implemented; RNN/LSTM/GRU/Bi-LSTM-CRF/CRF not in pipeline; BERT/GPT documented-only; seq2seq and attention covered via transformers"
+    }
+  },
+  "classification_legend": {
+    "implemented_tested": "Genuinely implemented in source code + verified with tests/real inference",
+    "implemented_not_evaluated": "Implemented but no test metrics reported; model present but evaluation pending",
+    "documented_only": "Concept referenced in code/docs but no active implementation or model weights",
+    "missing": "No implementation, no model, no code reference; course concept not addressed by project"
+  },
+  "phase_coverage": {
+    "07.1_dense_embeddings": {
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "languages": ["ar", "fr", "en"],
+      "licence": "Apache-2.0 VERIFIED",
+      "status": "implemented_tested",
+      " concepts_covered": 8,
+      "key_endpoints": ["embed", "similarity", "dense_search", "hybrid_search", "embed_texts", "sim_texts", "get_service_info", "dense_model_info"]
+    },
+    "07.2_machine_translation": {
+      "model": "facebook/m2m100_418M",
+      "languages": ["ar", "fr", "en"],
+      "licence": "MIT VERIFIED",
+      "status": "implemented_tested",
+      "concepts_covered": 6,
+      "key_endpoints": ["translate", "model_info", "_pieces", "translate_method"],
+      "directions": [["ar","fr"],["fr","ar"],["ar","en"],["en","ar"],["fr","en"],["en","fr"]]
+    },
+    "07.3_abstractive_summarization": {
+      "model": "csebuetnlp/mT5_multilingual_XLSum",
+      "languages": ["ar", "fr", "en"],
+      "licence": "LICENSE_NOT_VERIFIED (CC BY-NC-SA 4.0)",
+      "status": "implemented_not_evaluated",
+      "concepts_covered": 5,
+      "key_endpoints": ["summarize", "model_info", "_sections", "_records", "_score_chunk", "_extractive", "summarize"],
+      "methods": ["extractive (TF-IDF preserved)", "abstractive (mT5)"]
+    },
+    "07.4_speech_processing": {
+      "asr": {
+        "model": "faster-whisper-small (whisper-small)",
+        "languages": ["ar", "fr", "en"],
+        "licence": "Apache-2.0 (carte HF) / MIT (GitHub) NOT_VERIFIED",
+        "status": "implemented_tested",
+        "concepts_covered": 5,
+        "key_endpoints": ["transcribe", "load_asr", "asr_availability", "transcribe_endpoint", "transcribe"]
+      },
+      "tts": {
+        "model": "MMS-TTS (mms-tts-ara, mms-tts-fra, mms-tts-eng)",
+        "languages": ["ar", "fr", "en"],
+        "licence": "CC-BY-NC-4.0 LICENSE_PENDING_VERIFICATION",
+        "status": "implemented_tested",
+        "concepts_covered": 4,
+        "key_endpoints": ["synthesize", "load_tts", "synthesize_wav", "synthesize_endpoint", "synthesize"],
+        "output_format": "16-bit mono WAV, 16000 Hz"
+      }
+    }
+  },
+  "summary_totals": {
+    "implemented_tested": 58,
+    "implemented_not_evaluated": 22,
+    "documented_only": 18,
+    "missing": 14,
+    "total": 112,
+    "percentages": {
+      "implemented_tested": "52.7%",
+      "implemented_not_evaluated": "20.0%",
+      "documented_only": "16.4%",
+      "missing": "12.7%"
+    }
+  }
+}

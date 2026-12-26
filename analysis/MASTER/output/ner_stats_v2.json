@@ -1,0 +1,493 @@
+{
+  "ANERCorp": {
+    "rows_tokens": 25008,
+    "sentences": null,
+    "unique_forms": 9075,
+    "tag_counts": {
+      "O": 21633,
+      "B-PERS": 858,
+      "B-LOC": 668,
+      "I-PERS": 641,
+      "B-ORG": 450,
+      "I-ORG": 275,
+      "B-MISC": 235,
+      "I-MISC": 165,
+      "I-LOC": 83
+    },
+    "entities": 2285,
+    "entity_types": {
+      "PERS": 907,
+      "LOC": 676,
+      "ORG": 459,
+      "MISC": 243
+    },
+    "script": {
+      "arabic_chars": 107979,
+      "latin_chars": 349,
+      "dominant": "ar"
+    },
+    "splits": {
+      "test": 25008
+    },
+    "empty_tokens": 0
+  },
+  "AdminSet-NER": {
+    "0000 (1).parquet": {
+      "segments": 729,
+      "tokens": 46195,
+      "tag_counts": {
+        "O": 41212,
+        "I-ORG": 1476,
+        "I-PER": 1092,
+        "B-ORG": 770,
+        "B-PER": 764,
+        "B-LOC": 454,
+        "I-LOC": 427
+      },
+      "entities": 1988,
+      "entity_types": {
+        "ORG": 770,
+        "PER": 764,
+        "LOC": 454
+      },
+      "script": {
+        "arabic_chars": 0,
+        "latin_chars": 201432,
+        "dominant": "lat"
+      }
+    },
+    "0000 (2).parquet": {
+      "segments": 85,
+      "tokens": 6786,
+      "tag_counts": {
+        "O": 6092,
+        "I-ORG": 203,
+        "I-PER": 138,
+        "B-PER": 124,
+        "B-ORG": 123,
+        "I-LOC": 54,
+        "B-LOC": 52
+      },
+      "entities": 299,
+      "entity_types": {
+        "PER": 124,
+        "ORG": 123,
+        "LOC": 52
+      },
+      "script": {
+        "arabic_chars": 0,
+        "latin_chars": 27063,
+        "dominant": "lat"
+      }
+    }
+  },
+  "FrenchNER 4 Entities": {
+    "0000 (1).parquet": {
+      "segments": 24131,
+      "tokens": 614347,
+      "label_token_counts": {
+        "0": 544580,
+        "1": 24034,
+        "3": 21585,
+        "4": 18221,
+        "2": 5927
+      },
+      "label_span_counts": {
+        "3": 15434,
+        "1": 12295,
+        "4": 10235,
+        "2": 2778
+      },
+      "label_examples": {
+        "2": "France",
+        "3": "France",
+        "1": "Stéphane",
+        "4": "Le"
+      },
+      "sources": {
+        "multinerd": 17310,
+        "wikiner": 5994,
+        "multiconer": 827
+      },
+      "label_counts_by_source": {
+        "wikiner": {
+          "0": 137107,
+          "3": 7204,
+          "1": 5481,
+          "4": 3828,
+          "2": 2121
+        },
+        "multinerd": {
+          "0": 397409,
+          "1": 17484,
+          "3": 13992,
+          "4": 13557,
+          "2": 3478
+        },
+        "multiconer": {
+          "0": 10064,
+          "1": 1069,
+          "4": 836,
+          "3": 389,
+          "2": 328
+        }
+      },
+      "script": {
+        "arabic_chars": 10,
+        "latin_chars": 2516800,
+        "dominant": "lat"
+      }
+    },
+    "0000 (2).parquet": {
+      "segments": 31885,
+      "tokens": 812847,
+      "label_token_counts": {
+        "0": 720623,
+        "1": 32870,
+        "3": 29683,
+        "4": 21760,
+        "2": 7911
+      },
+      "label_span_counts": {
+        "3": 21205,
+        "1": 17404,
+        "4": 11972,
+        "2": 3887
+      },
+      "label_examples": {
+        "3": "Manhattan",
+        "1": "Richard",
+        "4": "X",
+        "2": "Massachusetts"
+      },
+      "sources": {
+        "multinerd": 17637,
+        "wikiner": 13393,
+        "multiconer": 855
+      },
+      "label_counts_by_source": {
+        "wikiner": {
+          "0": 305034,
+          "3": 15213,
+          "1": 13324,
+          "4": 8176,
+          "2": 3894
+        },
+        "multinerd": {
+          "0": 405176,
+          "1": 18567,
+          "3": 14083,
+          "4": 12710,
+          "2": 3636
+        },
+        "multiconer": {
+          "0": 10413,
+          "1": 979,
+          "4": 874,
+          "3": 387,
+          "2": 381
+        }
+      },
+      "script": {
+        "arabic_chars": 19,
+        "latin_chars": 3348021,
+        "dominant": "lat"
+      }
+    }
+  },
+  "OpenNER 1.0": {
+    "dev-00000-of-00001 (1).parquet": {
+      "sentences": 2001,
+      "tokens": 25149,
+      "labels_present": 7,
+      "tag_counts": {
+        "O": 23653,
+        "B-LOC": 399,
+        "B-PER": 343,
+        "B-ORG": 224,
+        "I-PER": 196,
+        "I-ORG": 186,
+        "I-LOC": 148
+      },
+      "entities": 966,
+      "entity_types": {
+        "LOC": 399,
+        "PER": 343,
+        "ORG": 224
+      },
+      "script": {
+        "arabic_chars": 0,
+        "latin_chars": 97115,
+        "dominant": "lat"
+      }
+    },
+    "dev-00000-of-00001.parquet": {
+      "sentences": 710,
+      "tokens": 19519,
+      "labels_present": 9,
+      "tag_counts": {
+        "O": 17630,
+        "B-MISC": 660,
+        "I-MISC": 439,
+        "B-PER": 292,
+        "B-LOC": 146,
+        "B-ORG": 114,
+        "I-ORG": 106,
+        "I-PER": 89,
+        "I-LOC": 43
+      },
+      "entities": 1212,
+      "entity_types": {
+        "MISC": 660,
+        "PER": 292,
+        "LOC": 146,
+        "ORG": 114
+      },
+      "script": {
+        "arabic_chars": 79816,
+        "latin_chars": 1090,
+        "dominant": "ar"
+      }
+    },
+    "test-00000-of-00001 (1).parquet": {
+      "sentences": 2000,
+      "tokens": 88469,
+      "labels_present": 31,
+      "tag_counts": {
+        "O": 65552,
+        "B-PER": 4230,
+        "I-PER": 2186,
+        "I-ORG": 2143,
+        "I-DATETIME": 2009,
+        "B-GPE": 1728,
+        "B-DATETIME": 1625,
+        "B-ORG": 1312,
+        "B-NUM": 1187,
+        "I-ART": 909,
+        "B-NORP": 781,
+        "I-LOC": 503,
+        "I-MONEY": 393,
+        "I-PERIOD": 392,
+        "I-EVENT": 387,
+        "B-LOC": 373,
+        "I-FACILITY": 364,
+        "B-ORDINAL": 304,
+        "I-GPE": 273,
+        "B-ART": 263,
+        "B-QUANTITY": 246,
+        "B-MONEY": 224,
+        "B-PERIOD": 197,
+        "I-ORDINAL": 180,
+        "I-QUANTITY": 177,
+        "B-FACILITY": 173,
+        "B-EVENT": 169,
+        "B-LANG": 73,
+        "I-NUM": 51,
+        "I-LANG": 42,
+        "I-NORP": 23
+      },
+      "entities": 12885,
+      "entity_types": {
+        "PER": 4230,
+        "GPE": 1728,
+        "DATETIME": 1625,
+        "ORG": 1312,
+        "NUM": 1187,
+        "NORP": 781,
+        "LOC": 373,
+        "ORDINAL": 304,
+        "ART": 263,
+        "QUANTITY": 246,
+        "MONEY": 224,
+        "PERIOD": 197,
+        "FACILITY": 173,
+        "EVENT": 169,
+        "LANG": 73
+      },
+      "script": {
+        "arabic_chars": 0,
+        "latin_chars": 368247,
+        "dominant": "lat"
+      }
+    },
+    "test-00000-of-00001 (2).parquet": {
+      "sentences": 2077,
+      "tokens": 25097,
+      "labels_present": 7,
+      "tag_counts": {
+        "O": 23418,
+        "B-PER": 449,
+        "B-ORG": 322,
+        "B-LOC": 317,
+        "I-ORG": 276,
+        "I-PER": 243,
+        "I-LOC": 72
+      },
+      "entities": 1088,
+      "entity_types": {
+        "PER": 449,
+        "ORG": 322,
+        "LOC": 317
+      },
+      "script": {
+        "arabic_chars": 0,
+        "latin_chars": 95792,
+        "dominant": "lat"
+      }
+    },
+    "test-00000-of-00001.parquet": {
+      "sentences": 605,
+      "tokens": 18284,
+      "labels_present": 9,
+      "tag_counts": {
+        "O": 15585,
+        "B-MISC": 722,
+        "I-MISC": 516,
+        "B-PER": 424,
+        "I-PER": 330,
+        "B-LOC": 326,
+        "I-LOC": 155,
+        "I-ORG": 124,
+        "B-ORG": 102
+      },
+      "entities": 1574,
+      "entity_types": {
+        "MISC": 722,
+        "PER": 424,
+        "LOC": 326,
+        "ORG": 102
+      },
+      "script": {
+        "arabic_chars": 74839,
+        "latin_chars": 3752,
+        "dominant": "ar"
+      }
+    },
+    "train-00000-of-00001 (1).parquet": {
+      "sentences": 9000,
+      "tokens": 405649,
+      "labels_present": 31,
+      "tag_counts": {
+        "O": 302952,
+        "B-PER": 19167,
+        "I-PER": 9476,
+        "I-ORG": 8903,
+        "I-DATETIME": 8542,
+        "B-GPE": 8193,
+        "B-DATETIME": 6960,
+        "B-NUM": 5734,
+        "B-ORG": 5688,
+        "I-ART": 4033,
+        "B-NORP": 3673,
+        "I-LOC": 2176,
+        "I-MONEY": 1977,
+        "I-EVENT": 1859,
+        "I-PERIOD": 1842,
+        "B-LOC": 1824,
+        "I-FACILITY": 1713,
+        "B-ORDINAL": 1377,
+        "I-GPE": 1243,
+        "B-QUANTITY": 1161,
+        "B-ART": 1157,
+        "B-MONEY": 1041,
+        "I-ORDINAL": 877,
+        "B-PERIOD": 862,
+        "B-FACILITY": 840,
+        "B-EVENT": 826,
+        "I-QUANTITY": 790,
+        "B-LANG": 342,
+        "I-NUM": 214,
+        "I-LANG": 147,
+        "I-NORP": 60
+      },
+      "entities": 58845,
+      "entity_types": {
+        "PER": 19167,
+        "GPE": 8193,
+        "DATETIME": 6960,
+        "NUM": 5734,
+        "ORG": 5688,
+        "NORP": 3673,
+        "LOC": 1824,
+        "ORDINAL": 1377,
+        "QUANTITY": 1161,
+        "ART": 1157,
+        "MONEY": 1041,
+        "PERIOD": 862,
+        "FACILITY": 840,
+        "EVENT": 826,
+        "LANG": 342
+      },
+      "script": {
+        "arabic_chars": 0,
+        "latin_chars": 1672132,
+        "dominant": "lat"
+      }
+    },
+    "train-00000-of-00001 (2).parquet": {
+      "sentences": 12543,
+      "tokens": 204579,
+      "labels_present": 7,
+      "tag_counts": {
+        "O": 194219,
+        "B-PER": 2874,
+        "B-LOC": 2712,
+        "B-ORG": 1436,
+        "I-PER": 1294,
+        "I-ORG": 1167,
+        "I-LOC": 877
+      },
+      "entities": 7022,
+      "entity_types": {
+        "PER": 2874,
+        "LOC": 2712,
+        "ORG": 1436
+      },
+      "script": {
+        "arabic_chars": 0,
+        "latin_chars": 783860,
+        "dominant": "lat"
+      }
+    },
+    "train-00000-of-00001.parquet": {
+      "sentences": 1328,
+      "tokens": 36050,
+      "labels_present": 9,
+      "tag_counts": {
+        "O": 31193,
+        "B-MISC": 1129,
+        "B-LOC": 971,
+        "B-PER": 753,
+        "I-MISC": 597,
+        "I-PER": 510,
+        "I-LOC": 404,
+        "I-ORG": 258,
+        "B-ORG": 235
+      },
+      "entities": 3088,
+      "entity_types": {
+        "MISC": 1129,
+        "LOC": 971,
+        "PER": 753,
+        "ORG": 235
+      },
+      "script": {
+        "arabic_chars": 148864,
+        "latin_chars": 2636,
+        "dominant": "ar"
+      }
+    }
+  },
+  "OpenNER_duplicates": {
+    "(1)": {},
+    "main": {
+      "dev__train": 1
+    },
+    "(2)": {
+      "test__train": 47
+    }
+  },
+  "FrenchNER_duplicates": {},
+  "TOTAL_TOKENS_ALL_NER": 2327979,
+  "TOTAL_OPENNER_TOKENS": 822796
+}

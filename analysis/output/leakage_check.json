@@ -1,0 +1,63 @@
+{
+  "02_ARABIC_SUMMARIZATION": {
+    "sampled": 819,
+    "full_summary_in_doc": 0,
+    "rate_full": 0.0,
+    "first100_chars_in_doc": 0,
+    "rate_first100": 0.0,
+    "rows_with_at_least_one_sentence_in_doc": 1,
+    "rate_any_sentence": 0.0012,
+    "examples": []
+  },
+  "03_XSUM_EN": {
+    "sampled": 900,
+    "full_summary_in_doc": 0,
+    "rate_full": 0.0,
+    "first100_chars_in_doc": 0,
+    "rate_first100": 0.0,
+    "rows_with_at_least_one_sentence_in_doc": 0,
+    "rate_any_sentence": 0.0,
+    "examples": []
+  },
+  "04_CNN_DAILYMAIL_EN": {
+    "sampled": 1500,
+    "full_summary_in_doc": 5,
+    "rate_full": 0.0033,
+    "first100_chars_in_doc": 14,
+    "rate_first100": 0.0093,
+    "rows_with_at_least_one_sentence_in_doc": 22,
+    "rate_any_sentence": 0.0147,
+    "examples": [
+      {
+        "type": "full",
+        "doc": "kojo minta, 24, was swept away by the gave d'oloron river near the pyrenees . doctors spent an hour trying to revive him . by . peter allen and nick craven . updated: . 05:49 est, 17 august 2011 . a brilliant oxford university student has drowned in front of two despairing friends at a beauty spot i",
+        "sum": "kojo minta, 24, was swept away by the gave d'oloron river near the pyrenees . doctors spent an hour trying to revive him ."
+      },
+      {
+        "type": "full",
+        "doc": "the tortoises were officially recognised as 'wild animals' 'zoo' requires a £290 a year licence . needs to pay thousands of pounds in modifications, upgrades, bi-annual defra visits . by . daily mail reporter . updated: . 10:14 est, 27 july 2011 . britain's only dedicated tortoise sanctuary has been",
+        "sum": "the tortoises were officially recognised as 'wild animals' 'zoo' requires a £290 a year licence . needs to pay thousands of pounds in modifications, upgrades, bi-annual defra visits ."
+      }
+    ]
+  },
+  "05_ARXIV_EN": {
+    "sampled": 600,
+    "full_summary_in_doc": 0,
+    "rate_full": 0.0,
+    "first100_chars_in_doc": 5,
+    "rate_first100": 0.0083,
+    "rows_with_at_least_one_sentence_in_doc": 25,
+    "rate_any_sentence": 0.0417,
+    "examples": []
+  },
+  "XL_SUM_ARABIC": {
+    "sampled": 900,
+    "full_summary_in_doc": 0,
+    "rate_full": 0.0,
+    "first100_chars_in_doc": 1,
+    "rate_first100": 0.0011,
+    "rows_with_at_least_one_sentence_in_doc": 0,
+    "rate_any_sentence": 0.0,
+    "examples": []
+  }
+}

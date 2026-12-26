@@ -1,0 +1,1891 @@
+{
+  "meta": {
+    "projet": "PDF NLP Assistant — Intelligent PDF Processing Platform",
+    "objet": "Analyse en lecture seule des datasets de traduction",
+    "date_analyse": "2026-12-10",
+    "dossier_source": "DATASETS/TRANSLATION",
+    "regle": "Aucun entraînement, aucune modification des fichiers source, aucun téléchargement.",
+    "outils": "Python 3.12.10, pyarrow 26.0.1, pandas 3.1.2, numpy",
+    "methode_generale": "Scan complet des 6 fichiers Parquet (2 107 822 lignes) pour nulls, vides, doublons, longueurs, ratios, scripts et caractères suspects. Vocabulaire : calcul exhaustif sur FLORES-200 (2 009 textes/langue) et Tatoeba (28 508) ; échantillon systématique de 100 000 lignes par fichier pour MultiUN (1 ligne sur 10 et 1 sur 9).",
+    "seuils": {
+      "texte_court": "< 3 mots",
+      "texte_long": "> 100 mots",
+      "texte_tres_long": "> 200 mots",
+      "ratio_longueur_extreme": "hors [1/3 ; 3]",
+      "script_majoritaire": "> 30 % des caractères dans le script considéré"
+    },
+    "limites": [
+      "MultiUN : un seul shard de chaque série est présent (0 sur 9 en ar-en, 0 sur 10 en ar-fr) — complétude du dataset d'origine Non vérifiée.",
+      "Aucun fichier README/LICENSE local : licences et provenance exactes Non vérifiées.",
+      "Les erreurs de traduction fines n'ont pas été auditées ligne à ligne (impossible à cette échelle) ; seules des heuristiques et des inspections ciblées ont été réalisées."
+    ]
+  },
+  "resume_global": {
+    "datasets_analyses": 3,
+    "fichiers_parquet": 6,
+    "lignes_verifiees": 2107822,
+    "taille_totale_mb": 449.984,
+    "formats": [
+      "Parquet"
+    ],
+    "langues_impliquees": [
+      "arabe",
+      "français",
+      "anglais"
+    ],
+    "directions_couvertes": [
+      "ar-fr",
+      "fr-ar",
+      "ar-en",
+      "en-ar"
+    ],
+    "paires_par_direction": {
+      "ar-fr": 994966,
+      "ar-en": 1086357,
+      "en-ar": 28508
+    }
+  },
+  "datasets": {
+    "MultiUN": {
+      "dataset": "MultiUN",
+      "format": "Parquet",
+      "path": "DATASETS/TRANSLATION/MultiUN",
+      "files": [
+        {
+          "file": "train-00000-of-00009.parquet",
+          "rows": 1084348,
+          "size_mb": 205.471,
+          "field_names": [
+            "ar",
+            "en"
+          ],
+          "source_language": "ar",
+          "target_language": "en",
+          "source_stats": {
+            "label": "ar",
+            "rows": 1084348,
+            "null": 0,
+            "empty": 0,
+            "too_short_lt3_words": 49092,
+            "too_long_gt100_words": 4210,
+            "very_long_gt200_words": 525,
+            "lengths": {
+              "count": 1084348,
+              "mean": 22.59,
+              "median": 20.0,
+              "p05": 3.0,
+              "p95": 52.0,
+              "min": 1,
+              "max": 65559,
+              "buckets": {
+                "0": 0,
+                "1-5": 139645,
+                "6-10": 156508,
+                "11-20": 330082,
+                "21-40": 420218,
+                "41-80": 123205,
+                "81-160": 9303,
+                ">160": 987
+              },
+              "chars_mean": 140.73,
+              "chars_median": 120.0,
+              "chars_max": 405601
+            },
+            "flags": {
+              "replacement_char": 0,
+              "control_char": 0,
+              "mojibake": 1,
+              "url": 3533,
+              "html": 117,
+              "newline": 0,
+              "rtl_controls": 762,
+              "presentation_forms": 981,
+              "arabic_diacritics": 206845,
+              "french_accents": 1349
+            },
+            "rows_arabic_majority": 1058489,
+            "rows_latin_majority": 21883,
+            "mean_arabic_char_ratio": 0.7859,
+            "mean_latin_char_ratio": 0.0172,
+            "flags_share": {
+              "replacement_char": 0.0,
+              "control_char": 0.0,
+              "mojibake": 0.0,
+              "url": 0.0033,
+              "html": 0.0001,
+              "newline": 0.0,
+              "rtl_controls": 0.0007,
+              "presentation_forms": 0.0009,
+              "arabic_diacritics": 0.1908,
+              "french_accents": 0.0012
+            }
+          },
+          "target_stats": {
+            "label": "en",
+            "rows": 1084348,
+            "null": 0,
+            "empty": 0,
+            "too_short_lt3_words": 55368,
+            "too_long_gt100_words": 8109,
+            "very_long_gt200_words": 869,
+            "lengths": {
+              "count": 1084348,
+              "mean": 25.9,
+              "median": 22.0,
+              "p05": 2.0,
+              "p95": 60.0,
+              "min": 1,
+              "max": 56768,
+              "buckets": {
+                "0": 0,
+                "1-5": 131939,
+                "6-10": 128317,
+                "11-20": 273982,
+                "21-40": 438461,
+                "41-80": 178093,
+                "81-160": 17737,
+                ">160": 1664
+              },
+              "chars_mean": 170.37,
+              "chars_median": 146.0,
+              "chars_max": 371250
+            },
+            "flags": {
+              "replacement_char": 0,
+              "control_char": 0,
+              "mojibake": 12,
+              "url": 3619,
+              "html": 150,
+              "newline": 0,
+              "rtl_controls": 79,
+              "presentation_forms": 2,
+              "arabic_diacritics": 1,
+              "french_accents": 10371
+            },
+            "rows_arabic_majority": 0,
+            "rows_latin_majority": 1079242,
+            "mean_arabic_char_ratio": 0.0,
+            "mean_latin_char_ratio": 0.8109,
+            "flags_share": {
+              "replacement_char": 0.0,
+              "control_char": 0.0,
+              "mojibake": 0.0,
+              "url": 0.0033,
+              "html": 0.0001,
+              "newline": 0.0,
+              "rtl_controls": 0.0001,
+              "presentation_forms": 0.0,
+              "arabic_diacritics": 0.0,
+              "french_accents": 0.0096
+            }
+          },
+          "duplicates": {
+            "source_rows_duplicated": 153486,
+            "source_normalized_rows_duplicated": 155210,
+            "target_rows_duplicated": 186164,
+            "pair_rows_duplicated": 126726,
+            "pair_normalized_rows_duplicated": 131185,
+            "unique_source": 930862,
+            "unique_source_normalized": 929138,
+            "unique_target": 898184,
+            "unique_pair": 957622
+          },
+          "identical_source_target_normalized": 14555,
+          "length_ratio_extremes": 17010,
+          "length_ratio_stats": {
+            "count": 1084348,
+            "mean": 1.2021,
+            "median": 1.125,
+            "p05": 0.7037,
+            "p95": 1.7333,
+            "min": 0.0018,
+            "max": 1096.0
+          },
+          "script_checks": {
+            "rows_source_not_arabic_majority": 25859,
+            "rows_source_latin_majority": 20134,
+            "rows_target_arabic_majority": 0,
+            "rows_target_not_latin_majority": 5106,
+            "rows_source_with_nbsp": 45739,
+            "rows_target_with_nbsp": 42589,
+            "rows_source_leading_trailing_ws": 0,
+            "rows_target_leading_trailing_ws": 0
+          },
+          "vocabulary": {
+            "ar": {
+              "sample_texts": 100000,
+              "tokens": 2307620,
+              "unique_tokens": 98638,
+              "type_token_ratio": 0.0427
+            },
+            "en": {
+              "sample_texts": 100000,
+              "tokens": 2664462,
+              "unique_tokens": 36537,
+              "type_token_ratio": 0.0137
+            },
+            "sampling": "1 ligne sur 10 (échantillon systématique, max 100000 lignes)"
+          },
+          "examples": [
+            {
+              "source": "نيويورك، 2 - 27 أيار/مايو 2005",
+              "target": "New York, 2-27 May 2005"
+            },
+            {
+              "source": "بيان مقدم من وفد ماليزيا باسم مجموعة دول عدم الانحياز الأطراف في معاهدة عدم انتشار الأسلحة النووية، في الجلسة العامة لمؤتمر الأطراف في معاهدة عدم انتشار الأسلحة النووية لاستعراض المعاهدة عام 2005، بشأن إقرار جدول الأعمال، نيويورك، 11 أيار/مايو 2005",
+              "target": "Statement by the delegation of Malaysia, on behalf of the Group of Non-Aligned States Parties to the Treaty on the Non-Proliferation of Nuclear Weapons, at the plenary of the 2005 Review Conference of the Parties to the Treaty on the Non-Proliferation of Nuclear Weapons, concerning the adoption of the agenda, New York, 11 May 2005"
+            },
+            {
+              "source": "1 - ترحب دول عدم الانحياز الأطراف في معاهدة عدم انتشار الأسلحة النووية بإقرار جدول أعمال مؤتمر الأطراف في معاهدة عدم انتشار الأسلحة النووية لاستعراض المعاهدة عام 2005.",
+              "target": "The Non-Aligned States Parties to the NPT welcome the adoption of the agenda of the 2005 Review Conference of the Parties to the NPT."
+            }
+          ],
+          "direction": "ar-en",
+          "anomaly_examples": {
+            "latin_in_source": [
+              {
+                "source": "مؤسسة Surgir",
+                "target": "Fondation Surgir"
+              },
+              {
+                "source": "منظمة الأرض الحية (Terre vivante)",
+                "target": "Terre Vivante"
+              },
+              {
+                "source": "مؤسسةEcospirituality",
+                "target": "Ecospirituality Foundation"
+              },
+              {
+                "source": "Europlatforms",
+                "target": "Europlatforms"
+              },
+              {
+                "source": "Evangelical Fellowship of India Commission on Relief",
+                "target": "Evangelical Fellowship of India Commission on Relief"
+              }
+            ],
+            "arabic_in_target": [],
+            "very_long": [
+              {
+                "words_source": 239,
+                "source": "أفغانستان، ألبانيا، الجزائر، أندورا، أنغولا، أنتيغوا وبربودا، الأرجنتين، أرمينيا، النمسا، أذربيجان، جزر البهاما، البحرين، بنغلاديش، بربادوس، بيلاروس، بلجيكا، بليز، بنن، بوتان، بوليفيا، البوسنة والهرسك، بوتسوانا، البرازيل، بروني دار السلام، بلغاريا، بوركينا فاسو، بوروندي، كمبوديا، الكاميرون، الرأس ال"
+              },
+              {
+                "words_source": 234,
+                "source": "أفغانستان، ألبانيا، الجزائر، أندورا، أنغولا، أنتيغوا وبربودا، الأرجنتين، أرمينيا، النمسا، أذربيجان، جزر البهاما، البحرين، بنغلاديش، بربادوس، بيلاروس، بلجيكا، بليز، بنن، بوتان، بوليفيا، البوسنة والهرسك، بوتسوانا، البرازيل، بروني دار السلام، بلغاريا، بوركينا فاسو، بوروندي، كمبوديا، الكاميرون، كندا، ال"
+              },
+              {
+                "words_source": 238,
+                "source": "أفغانستان، ألبانيا، الجزائر، أندورا، أنغولا، أنتيغوا وبربودا، الأرجنتين، أرمينيا، النمسا، أذربيجان، جزر البهاما، البحرين، بنغلاديش، بربادوس، بيلاروس، بلجيكا، بليز، بنن، بوتان، بوليفيا، البوسنة والهرسك، بوتسوانا، البرازيل، بروني دار السلام، بلغاريا، بوركينا فاسو، بوروندي، كمبوديا، الكاميرون، الرأس ال"
+              },
+              {
+                "words_source": 238,
+                "source": "أفغانستان، ألبانيا، الجزائر، أندورا، أنغولا، أنتيغوا وبربودا، الأرجنتين، أرمينيا، أستراليا، النمسا، أذربيجان، جزر البهاما، البحرين، بنغلاديش، بربادوس، بيلاروس، بلجيكا، بليز، بنن، بوتان، بوليفيا، البوسنة والهرسك، بوتسوانا، البرازيل، بروني دار السلام، بلغاريا، بوركينا فاسو، بوروندي، كمبوديا، الكاميرون"
+              },
+              {
+                "words_source": 243,
+                "source": "أفغانستان، ألبانيا، الجزائر، أندورا، أنغولا، أنتيغوا وبربودا، الأرجنتين، أرمينيا، أستراليا، النمسا، أذربيجان، جزر البهاما، البحرين، بنغلاديش، بربادوس، بيلاروس، بلجيكا، بليز، بنن، بوتان، بوليفيا، البوسنة والهرسك، بوتسوانا، البرازيل، بروني دار السلام، بلغاريا، بوركينا فاسو، بوروندي، كمبوديا، الكاميرون"
+              }
+            ]
+          }
+        },
+        {
+          "file": "train-00000-of-00010.parquet",
+          "rows": 992957,
+          "size_mb": 201.151,
+          "field_names": [
+            "ar",
+            "fr"
+          ],
+          "source_language": "ar",
+          "target_language": "fr",
+          "source_stats": {
+            "label": "ar",
+            "rows": 992957,
+            "null": 0,
+            "empty": 0,
+            "too_short_lt3_words": 46095,
+            "too_long_gt100_words": 3849,
+            "very_long_gt200_words": 414,
+            "lengths": {
+              "count": 992957,
+              "mean": 22.6,
+              "median": 20.0,
+              "p05": 3.0,
+              "p95": 52.0,
+              "min": 1,
+              "max": 36995,
+              "buckets": {
+                "0": 0,
+                "1-5": 130652,
+                "6-10": 142430,
+                "11-20": 296756,
+                "21-40": 385397,
+                "41-80": 115451,
+                "81-160": 8716,
+                ">160": 846
+              },
+              "chars_mean": 140.68,
+              "chars_median": 121.0,
+              "chars_max": 233287
+            },
+            "flags": {
+              "replacement_char": 0,
+              "control_char": 0,
+              "mojibake": 1,
+              "url": 3011,
+              "html": 52,
+              "newline": 0,
+              "rtl_controls": 223,
+              "presentation_forms": 834,
+              "arabic_diacritics": 187842,
+              "french_accents": 1347
+            },
+            "rows_arabic_majority": 968815,
+            "rows_latin_majority": 20280,
+            "mean_arabic_char_ratio": 0.7855,
+            "mean_latin_char_ratio": 0.0173,
+            "flags_share": {
+              "replacement_char": 0.0,
+              "control_char": 0.0,
+              "mojibake": 0.0,
+              "url": 0.003,
+              "html": 0.0001,
+              "newline": 0.0,
+              "rtl_controls": 0.0002,
+              "presentation_forms": 0.0008,
+              "arabic_diacritics": 0.1892,
+              "french_accents": 0.0014
+            }
+          },
+          "target_stats": {
+            "label": "fr",
+            "rows": 992957,
+            "null": 0,
+            "empty": 0,
+            "too_short_lt3_words": 47208,
+            "too_long_gt100_words": 11525,
+            "very_long_gt200_words": 959,
+            "lengths": {
+              "count": 992957,
+              "mean": 29.24,
+              "median": 25.0,
+              "p05": 3.0,
+              "p95": 68.0,
+              "min": 1,
+              "max": 48005,
+              "buckets": {
+                "0": 0,
+                "1-5": 109985,
+                "6-10": 106703,
+                "11-20": 211873,
+                "21-40": 389722,
+                "41-80": 218861,
+                "81-160": 26122,
+                ">160": 1992
+              },
+              "chars_mean": 192.72,
+              "chars_median": 166.0,
+              "chars_max": 313333
+            },
+            "flags": {
+              "replacement_char": 0,
+              "control_char": 0,
+              "mojibake": 63,
+              "url": 3008,
+              "html": 1340,
+              "newline": 0,
+              "rtl_controls": 11,
+              "presentation_forms": 2,
+              "arabic_diacritics": 0,
+              "french_accents": 896367
+            },
+            "rows_arabic_majority": 0,
+            "rows_latin_majority": 988125,
+            "mean_arabic_char_ratio": 0.0,
+            "mean_latin_char_ratio": 0.7742,
+            "flags_share": {
+              "replacement_char": 0.0,
+              "control_char": 0.0,
+              "mojibake": 0.0001,
+              "url": 0.003,
+              "html": 0.0013,
+              "newline": 0.0,
+              "rtl_controls": 0.0,
+              "presentation_forms": 0.0,
+              "arabic_diacritics": 0.0,
+              "french_accents": 0.9027
+            }
+          },
+          "duplicates": {
+            "source_rows_duplicated": 145840,
+            "source_normalized_rows_duplicated": 147435,
+            "target_rows_duplicated": 159323,
+            "pair_rows_duplicated": 110728,
+            "pair_normalized_rows_duplicated": 118673,
+            "unique_source": 847117,
+            "unique_source_normalized": 845522,
+            "unique_target": 833634,
+            "unique_pair": 882229
+          },
+          "identical_source_target_normalized": 11304,
+          "length_ratio_extremes": 15979,
+          "length_ratio_stats": {
+            "count": 992957,
+            "mean": 1.3442,
+            "median": 1.2692,
+            "p05": 0.75,
+            "p95": 2.0,
+            "min": 0.0018,
+            "max": 1340.0
+          },
+          "script_checks": {
+            "rows_source_not_arabic_majority": 24142,
+            "rows_source_latin_majority": 18754,
+            "rows_target_arabic_majority": 0,
+            "rows_target_not_latin_majority": 4832,
+            "rows_source_with_nbsp": 41470,
+            "rows_target_with_nbsp": 228094,
+            "rows_source_leading_trailing_ws": 0,
+            "rows_target_leading_trailing_ws": 0
+          },
+          "vocabulary": {
+            "ar": {
+              "sample_texts": 100000,
+              "tokens": 2339347,
+              "unique_tokens": 100203,
+              "type_token_ratio": 0.0428
+            },
+            "fr": {
+              "sample_texts": 100000,
+              "tokens": 3162341,
+              "unique_tokens": 45807,
+              "type_token_ratio": 0.0145
+            },
+            "sampling": "1 ligne sur 9 (échantillon systématique, max 100000 lignes)"
+          },
+          "examples": [
+            {
+              "source": "نيويورك، 2 - 27 أيار/مايو 2005",
+              "target": "New York, 2-27 mai 2005"
+            },
+            {
+              "source": "بيان مقدم من وفد ماليزيا باسم مجموعة دول عدم الانحياز الأطراف في معاهدة عدم انتشار الأسلحة النووية، في الجلسة العامة لمؤتمر الأطراف في معاهدة عدم انتشار الأسلحة النووية لاستعراض المعاهدة عام 2005، بشأن إقرار جدول الأعمال، نيويورك، 11 أيار/مايو 2005",
+              "target": "Déclaration faite par la délégation malaisienne, au nom du Groupe des pays non alignés qui sont Parties au Traité sur la non-prolifération des armes nucléaires, à la séance plénière de la Conférence des Parties chargée d'examiner le Traité sur la non-prolifération des armes nucléaires, concernant l'adoption de l'ordre du jour, tenue à New York le 11 mai 2005"
+            },
+            {
+              "source": "1 - ترحب دول عدم الانحياز الأطراف في معاهدة عدم انتشار الأسلحة النووية بإقرار جدول أعمال مؤتمر الأطراف في معاهدة عدم انتشار الأسلحة النووية لاستعراض المعاهدة عام 2005.",
+              "target": "Les pays non alignés qui sont Parties au TNP se félicitent de l'adoption de l'ordre du jour de la Conférence des Parties chargée d'examiner le Traité sur la non-prolifération des armes nucléaires en 2005."
+            }
+          ],
+          "direction": "ar-fr",
+          "anomaly_examples": {
+            "latin_in_source": [
+              {
+                "source": "مؤسسة Surgir",
+                "target": "Alliance des femmes arabes"
+              },
+              {
+                "source": "منظمة الأرض الحية (Terre vivante)",
+                "target": "Congrégation de Notre-Dame de Charité du Bon Pasteur"
+              },
+              {
+                "source": "صندوق Tearfund",
+                "target": "Earthcorps"
+              },
+              {
+                "source": "Associazione Volontari Per Il Servizion Internazionale",
+                "target": "Egyptian Aids Society"
+              },
+              {
+                "source": "منظمة Earthcorps",
+                "target": "Human Lactation Center"
+              }
+            ],
+            "arabic_in_target": [],
+            "very_long": [
+              {
+                "words_source": 239,
+                "source": "أفغانستان، ألبانيا، الجزائر، أندورا، أنغولا، أنتيغوا وبربودا، الأرجنتين، أرمينيا، النمسا، أذربيجان، جزر البهاما، البحرين، بنغلاديش، بربادوس، بيلاروس، بلجيكا، بليز، بنن، بوتان، بوليفيا، البوسنة والهرسك، بوتسوانا، البرازيل، بروني دار السلام، بلغاريا، بوركينا فاسو، بوروندي، كمبوديا، الكاميرون، الرأس ال"
+              },
+              {
+                "words_source": 234,
+                "source": "أفغانستان، ألبانيا، الجزائر، أندورا، أنغولا، أنتيغوا وبربودا، الأرجنتين، أرمينيا، النمسا، أذربيجان، جزر البهاما، البحرين، بنغلاديش، بربادوس، بيلاروس، بلجيكا، بليز، بنن، بوتان، بوليفيا، البوسنة والهرسك، بوتسوانا، البرازيل، بروني دار السلام، بلغاريا، بوركينا فاسو، بوروندي، كمبوديا، الكاميرون، كندا، ال"
+              },
+              {
+                "words_source": 238,
+                "source": "أفغانستان، ألبانيا، الجزائر، أندورا، أنغولا، أنتيغوا وبربودا، الأرجنتين، أرمينيا، النمسا، أذربيجان، جزر البهاما، البحرين، بنغلاديش، بربادوس، بيلاروس، بلجيكا، بليز، بنن، بوتان، بوليفيا، البوسنة والهرسك، بوتسوانا، البرازيل، بروني دار السلام، بلغاريا، بوركينا فاسو، بوروندي، كمبوديا، الكاميرون، الرأس ال"
+              },
+              {
+                "words_source": 238,
+                "source": "أفغانستان، ألبانيا، الجزائر، أندورا، أنغولا، أنتيغوا وبربودا، الأرجنتين، أرمينيا، أستراليا، النمسا، أذربيجان، جزر البهاما، البحرين، بنغلاديش، بربادوس، بيلاروس، بلجيكا، بليز، بنن، بوتان، بوليفيا، البوسنة والهرسك، بوتسوانا، البرازيل، بروني دار السلام، بلغاريا، بوركينا فاسو، بوروندي، كمبوديا، الكاميرون"
+              },
+              {
+                "words_source": 243,
+                "source": "أفغانستان، ألبانيا، الجزائر، أندورا، أنغولا، أنتيغوا وبربودا، الأرجنتين، أرمينيا، أستراليا، النمسا، أذربيجان، جزر البهاما، البحرين، بنغلاديش، بربادوس، بيلاروس، بلجيكا، بليز، بنن، بوتان، بوليفيا، البوسنة والهرسك، بوتسوانا، البرازيل، بروني دار السلام، بلغاريا، بوركينا فاسو، بوروندي، كمبوديا، الكاميرون"
+              }
+            ]
+          }
+        }
+      ],
+      "directions": [
+        "ar-en",
+        "ar-fr"
+      ],
+      "text_type": "Documents officiels des Nations Unies (administratif / diplomatique / juridique)",
+      "splits": {
+        "train": 2077305,
+        "validation": 0,
+        "test": 0,
+        "comment": "Aucun fichier validation/test présent ; splits à créer soi-même."
+      },
+      "notes": [],
+      "rows_total": 2077305,
+      "pairs_total": 2077305,
+      "cross_file": {
+        "train-00000-of-00009.parquet__train-00000-of-00010.parquet": {
+          "unique_source_shared": 791764,
+          "share_of_smaller_file": 0.9364
+        }
+      }
+    },
+    "FLORES-200": {
+      "dataset": "FLORES-200",
+      "format": "Parquet",
+      "path": "DATASETS/TRANSLATION/FLORES-200",
+      "files": [
+        {
+          "name": "dev.parquet",
+          "rows": 997,
+          "size_mb": 20.523
+        },
+        {
+          "name": "devtest.parquet",
+          "rows": 1012,
+          "size_mb": 21.462
+        }
+      ],
+      "splits": {
+        "dev": {
+          "rows": 997,
+          "language_stats": {
+            "arb_Arab": {
+              "label": "arabe",
+              "rows": 997,
+              "null": 0,
+              "empty": 0,
+              "too_short_lt3_words": 0,
+              "too_long_gt100_words": 0,
+              "very_long_gt200_words": 0,
+              "lengths": {
+                "count": 997,
+                "mean": 18.82,
+                "median": 18.0,
+                "p05": 9.0,
+                "p95": 31.0,
+                "min": 5,
+                "max": 46,
+                "buckets": {
+                  "0": 0,
+                  "1-5": 4,
+                  "6-10": 91,
+                  "11-20": 582,
+                  "21-40": 423,
+                  "41-80": 7,
+                  "81-160": 0,
+                  ">160": 0
+                },
+                "chars_mean": 110.91,
+                "chars_median": 107.0,
+                "chars_max": 274
+              },
+              "flags": {
+                "replacement_char": 0,
+                "control_char": 0,
+                "mojibake": 0,
+                "url": 0,
+                "html": 0,
+                "newline": 0,
+                "rtl_controls": 0,
+                "presentation_forms": 0,
+                "arabic_diacritics": 564,
+                "french_accents": 0
+              },
+              "rows_arabic_majority": 997,
+              "rows_latin_majority": 0,
+              "mean_arabic_char_ratio": 0.8132,
+              "mean_latin_char_ratio": 0.0024,
+              "flags_share": {
+                "replacement_char": 0.0,
+                "control_char": 0.0,
+                "mojibake": 0.0,
+                "url": 0.0,
+                "html": 0.0,
+                "newline": 0.0,
+                "rtl_controls": 0.0,
+                "presentation_forms": 0.0,
+                "arabic_diacritics": 0.5657,
+                "french_accents": 0.0
+              }
+            },
+            "fra_Latn": {
+              "label": "français",
+              "rows": 997,
+              "null": 0,
+              "empty": 0,
+              "too_short_lt3_words": 0,
+              "too_long_gt100_words": 0,
+              "very_long_gt200_words": 0,
+              "lengths": {
+                "count": 997,
+                "mean": 23.96,
+                "median": 23.0,
+                "p05": 12.800000000000004,
+                "p95": 39.0,
+                "min": 5,
+                "max": 59,
+                "buckets": {
+                  "0": 0,
+                  "1-5": 1,
+                  "6-10": 17,
+                  "11-20": 349,
+                  "21-40": 648,
+                  "41-80": 46,
+                  "81-160": 0,
+                  ">160": 0
+                },
+                "chars_mean": 149.24,
+                "chars_median": 144.0,
+                "chars_max": 380
+              },
+              "flags": {
+                "replacement_char": 0,
+                "control_char": 0,
+                "mojibake": 0,
+                "url": 0,
+                "html": 0,
+                "newline": 0,
+                "rtl_controls": 0,
+                "presentation_forms": 0,
+                "arabic_diacritics": 0,
+                "french_accents": 961
+              },
+              "rows_arabic_majority": 0,
+              "rows_latin_majority": 997,
+              "mean_arabic_char_ratio": 0.0,
+              "mean_latin_char_ratio": 0.7771,
+              "flags_share": {
+                "replacement_char": 0.0,
+                "control_char": 0.0,
+                "mojibake": 0.0,
+                "url": 0.0,
+                "html": 0.0,
+                "newline": 0.0,
+                "rtl_controls": 0.0,
+                "presentation_forms": 0.0,
+                "arabic_diacritics": 0.0,
+                "french_accents": 0.9639
+              }
+            },
+            "eng_Latn": {
+              "label": "anglais",
+              "rows": 997,
+              "null": 0,
+              "empty": 0,
+              "too_short_lt3_words": 0,
+              "too_long_gt100_words": 0,
+              "very_long_gt200_words": 0,
+              "lengths": {
+                "count": 997,
+                "mean": 21.02,
+                "median": 20.0,
+                "p05": 11.0,
+                "p95": 34.0,
+                "min": 6,
+                "max": 48,
+                "buckets": {
+                  "0": 0,
+                  "1-5": 0,
+                  "6-10": 33,
+                  "11-20": 491,
+                  "21-40": 535,
+                  "41-80": 14,
+                  "81-160": 0,
+                  ">160": 0
+                },
+                "chars_mean": 125.57,
+                "chars_median": 120.0,
+                "chars_max": 297
+              },
+              "flags": {
+                "replacement_char": 0,
+                "control_char": 0,
+                "mojibake": 0,
+                "url": 0,
+                "html": 0,
+                "newline": 0,
+                "rtl_controls": 0,
+                "presentation_forms": 0,
+                "arabic_diacritics": 0,
+                "french_accents": 5
+              },
+              "rows_arabic_majority": 0,
+              "rows_latin_majority": 997,
+              "mean_arabic_char_ratio": 0.0,
+              "mean_latin_char_ratio": 0.8083,
+              "flags_share": {
+                "replacement_char": 0.0,
+                "control_char": 0.0,
+                "mojibake": 0.0,
+                "url": 0.0,
+                "html": 0.0,
+                "newline": 0.0,
+                "rtl_controls": 0.0,
+                "presentation_forms": 0.0,
+                "arabic_diacritics": 0.0,
+                "french_accents": 0.005
+              }
+            }
+          },
+          "duplicates_within_file": {
+            "ar": 0,
+            "fr": 0,
+            "en": 0,
+            "triplet": 0,
+            "norm_ar": 0,
+            "norm_fr": 0,
+            "norm_en": 0
+          },
+          "unique_within_file": {
+            "ar": 997,
+            "fr": 997,
+            "en": 997,
+            "triplet": 997,
+            "norm_ar": 997,
+            "norm_fr": 997,
+            "norm_en": 997
+          },
+          "identical_normalized": {
+            "ar_fr": 0,
+            "ar_en": 0,
+            "fr_en": 0
+          },
+          "length_ratio_extremes": {
+            "ar_fr": 0,
+            "ar_en": 0,
+            "fr_en": 0
+          },
+          "length_ratio_stats": {
+            "ar_fr": {
+              "count": 997,
+              "mean": 1.3164,
+              "median": 1.2857,
+              "p05": 1.0,
+              "p95": 1.7273,
+              "min": 0.7333,
+              "max": 2.4
+            },
+            "ar_en": {
+              "count": 997,
+              "mean": 1.1463,
+              "median": 1.125,
+              "p05": 0.8421,
+              "p95": 1.5043,
+              "min": 0.5556,
+              "max": 2.0
+            },
+            "fr_en": {
+              "count": 997,
+              "mean": 0.8808,
+              "median": 0.875,
+              "p05": 0.6667,
+              "p95": 1.1111,
+              "min": 0.5,
+              "max": 1.4286
+            }
+          },
+          "examples": [
+            {
+              "source_ar": "في يوم الاثنين، أعلن علماء من كلية الطب بجامعة ستانفورد عن اختراع أداة تشخيصية جديدة يمكنها تصنيف الخلايا حسب النوع: شريحة صغيرة قابلة للطباعة يمكن تصنيعها باستخدام طابعات نفاثة للحبر قياسية مقابل حوالي سنت أمريكي واحد لكل منها.",
+              "target_fr": "Des scientifiques de l’école de médecine de l’université de Stanford ont annoncé ce lundi la création d'un nouvel outil de diagnostic, qui permettrait de différencier les cellules en fonction de leur type. Il s'agit d'une petit puce imprimable, qui peut être produite au moyen d'une imprimante à jet d'encre standard, pour un coût d'environ un cent de dollar pièce.",
+              "target_en": "On Monday, scientists from the Stanford University School of Medicine announced the invention of a new diagnostic tool that can sort cells by type: a tiny printable chip that can be manufactured using standard inkjet printers for possibly about one U.S. cent each."
+            },
+            {
+              "source_ar": "يقول الباحثون الرئيسيون أن هذا قد يؤدي إلى الكشف المبكر للسرطان والسل وفيروس العوز المناعي البشري والملاريا في البلدان ذوات الدخل المنخفض، والتي تكون فيها معدلات النجاة من الأمراض مثل سرطان الصدر نصف معدلات البلدان الأغنى.",
+              "target_fr": "Selon les chercheurs principaux, cela pourrait permettre une détection précoce du cancer, de la tuberculose, du VIH et du paludisme chez les patients des pays à faible revenu, où le taux de survie à des maladies telles que le cancer du sein peut être deux fois moins élevé que dans les pays riches.",
+              "target_en": "Lead researchers say this may bring early detection of cancer, tuberculosis, HIV and malaria to patients in low-income countries, where the survival rates for illnesses such as breast cancer can be half those of richer countries."
+            },
+            {
+              "source_ar": "تحطمت طائرة جاس-٣٩ غربين على مدرج في حوالي الساعة ٩:٣٠ صباحاً بالتوقيت المحلي (٠٢٣٠ التوقيت العالمي الموحّد) وانفجرت، مما أدى إلى إغلاق المطار أمام الرحلات الجوية التجارية.",
+              "target_fr": "Le JAS 39C Gripen s’est écrasé sur une piste autour de 9 h 30 heure locale (0230 UTC) et a explosé, provoquant la fermeture de l’aéroport aux vols commerciaux.",
+              "target_en": "The JAS 39C Gripen crashed onto a runway at around 9:30 am local time (0230 UTC) and exploded, closing the airport to commercial flights."
+            }
+          ]
+        },
+        "devtest": {
+          "rows": 1012,
+          "language_stats": {
+            "arb_Arab": {
+              "label": "arabe",
+              "rows": 1012,
+              "null": 0,
+              "empty": 0,
+              "too_short_lt3_words": 0,
+              "too_long_gt100_words": 0,
+              "very_long_gt200_words": 0,
+              "lengths": {
+                "count": 1012,
+                "mean": 19.4,
+                "median": 18.0,
+                "p05": 10.0,
+                "p95": 31.0,
+                "min": 6,
+                "max": 55,
+                "buckets": {
+                  "0": 0,
+                  "1-5": 0,
+                  "6-10": 75,
+                  "11-20": 565,
+                  "21-40": 449,
+                  "41-80": 14,
+                  "81-160": 0,
+                  ">160": 0
+                },
+                "chars_mean": 114.93,
+                "chars_median": 110.0,
+                "chars_max": 316
+              },
+              "flags": {
+                "replacement_char": 0,
+                "control_char": 0,
+                "mojibake": 0,
+                "url": 0,
+                "html": 0,
+                "newline": 0,
+                "rtl_controls": 0,
+                "presentation_forms": 0,
+                "arabic_diacritics": 560,
+                "french_accents": 1
+              },
+              "rows_arabic_majority": 1012,
+              "rows_latin_majority": 0,
+              "mean_arabic_char_ratio": 0.8161,
+              "mean_latin_char_ratio": 0.0019,
+              "flags_share": {
+                "replacement_char": 0.0,
+                "control_char": 0.0,
+                "mojibake": 0.0,
+                "url": 0.0,
+                "html": 0.0,
+                "newline": 0.0,
+                "rtl_controls": 0.0,
+                "presentation_forms": 0.0,
+                "arabic_diacritics": 0.5534,
+                "french_accents": 0.001
+              }
+            },
+            "fra_Latn": {
+              "label": "français",
+              "rows": 1012,
+              "null": 0,
+              "empty": 0,
+              "too_short_lt3_words": 0,
+              "too_long_gt100_words": 0,
+              "very_long_gt200_words": 0,
+              "lengths": {
+                "count": 1012,
+                "mean": 24.96,
+                "median": 24.0,
+                "p05": 13.0,
+                "p95": 39.0,
+                "min": 9,
+                "max": 66,
+                "buckets": {
+                  "0": 0,
+                  "1-5": 0,
+                  "6-10": 13,
+                  "11-20": 322,
+                  "21-40": 687,
+                  "41-80": 45,
+                  "81-160": 0,
+                  ">160": 0
+                },
+                "chars_mean": 155.77,
+                "chars_median": 149.0,
+                "chars_max": 415
+              },
+              "flags": {
+                "replacement_char": 0,
+                "control_char": 0,
+                "mojibake": 4,
+                "url": 0,
+                "html": 0,
+                "newline": 0,
+                "rtl_controls": 0,
+                "presentation_forms": 0,
+                "arabic_diacritics": 0,
+                "french_accents": 985
+              },
+              "rows_arabic_majority": 0,
+              "rows_latin_majority": 1012,
+              "mean_arabic_char_ratio": 0.0,
+              "mean_latin_char_ratio": 0.7767,
+              "flags_share": {
+                "replacement_char": 0.0,
+                "control_char": 0.0,
+                "mojibake": 0.004,
+                "url": 0.0,
+                "html": 0.0,
+                "newline": 0.0,
+                "rtl_controls": 0.0,
+                "presentation_forms": 0.0,
+                "arabic_diacritics": 0.0,
+                "french_accents": 0.9733
+              }
+            },
+            "eng_Latn": {
+              "label": "anglais",
+              "rows": 1012,
+              "null": 0,
+              "empty": 0,
+              "too_short_lt3_words": 0,
+              "too_long_gt100_words": 0,
+              "very_long_gt200_words": 0,
+              "lengths": {
+                "count": 1012,
+                "mean": 21.64,
+                "median": 21.0,
+                "p05": 11.0,
+                "p95": 34.0,
+                "min": 7,
+                "max": 60,
+                "buckets": {
+                  "0": 0,
+                  "1-5": 0,
+                  "6-10": 31,
+                  "11-20": 462,
+                  "21-40": 573,
+                  "41-80": 21,
+                  "81-160": 0,
+                  ">160": 0
+                },
+                "chars_mean": 130.4,
+                "chars_median": 124.0,
+                "chars_max": 368
+              },
+              "flags": {
+                "replacement_char": 0,
+                "control_char": 0,
+                "mojibake": 0,
+                "url": 0,
+                "html": 0,
+                "newline": 0,
+                "rtl_controls": 0,
+                "presentation_forms": 0,
+                "arabic_diacritics": 0,
+                "french_accents": 2
+              },
+              "rows_arabic_majority": 0,
+              "rows_latin_majority": 1012,
+              "mean_arabic_char_ratio": 0.0,
+              "mean_latin_char_ratio": 0.8097,
+              "flags_share": {
+                "replacement_char": 0.0,
+                "control_char": 0.0,
+                "mojibake": 0.0,
+                "url": 0.0,
+                "html": 0.0,
+                "newline": 0.0,
+                "rtl_controls": 0.0,
+                "presentation_forms": 0.0,
+                "arabic_diacritics": 0.0,
+                "french_accents": 0.002
+              }
+            }
+          },
+          "duplicates_within_file": {
+            "ar": 0,
+            "fr": 0,
+            "en": 0,
+            "triplet": 0,
+            "norm_ar": 0,
+            "norm_fr": 0,
+            "norm_en": 0
+          },
+          "unique_within_file": {
+            "ar": 1012,
+            "fr": 1012,
+            "en": 1012,
+            "triplet": 1012,
+            "norm_ar": 1012,
+            "norm_fr": 1012,
+            "norm_en": 1012
+          },
+          "identical_normalized": {
+            "ar_fr": 0,
+            "ar_en": 0,
+            "fr_en": 0
+          },
+          "length_ratio_extremes": {
+            "ar_fr": 0,
+            "ar_en": 0,
+            "fr_en": 0
+          },
+          "length_ratio_stats": {
+            "ar_fr": {
+              "count": 1012,
+              "mean": 1.3369,
+              "median": 1.3182,
+              "p05": 0.9644,
+              "p95": 1.7554,
+              "min": 0.7308,
+              "max": 2.7
+            },
+            "ar_en": {
+              "count": 1012,
+              "mean": 1.1445,
+              "median": 1.125,
+              "p05": 0.8412,
+              "p95": 1.5,
+              "min": 0.625,
+              "max": 2.1111
+            },
+            "fr_en": {
+              "count": 1012,
+              "mean": 0.8658,
+              "median": 0.8571,
+              "p05": 0.6667,
+              "p95": 1.0833,
+              "min": 0.4848,
+              "max": 1.4667
+            }
+          },
+          "examples": [
+            {
+              "source_ar": "أضاف قائلاً، \"لدينا الآن فئران تبلغ من العمر 4 أشهر التي كانت تعاني في السابق من مرض السكري، ولكنها لم تعد تعاني منه الآن.",
+              "target_fr": "« Nous avons à présent des souris de 4 mois qui ne sont pas diabétiques alors qu'elles l'étaient auparavant », a-t-il ajouté.",
+              "target_en": "\"We now have 4-month-old mice that are non-diabetic that used to be diabetic,\" he added."
+            },
+            {
+              "source_ar": "نبه الدكتور إيهود أور -أستاذ الطب في جامعة دالهوزي في هاليفاكس، نوفا سكوتيا ورئيس الشعبة الطبية والعلمية في الجمعية الكندية للسكري- إلى أن البحث لا يزال في أيامه الأولى.",
+              "target_fr": "Le Dr Ehud Ur, professeur de médecine à l'Université Dalhousie de Halifax (Nouvelle-Écosse) et président de la division clinique et scientifique de l'Association canadienne du diabète, a averti que la recherche en était encore à ses débuts.",
+              "target_en": "Dr. Ehud Ur, professor of medicine at Dalhousie University in Halifax, Nova Scotia and chair of the clinical and scientific division of the Canadian Diabetes Association cautioned that the research is still in its early days."
+            },
+            {
+              "source_ar": "مثل باقي الخبراء الآخرين، فهو متشكك فيما إذا كان يمكن علاج السكري، مع ملاحظة أن هذه النتائج ليس لها علاقة بالناس الذي لديهم السكري من النوع الأول سابقاً.",
+              "target_fr": "À l'instar d'autres experts, il se montre sceptique quant à la possibilité de guérir le diabète, faisant remarquer que ces résultats ne sont pas applicables aux personnes qui souffrent déjà de diabète de type 1.",
+              "target_en": "Like some other experts, he is skeptical about whether diabetes can be cured, noting that these findings have no relevance to people who already have Type 1 diabetes."
+            }
+          ]
+        }
+      },
+      "columns": [
+        "ace_Arab",
+        "ace_Latn",
+        "acm_Arab",
+        "acq_Arab",
+        "aeb_Arab",
+        "afr_Latn",
+        "ajp_Arab",
+        "aka_Latn",
+        "als_Latn",
+        "amh_Ethi",
+        "apc_Arab",
+        "arb_Arab",
+        "arb_Latn",
+        "ars_Arab",
+        "ary_Arab",
+        "arz_Arab",
+        "asm_Beng",
+        "ast_Latn",
+        "awa_Deva",
+        "ayr_Latn",
+        "azb_Arab",
+        "azj_Latn",
+        "bak_Cyrl",
+        "bam_Latn",
+        "ban_Latn",
+        "bel_Cyrl",
+        "bem_Latn",
+        "ben_Beng",
+        "bho_Deva",
+        "bjn_Arab",
+        "bjn_Latn",
+        "bod_Tibt",
+        "bos_Latn",
+        "bug_Latn",
+        "bul_Cyrl",
+        "cat_Latn",
+        "ceb_Latn",
+        "ces_Latn",
+        "cjk_Latn",
+        "ckb_Arab",
+        "crh_Latn",
+        "cym_Latn",
+        "dan_Latn",
+        "deu_Latn",
+        "dik_Latn",
+        "dyu_Latn",
+        "dzo_Tibt",
+        "ell_Grek",
+        "eng_Latn",
+        "epo_Latn",
+        "est_Latn",
+        "eus_Latn",
+        "ewe_Latn",
+        "fao_Latn",
+        "fij_Latn",
+        "fin_Latn",
+        "fon_Latn",
+        "fra_Latn",
+        "fur_Latn",
+        "fuv_Latn",
+        "gaz_Latn",
+        "gla_Latn",
+        "gle_Latn",
+        "glg_Latn",
+        "grn_Latn",
+        "guj_Gujr",
+        "hat_Latn",
+        "hau_Latn",
+        "heb_Hebr",
+        "hin_Deva",
+        "hne_Deva",
+        "hrv_Latn",
+        "hun_Latn",
+        "hye_Armn",
+        "ibo_Latn",
+        "ilo_Latn",
+        "ind_Latn",
+        "isl_Latn",
+        "ita_Latn",
+        "jav_Latn",
+        "jpn_Jpan",
+        "kab_Latn",
+        "kac_Latn",
+        "kam_Latn",
+        "kan_Knda",
+        "kas_Arab",
+        "kas_Deva",
+        "kat_Geor",
+        "kaz_Cyrl",
+        "kbp_Latn",
+        "kea_Latn",
+        "khk_Cyrl",
+        "khm_Khmr",
+        "kik_Latn",
+        "kin_Latn",
+        "kir_Cyrl",
+        "kmb_Latn",
+        "kmr_Latn",
+        "knc_Arab",
+        "knc_Latn",
+        "kon_Latn",
+        "kor_Hang",
+        "lao_Laoo",
+        "lij_Latn",
+        "lim_Latn",
+        "lin_Latn",
+        "lit_Latn",
+        "lmo_Latn",
+        "ltg_Latn",
+        "ltz_Latn",
+        "lua_Latn",
+        "lug_Latn",
+        "luo_Latn",
+        "lus_Latn",
+        "lvs_Latn",
+        "mag_Deva",
+        "mai_Deva",
+        "mal_Mlym",
+        "mar_Deva",
+        "min_Arab",
+        "min_Latn",
+        "mkd_Cyrl",
+        "mlt_Latn",
+        "mni_Beng",
+        "mos_Latn",
+        "mri_Latn",
+        "mya_Mymr",
+        "nld_Latn",
+        "nno_Latn",
+        "nob_Latn",
+        "npi_Deva",
+        "nso_Latn",
+        "nus_Latn",
+        "nya_Latn",
+        "oci_Latn",
+        "ory_Orya",
+        "pag_Latn",
+        "pan_Guru",
+        "pap_Latn",
+        "pbt_Arab",
+        "pes_Arab",
+        "plt_Latn",
+        "pol_Latn",
+        "por_Latn",
+        "prs_Arab",
+        "quy_Latn",
+        "ron_Latn",
+        "run_Latn",
+        "rus_Cyrl",
+        "sag_Latn",
+        "san_Deva",
+        "sat_Olck",
+        "scn_Latn",
+        "shn_Mymr",
+        "sin_Sinh",
+        "slk_Latn",
+        "slv_Latn",
+        "smo_Latn",
+        "sna_Latn",
+        "snd_Arab",
+        "som_Latn",
+        "sot_Latn",
+        "spa_Latn",
+        "srd_Latn",
+        "srp_Cyrl",
+        "ssw_Latn",
+        "sun_Latn",
+        "swe_Latn",
+        "swh_Latn",
+        "szl_Latn",
+        "tam_Taml",
+        "taq_Latn",
+        "taq_Tfng",
+        "tat_Cyrl",
+        "tel_Telu",
+        "tgk_Cyrl",
+        "tgl_Latn",
+        "tha_Thai",
+        "tir_Ethi",
+        "tpi_Latn",
+        "tsn_Latn",
+        "tso_Latn",
+        "tuk_Latn",
+        "tum_Latn",
+        "tur_Latn",
+        "twi_Latn",
+        "tzm_Tfng",
+        "uig_Arab",
+        "ukr_Cyrl",
+        "umb_Latn",
+        "urd_Arab",
+        "uzn_Latn",
+        "vec_Latn",
+        "vie_Latn",
+        "war_Latn",
+        "wol_Latn",
+        "xho_Latn",
+        "ydd_Hebr",
+        "yor_Latn",
+        "yue_Hant",
+        "zho_Hans",
+        "zho_Hant",
+        "zsm_Latn",
+        "zul_Latn"
+      ],
+      "num_languages": 204,
+      "target_columns": [
+        "arb_Arab",
+        "fra_Latn",
+        "eng_Latn"
+      ],
+      "directions": [
+        "ar-fr",
+        "fr-ar",
+        "ar-en",
+        "en-ar"
+      ],
+      "text_type": "Général / multi-domaines (benchmark FLORES, non annoté dans les fichiers)",
+      "notes": [],
+      "arabic_script_columns": [
+        "ace_Arab",
+        "acm_Arab",
+        "acq_Arab",
+        "aeb_Arab",
+        "ajp_Arab",
+        "apc_Arab",
+        "arb_Arab",
+        "ars_Arab",
+        "ary_Arab",
+        "arz_Arab",
+        "azb_Arab",
+        "bjn_Arab",
+        "ckb_Arab",
+        "kas_Arab",
+        "knc_Arab",
+        "min_Arab",
+        "pbt_Arab",
+        "pes_Arab",
+        "prs_Arab",
+        "snd_Arab",
+        "uig_Arab",
+        "urd_Arab"
+      ],
+      "latin_script_columns_count": 127,
+      "cross_split": {
+        "dev__devtest": {
+          "ar": 0,
+          "fr": 0,
+          "en": 0,
+          "triplet": 0,
+          "norm_ar": 0,
+          "norm_fr": 0,
+          "norm_en": 0
+        }
+      },
+      "all_columns": {
+        "columns_with_null": {},
+        "columns_with_empty": {},
+        "total_columns": 204
+      },
+      "rows_total": 2009,
+      "pairs": {
+        "ar-fr": 2009,
+        "fr-ar": 2009,
+        "ar-en": 2009,
+        "en-ar": 2009
+      },
+      "vocabulary": {
+        "arb_Arab": {
+          "sample_texts": 2009,
+          "tokens": 39572,
+          "unique_tokens": 13535,
+          "type_token_ratio": 0.342
+        },
+        "fra_Latn": {
+          "sample_texts": 2009,
+          "tokens": 52393,
+          "unique_tokens": 9741,
+          "type_token_ratio": 0.1859
+        },
+        "eng_Latn": {
+          "sample_texts": 2009,
+          "tokens": 43613,
+          "unique_tokens": 8393,
+          "type_token_ratio": 0.1924
+        }
+      }
+    },
+    "Tatoeba Parallel Sentences": {
+      "dataset": "Tatoeba Parallel Sentences",
+      "format": "Parquet",
+      "path": "DATASETS/TRANSLATION/Tatoeba Parallel Sentences",
+      "files": [
+        {
+          "name": "dev-00000-of-00001.parquet",
+          "rows": 1294,
+          "size_mb": 0.059
+        },
+        {
+          "name": "train-00000-of-00001.parquet",
+          "rows": 27214,
+          "size_mb": 1.318
+        }
+      ],
+      "splits": {
+        "dev": {
+          "rows": 1294,
+          "language_stats": {
+            "en": {
+              "label": "anglais",
+              "rows": 1294,
+              "null": 0,
+              "empty": 0,
+              "too_short_lt3_words": 36,
+              "too_long_gt100_words": 0,
+              "very_long_gt200_words": 0,
+              "lengths": {
+                "count": 1294,
+                "mean": 6.1,
+                "median": 5.0,
+                "p05": 3.0,
+                "p95": 12.0,
+                "min": 1,
+                "max": 30,
+                "buckets": {
+                  "0": 0,
+                  "1-5": 709,
+                  "6-10": 733,
+                  "11-20": 133,
+                  "21-40": 10,
+                  "41-80": 0,
+                  "81-160": 0,
+                  ">160": 0
+                },
+                "chars_mean": 30.62,
+                "chars_median": 26.0,
+                "chars_max": 165
+              },
+              "flags": {
+                "replacement_char": 0,
+                "control_char": 0,
+                "mojibake": 0,
+                "url": 0,
+                "html": 0,
+                "newline": 0,
+                "rtl_controls": 0,
+                "presentation_forms": 0,
+                "arabic_diacritics": 0,
+                "french_accents": 0
+              },
+              "rows_arabic_majority": 0,
+              "rows_latin_majority": 1294,
+              "mean_arabic_char_ratio": 0.0,
+              "mean_latin_char_ratio": 0.7807,
+              "flags_share": {
+                "replacement_char": 0.0,
+                "control_char": 0.0,
+                "mojibake": 0.0,
+                "url": 0.0,
+                "html": 0.0,
+                "newline": 0.0,
+                "rtl_controls": 0.0,
+                "presentation_forms": 0.0,
+                "arabic_diacritics": 0.0,
+                "french_accents": 0.0
+              }
+            },
+            "ar": {
+              "label": "arabe",
+              "rows": 1294,
+              "null": 0,
+              "empty": 0,
+              "too_short_lt3_words": 199,
+              "too_long_gt100_words": 0,
+              "very_long_gt200_words": 0,
+              "lengths": {
+                "count": 1294,
+                "mean": 4.64,
+                "median": 4.0,
+                "p05": 2.0,
+                "p95": 10.0,
+                "min": 1,
+                "max": 24,
+                "buckets": {
+                  "0": 0,
+                  "1-5": 957,
+                  "6-10": 494,
+                  "11-20": 64,
+                  "21-40": 3,
+                  "41-80": 0,
+                  "81-160": 0,
+                  ">160": 0
+                },
+                "chars_mean": 24.05,
+                "chars_median": 21.0,
+                "chars_max": 134
+              },
+              "flags": {
+                "replacement_char": 0,
+                "control_char": 0,
+                "mojibake": 0,
+                "url": 0,
+                "html": 0,
+                "newline": 0,
+                "rtl_controls": 1,
+                "presentation_forms": 0,
+                "arabic_diacritics": 392,
+                "french_accents": 0
+              },
+              "rows_arabic_majority": 1294,
+              "rows_latin_majority": 0,
+              "mean_arabic_char_ratio": 0.8154,
+              "mean_latin_char_ratio": 0.0001,
+              "flags_share": {
+                "replacement_char": 0.0,
+                "control_char": 0.0,
+                "mojibake": 0.0,
+                "url": 0.0,
+                "html": 0.0,
+                "newline": 0.0,
+                "rtl_controls": 0.0008,
+                "presentation_forms": 0.0,
+                "arabic_diacritics": 0.3029,
+                "french_accents": 0.0
+              }
+            }
+          },
+          "non_english_script": {
+            "arabic_majority": 1294,
+            "latin_majority": 0,
+            "other_or_ambiguous": 0,
+            "share_arabic_majority": 1.0
+          },
+          "duplicates_within_file": {
+            "en": 294,
+            "ar": 8,
+            "pair": 0,
+            "norm_en": 294,
+            "norm_ar": 8
+          },
+          "unique_within_file": {
+            "en": 1000,
+            "ar": 1286,
+            "pair": 1294,
+            "norm_en": 1000,
+            "norm_ar": 1286
+          },
+          "identical_normalized": 0,
+          "length_ratio_extremes": 5,
+          "length_ratio_stats": {
+            "count": 1294,
+            "mean": 0.7834,
+            "median": 0.75,
+            "p05": 0.4692,
+            "p95": 1.25,
+            "min": 0.1667,
+            "max": 2.5
+          },
+          "max_translations_per_english": 6,
+          "max_translations_per_arabic": 2,
+          "examples": [
+            {
+              "source_en": "Let's try something.",
+              "target_ar": "لنجرب فعل شيءٍ ما."
+            },
+            {
+              "source_en": "Let's try something.",
+              "target_ar": "لنجرب شيئاً!"
+            },
+            {
+              "source_en": "I have to go to sleep.",
+              "target_ar": "عليّ أن أنام."
+            }
+          ]
+        },
+        "train": {
+          "rows": 27214,
+          "language_stats": {
+            "en": {
+              "label": "anglais",
+              "rows": 27214,
+              "null": 0,
+              "empty": 0,
+              "too_short_lt3_words": 866,
+              "too_long_gt100_words": 1,
+              "very_long_gt200_words": 1,
+              "lengths": {
+                "count": 27214,
+                "mean": 6.26,
+                "median": 6.0,
+                "p05": 3.0,
+                "p95": 11.0,
+                "min": 1,
+                "max": 205,
+                "buckets": {
+                  "0": 0,
+                  "1-5": 13589,
+                  "6-10": 16631,
+                  "11-20": 2515,
+                  "21-40": 223,
+                  "41-80": 62,
+                  "81-160": 3,
+                  ">160": 1
+                },
+                "chars_mean": 32.5,
+                "chars_median": 28.0,
+                "chars_max": 1085
+              },
+              "flags": {
+                "replacement_char": 0,
+                "control_char": 0,
+                "mojibake": 0,
+                "url": 1,
+                "html": 0,
+                "newline": 0,
+                "rtl_controls": 0,
+                "presentation_forms": 0,
+                "arabic_diacritics": 0,
+                "french_accents": 10
+              },
+              "rows_arabic_majority": 0,
+              "rows_latin_majority": 27213,
+              "mean_arabic_char_ratio": 0.0,
+              "mean_latin_char_ratio": 0.7906,
+              "flags_share": {
+                "replacement_char": 0.0,
+                "control_char": 0.0,
+                "mojibake": 0.0,
+                "url": 0.0,
+                "html": 0.0,
+                "newline": 0.0,
+                "rtl_controls": 0.0,
+                "presentation_forms": 0.0,
+                "arabic_diacritics": 0.0,
+                "french_accents": 0.0004
+              }
+            },
+            "ar": {
+              "label": "arabe",
+              "rows": 27214,
+              "null": 0,
+              "empty": 0,
+              "too_short_lt3_words": 3026,
+              "too_long_gt100_words": 1,
+              "very_long_gt200_words": 0,
+              "lengths": {
+                "count": 27214,
+                "mean": 5.08,
+                "median": 4.0,
+                "p05": 2.0,
+                "p95": 10.0,
+                "min": 1,
+                "max": 142,
+                "buckets": {
+                  "0": 0,
+                  "1-5": 18630,
+                  "6-10": 12133,
+                  "11-20": 1245,
+                  "21-40": 170,
+                  "41-80": 40,
+                  "81-160": 1,
+                  ">160": 0
+                },
+                "chars_mean": 26.6,
+                "chars_median": 23.0,
+                "chars_max": 798
+              },
+              "flags": {
+                "replacement_char": 0,
+                "control_char": 0,
+                "mojibake": 0,
+                "url": 1,
+                "html": 0,
+                "newline": 0,
+                "rtl_controls": 14,
+                "presentation_forms": 1,
+                "arabic_diacritics": 9142,
+                "french_accents": 0
+              },
+              "rows_arabic_majority": 27210,
+              "rows_latin_majority": 5,
+              "mean_arabic_char_ratio": 0.8129,
+              "mean_latin_char_ratio": 0.0002,
+              "flags_share": {
+                "replacement_char": 0.0,
+                "control_char": 0.0,
+                "mojibake": 0.0,
+                "url": 0.0,
+                "html": 0.0,
+                "newline": 0.0,
+                "rtl_controls": 0.0005,
+                "presentation_forms": 0.0,
+                "arabic_diacritics": 0.3359,
+                "french_accents": 0.0
+              }
+            }
+          },
+          "non_english_script": {
+            "arabic_majority": 27210,
+            "latin_majority": 4,
+            "other_or_ambiguous": 0,
+            "share_arabic_majority": 0.9999
+          },
+          "duplicates_within_file": {
+            "en": 2974,
+            "ar": 902,
+            "pair": 0,
+            "norm_en": 2975,
+            "norm_ar": 902
+          },
+          "unique_within_file": {
+            "en": 24240,
+            "ar": 26312,
+            "pair": 27214,
+            "norm_en": 24239,
+            "norm_ar": 26312
+          },
+          "identical_normalized": 0,
+          "length_ratio_extremes": 63,
+          "length_ratio_stats": {
+            "count": 27214,
+            "mean": 0.8347,
+            "median": 0.8,
+            "p05": 0.5,
+            "p95": 1.3333,
+            "min": 0.0769,
+            "max": 3.5
+          },
+          "max_translations_per_english": 15,
+          "max_translations_per_arabic": 5,
+          "examples": [
+            {
+              "source_en": "Correct errors, if any.",
+              "target_ar": "صحح الأخطاء ، إن وُجدت."
+            },
+            {
+              "source_en": "Correct errors, if any.",
+              "target_ar": "أصلح الأغلاط ، إذا وُجدت."
+            },
+            {
+              "source_en": "You'd better believe.",
+              "target_ar": "من الأحسن لك أن تصدق."
+            }
+          ]
+        }
+      },
+      "columns": [
+        "english",
+        "non_english"
+      ],
+      "languages": [
+        "anglais",
+        "arabe (non_english, à confirmer par script)"
+      ],
+      "directions": [
+        "en-ar",
+        "ar-en"
+      ],
+      "text_type": "Conversationnel / phrases courtes (Tatoeba)",
+      "notes": [],
+      "cross_split": {
+        "dev__train": {
+          "en": 0,
+          "ar": 75,
+          "pair": 0,
+          "norm_en": 0,
+          "norm_ar": 75
+        }
+      },
+      "rows_total": 28508,
+      "pairs": {
+        "en-ar": 28508,
+        "ar-en": 28508
+      },
+      "vocabulary": {
+        "en": {
+          "sample_texts": 28508,
+          "tokens": 185481,
+          "unique_tokens": 8903,
+          "type_token_ratio": 0.048
+        },
+        "ar": {
+          "sample_texts": 28508,
+          "tokens": 153988,
+          "unique_tokens": 23216,
+          "type_token_ratio": 0.1508
+        }
+      }
+    }
+  },
+  "comparaison": {
+    "ponderation": {
+      "volume": 0.15,
+      "couverture_ar_fr": 0.2,
+      "couverture_ar_en": 0.15,
+      "qualite": 0.2,
+      "diversite": 0.1,
+      "splits": 0.05,
+      "facilite": 0.05,
+      "adaptation_projet": 0.1
+    },
+    "notes": {
+      "MultiUN": {
+        "scores": {
+          "volume": 9.5,
+          "couverture_ar_fr": 9.0,
+          "couverture_ar_en": 9.0,
+          "qualite": 7.0,
+          "diversite": 3.5,
+          "splits": 4.0,
+          "facilite": 5.0,
+          "adaptation_projet": 9.0
+        },
+        "weighted_score": 7.675
+      },
+      "FLORES-200": {
+        "scores": {
+          "volume": 4.0,
+          "couverture_ar_fr": 6.0,
+          "couverture_ar_en": 6.0,
+          "qualite": 9.5,
+          "diversite": 9.5,
+          "splits": 7.0,
+          "facilite": 7.5,
+          "adaptation_projet": 6.0
+        },
+        "weighted_score": 6.875
+      },
+      "Tatoeba Parallel Sentences": {
+        "scores": {
+          "volume": 3.0,
+          "couverture_ar_fr": 0.0,
+          "couverture_ar_en": 5.0,
+          "qualite": 5.5,
+          "diversite": 5.5,
+          "splits": 6.0,
+          "facilite": 8.0,
+          "adaptation_projet": 3.0
+        },
+        "weighted_score": 3.85
+      }
+    },
+    "justifications": {
+      "volume": {
+        "MultiUN": "2 077 305 paires vérifiées, de loin le plus gros volume.",
+        "FLORES-200": "2 009 paires seulement (jeu d'évaluation).",
+        "Tatoeba Parallel Sentences": "28 508 paires, volume utile mais limité."
+      },
+      "couverture_ar_fr": {
+        "MultiUN": "992 957 paires ar-fr, registre formel ; couverture réelle du projet.",
+        "FLORES-200": "2 009 paires ar-fr, utilisables pour l'évaluation, pas pour l'entraînement.",
+        "Tatoeba Parallel Sentences": "Aucune paire ar-fr (0)."
+      },
+      "couverture_ar_en": {
+        "MultiUN": "1 084 348 paires ar-en.",
+        "FLORES-200": "2 009 paires ar-en (évaluation).",
+        "Tatoeba Parallel Sentences": "28 508 paires en-ar conversationnelles."
+      },
+      "qualite": {
+        "MultiUN": "0 null/vide, 0 caractère de remplacement ; mais ~1,8 % de lignes à source latine (dont vrais décalages de listes), 0,18 % de lignes sans lettres, 46 lignes >1 000 mots, 11-12 % de paires dupliquées (surtout formules).",
+        "FLORES-200": "0 null/vide/doublon, alignment triplet parfait, longueurs homogènes ; 4 alertes « mojibake » vérifiées comme faux positifs.",
+        "Tatoeba Parallel Sentences": "0 null/vide, mais 4 lignes mal alignées/non traduites, 2 974 doublons bruts de phrases anglaises (2 975 après normalisation), 75 phrases arabes communes entre dev et train."
+      },
+      "diversite": {
+        "MultiUN": "Un seul genre : documents officiels ONU (administratif/diplomatique/juridique).",
+        "FLORES-200": "204 colonnes / 196 codes de langue, textes multi-domaines.",
+        "Tatoeba Parallel Sentences": "Conversationnel, thèmes variés mais uniquement en-ar."
+      },
+      "splits": {
+        "MultiUN": "Train uniquement (2 shards) ; validation/test absents, à créer.",
+        "FLORES-200": "dev + devtest (aucun train) ; prêt pour l'évaluation.",
+        "Tatoeba Parallel Sentences": "train + dev (aucun test)."
+      },
+      "facilite": {
+        "MultiUN": "406 Mo, colonne struct à aplatir, 2 shards seulement, pas de splits ; nettoyage nécessaire.",
+        "FLORES-200": "42 Mo, format large 204 colonnes à projeter, très propre.",
+        "Tatoeba Parallel Sentences": "1,4 Mo, deux colonnes, trivial à charger ; très court."
+      },
+      "adaptation_projet": {
+        "MultiUN": "Phrases formelles proches de documents PDF (administratif/juridique), nombreuses phrases longues.",
+        "FLORES-200": "Benchmark de phrases générales : excellent pour mesurer, moins représentatif de documents.",
+        "Tatoeba Parallel Sentences": "Phrases conversationnelles très courtes, éloignées du contenu PDF."
+      }
+    }
+  },
+  "verification_statut": {
+    "licences": "Non vérifié (aucun fichier LICENSE/README dans les dossiers)",
+    "provenance": "Partielle : métadonnées Parquet de type Hugging Face (champ `huggingface` avec features/languages), pas de nom de dépôt ni de licence",
+    "completude_MultiUN": "Non vérifié (shards 1/9 et 1/10 seulement présents localement)",
+    "completude_FLORES": "Oui pour les fichiers présents (dev, devtest) ; le split train n'existe pas dans FLORES",
+    "completude_Tatoeba": "Oui pour les fichiers présents (train, dev) ; aucun test",
+    "audit_humain_des_traductions": "Non réalisé (analyse heuristique + échantillons)"
+  },
+  "problemes_detectes": [
+    "MultiUN : dataset vraisemblablement incomplet (1 shard sur 9 et 1 sur 10).",
+    "MultiUN : ~1,8 % de lignes à source majoritairement latine, avec des décalages réels dans les listes d'organisations (ex. « صندوق Tearfund » → « Earthcorps »).",
+    "MultiUN : 1 910 et 1 707 lignes sans aucune lettre (ponctuation/chiffres seuls), 55 et 68 lignes dont la source vaut littéralement « Arabic ».",
+    "MultiUN : 46 lignes > 1 000 mots (maximum 65 559 mots) : blocs documentaires à exclure du Seq2Seq.",
+    "MultiUN : 11-12 % de paires dupliquées, majoritairement des formules répétées légitimes (« الدورة الستون », « ] », « contents »).",
+    "MultiUN : 117 / 1 340 lignes avec HTML, ~3 500 avec URL, 45 739 / 228 094 avec espaces insécables (typographie française).",
+    "FLORES-200 : jeu d'évaluation (dev/devtest) sans train ; format large 204 colonnes ; 56 % des phrases arabes contiennent des diacritiques.",
+    "FLORES-200 : 4 alertes « mojibake » dans devtest, vérifiées comme faux positifs (« Âmes », « Moyen Âge »).",
+    "Tatoeba : 4 lignes non arabes (0,015 %) dont « eng I stayed there for three days. », une phrase non traduite et un contresens.",
+    "Tatoeba : 2 974 doublons bruts de phrases anglaises (2 975 après normalisation, traductions multiples légitimes), 75 phrases arabes communes entre dev et train (0 paire identique).",
+    "Tatoeba : aucune paire ar-fr, phrases très courtes (4,6-6,3 mots).",
+    "Tous : aucun contexte documentaire/PDF, pas de layout, pas d'OCR ; uniquement des paires de phrases.",
+    "Tous : licences et provenance exactes Non vérifiées."
+  ]
+}

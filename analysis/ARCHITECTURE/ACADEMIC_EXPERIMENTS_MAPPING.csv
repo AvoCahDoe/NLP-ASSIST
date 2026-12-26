@@ -1,0 +1,87 @@
+﻿Chapitre;Technique;Module;Dataset;Candidat_experimental;Candidat_production;Evaluation;Statut_donnees
+NLP Fundamentals;NLU;M05 + M06;UD 3 treebanks, OpenNER, Arabic News;POS + NER + parsing + classification;XLM-R + Stanza;Accuracy / F1 / UAS-LAS;COVERED
+NLP Fundamentals;NLG;M08 + M09 + M11;XSum, CNN/DM, XL-Sum, MultiUN;Seq2Seq + attention, BART, mT5;BART-CNN et mT5-base;ROUGE / BLEU / chrF;PARTIAL
+NLP Fundamentals;Statistical NLP;M04 + M05 + M06;tous corpus texte;n-grams, HMM, CRF;outils internes;Perplexite / F1;COVERED
+NLP Fundamentals;N-Grams;M04 + M06;tous corpus texte;unigram a 5-gram;TF-IDF n-grams;Perplexite / accuracy;COVERED
+NLP Fundamentals;Hidden Markov Models;M05;UD POS gold;HMM supervise;Stanza;Accuracy POS;COVERED
+NLP Fundamentals;Machine Translation;M09;MultiUN ar-en et ar-fr, FLORES;Seq2Seq LSTM, Transformer from scratch;NLLB-600M et mBART-50;BLEU / chrF / COMET;COVERED
+NLP Fundamentals;Text Summarization;M08;XSum, CNN/DM, XL-Sum;LSTM Seq2Seq + attention, TextRank, LSA;BART-CNN et mT5-base;ROUGE-1 / ROUGE-2 / ROUGE-L;COVERED
+NLP Fundamentals;Information Extraction;M05;OpenNER, ANERCorp, AdminSet, FrenchNER;CRF, Bi-LSTM-CRF;CAMeLBERT, CamemBERT, XLM-R;F1 entites strict;COVERED
+NLP Fundamentals;Phonetics;M10.A;FLEURS, LibriSpeech;analyse spectrale et alignement force;Whisper-small;WER + etude qualitative;PARTIAL
+NLP Fundamentals;Phonology;M10.A;DVOICE, FLEURS ar_eg;etude des variantes dialectales;Whisper / MMS;Analyse qualitative;PARTIAL
+NLP Fundamentals;Morphology;M05;UD Arabic-PADT, EWT, GSD;CRF sur FEATS;Stanza;F1 par trait;COVERED
+NLP Fundamentals;Syntax;M05;UD 3 treebanks;transition-based, biaffine;Stanza;UAS / LAS;COVERED
+NLP Fundamentals;Semantics;M07;STS17, MIRACL, WikiMatrix;TF-IDF cosine, moyenne Word2Vec;bge-m3 et MiniLM;Spearman / Recall@k;COVERED
+NLP Fundamentals;Pragmatics;M06;aucun dataset dedie;etude theorique;aucun;Non evaluable;NEEDS VALIDATION
+NLP Fundamentals;Discourse Analysis;M08;XSum et CNN (documents longs);etude RST et coreference non annotee;resume hierarchique;Analyse qualitative;PARTIAL
+NLP Fundamentals;Speech Recognition;M10.A;FLEURS, LibriSpeech, DVOICE;HMM-GMM, LSTM + CTC;Whisper-small;WER / CER;COVERED
+NLP Fundamentals;Speech Synthesis;M10.B;aucun dataset TTS;regles phonologiques (theorie);XTTS-v2 en demonstration;MOS humain uniquement;NOT COVERED
+Preprocessing;Word Tokenization;M04;UD CoNLL-U gold tokens;regex, spaCy, Stanza tokenizer;Stanza et spaCy;F1 frontieres de tokens;COVERED
+Preprocessing;Sentence Tokenization;M04;UD gold sentence boundaries;regex + gestion des abbreviations;spaCy et Stanza;F1 frontieres de phrases;COVERED
+Preprocessing;Normalization;M04;tous corpus;NFC, alef/hamza, tatweel, espaces;outil interne;Taux U+FFFD et stabilite;COVERED
+Preprocessing;Case Folding;M04;corpus fr et en;lower() sur vue derivee;outil interne;Impact sur accuracy;COVERED
+Preprocessing;Punctuation Removal;M04;tous corpus;regex Unicode;outil interne;Impact sur accuracy;COVERED
+Preprocessing;Abbreviation Normalization;M04;AdminSet, GovDocs1;dictionnaires par langue;outil interne;Taux de resolution;PARTIAL
+Preprocessing;Number Normalization;M04;MultiUN, XL-Sum, GovDocs1;regex + unicodedata;outil interne;Taux de conversion;COVERED
+Preprocessing;Emoji Processing;M04;corpus texte present;regex Unicode;outil interne;Comptage et impact;PARTIAL
+Preprocessing;Stopword Removal;M04;listes ar/fr/en;NLTK + listes maison;desactive par defaut;Impact sur accuracy;DATASET NOT REQUIRED
+Preprocessing;Porter Stemmer;M04;corpus anglais;NLTK Porter;NLTK;Accuracy classification;COVERED
+Preprocessing;Snowball Stemmer;M04;corpus fr et en;NLTK Snowball;NLTK;Accuracy classification;COVERED
+Preprocessing;Lancaster Stemmer;M04;corpus anglais;NLTK Lancaster;NLTK;Accuracy classification;COVERED
+Preprocessing;Lemmatization;M04;UD lemmas gold;Stanza lemmatizer;Stanza;Accuracy lemmes;COVERED
+Preprocessing;WordNet Lemmatizer;M04;corpus anglais + WordNet;NLTK WordNetLemmatizer;NLTK;Accuracy lemmes;COVERED
+Linguistic Analysis;POS Tagging;M05;UD Arabic-PADT, English-EWT, French-GSD;HMM, CRF, Bi-LSTM-CRF;Stanza;Accuracy + F1 par tag;COVERED
+Linguistic Analysis;Named Entity Recognition;M05;OpenNER, ANERCorp, AdminSet, FrenchNER;CRF, Bi-LSTM-CRF;CAMeLBERT, CamemBERT, XLM-R;F1 strict par type;COVERED
+Linguistic Analysis;Rule-based Matching;M05;aucun dataset requis;regex administratifs;regex;Precision et rappel manuels;DATASET NOT REQUIRED
+Linguistic Analysis;spaCy Matcher;M05;aucun dataset requis;spaCy Matcher;spaCy;Nombre de matches verifies;DATASET NOT REQUIRED
+Linguistic Analysis;PhraseMatcher;M05;aucun dataset requis;spaCy PhraseMatcher;spaCy;Nombre de matches verifies;DATASET NOT REQUIRED
+Linguistic Analysis;DependencyMatcher;M05;UD arbres gold;spaCy DependencyMatcher (fr et en);spaCy + conversion Stanza;Precision manuelle;COVERED
+Linguistic Analysis;Dependency Parsing;M05;UD 3 treebanks;transition-based, graph-based, biaffine;Stanza;UAS / LAS;COVERED
+Linguistic Analysis;Constituency Parsing;M05;aucun treebank syntagmatique;parser transition-based (theorie);Benepar EN en demonstration;Non evaluable localement;NOT COVERED
+Text Representation;One-Hot Encoding;M07;tout texte;CountVectorizer binaire;non utilise en production;Demonstration;DATASET NOT REQUIRED
+Text Representation;Bag of Words;M06 + M07;Arabic News, Multilingual;CountVectorizer + SVM;TF-IDF + SVM;Accuracy / F1;COVERED
+Text Representation;Unigram;M04 + M06;tous corpus texte;CountVectorizer 1-gram;TF-IDF;Perplexite / F1;COVERED
+Text Representation;Bigram;M06;tous corpus texte;CountVectorizer 2-gram;TF-IDF;F1;COVERED
+Text Representation;Trigram;M06;tous corpus texte;CountVectorizer 3-gram;TF-IDF;F1;COVERED
+Text Representation;N-Grams (TF-IDF);M06 + M07;tous corpus texte;TfidfVectorizer ngram_range;TF-IDF;F1 / recall@k;COVERED
+Text Representation;TF-IDF;M06 + M07;Arabic News, Multilingual, MIRACL;TfidfVectorizer;TF-IDF;F1 / recall@k;COVERED
+Text Representation;Word2Vec;M07;texte brut ar/fr/en;gensim Word2Vec;bge-m3;Similarite qualitative;COVERED
+Text Representation;CBOW;M07;texte brut ar/fr/en;gensim sg=0;bge-m3;Analogies et similarite;COVERED
+Text Representation;Skip-Gram;M07;texte brut ar/fr/en;gensim sg=1;bge-m3;Analogies et similarite;COVERED
+Text Representation;Negative Sampling;M07;texte brut + negatifs MIRACL;gensim negative=5;non utilise;Comparaison CBOW / Skip-Gram;COVERED
+Text Representation;Hierarchical Softmax;M07;texte brut ar/fr/en;gensim hs=1;non utilise;Comparaison vitesse et qualite;COVERED
+Text Representation;GloVe;M07;texte brut ar/fr/en;gensim GloVe ou vecteurs pre-entraines;bge-m3;Similarite qualitative;COVERED
+Text Representation;FastText;M07;texte brut ar/fr/en;gensim FastText;bge-m3;Similarite et mots hors vocabulaire;COVERED
+Text Representation;Cosine Similarity;M07;STS17, MIRACL;sklearn cosine_similarity;Chroma cosine;Spearman / recall@k;COVERED
+ML;Rule-based NLP;M05 + M11;aucun dataset requis;regles metier;regles;Precision manuelle;DATASET NOT REQUIRED
+ML;Regex;M01 + M05;aucun dataset requis;module re;module re;Tests unitaires;DATASET NOT REQUIRED
+ML;N-Gram Language Models;M04;tous corpus texte;NLTK LM ou KenLM (non verifie);non utilise;Perplexite;COVERED
+ML;Hidden Markov Models (ML);M05;UD POS gold;hmmlearn;Stanza;Accuracy;COVERED
+ML;Conditional Random Fields;M05;OpenNER, UD;sklearn-crfsuite;Bi-LSTM-CRF;F1;COVERED
+ML;TF-IDF (ML);M06;Arabic News, Multilingual;TfidfVectorizer;TF-IDF;F1;COVERED
+ML;Cosine Similarity (ML);M07;STS17, MIRACL;sklearn cosine_similarity;Chroma cosine;Spearman / recall@k;COVERED
+ML;Classification Models;M06;Arabic News, Multilingual;Naive Bayes, Logistic Regression, SVM, Random Forest, Decision Tree;SVM lineaire (CPU) ou XLM-R;Accuracy / macro-F1;COVERED
+ML;Sequence Labeling;M05;UD, OpenNER;CRF, Bi-LSTM-CRF;Stanza et XLM-R;F1;COVERED
+Deep Learning;CNN;M06;Arabic News, Multilingual;CNN 1D en PyTorch;XLM-R;Accuracy / macro-F1;COVERED
+Deep Learning;RNN;M05 + M06;UD, NER;RNN simple;XLM-R;F1;COVERED
+Deep Learning;LSTM;M05 + M06 + M08;UD, OpenNER, XSum;LSTM;Stanza et BART;F1 / ROUGE;COVERED
+Deep Learning;GRU;M05 + M06;UD, OpenNER;GRU;Stanza;F1;COVERED
+Deep Learning;Seq2Seq;M08 + M09;MultiUN, XSum, XL-Sum;Seq2Seq PyTorch;NLLB et mT5;BLEU / ROUGE;COVERED
+Deep Learning;Encoder-Decoder;M08 + M09;MultiUN, XSum, XL-Sum;Encoder-Decoder;NLLB et mT5;BLEU / ROUGE;COVERED
+Deep Learning;Attention;M08 + M09;MultiUN, XSum, XL-Sum;Bahdanau et Luong;transformers;BLEU / ROUGE;COVERED
+Deep Learning;Bi-LSTM;M05;UD, OpenNER;Bi-LSTM;Stanza;F1;COVERED
+Deep Learning;CRF (couche de sortie);M05;UD, OpenNER;couche CRF;Stanza;F1;COVERED
+Deep Learning;Bi-LSTM-CRF;M05;UD, OpenNER;Bi-LSTM-CRF;CAMeLBERT et XLM-R;F1;COVERED
+Deep Learning;Transformers;M05 + M06 + M08 + M09;tous datasets supervises;fine-tuning BERT et XLM-R;XLM-R;F1 / ROUGE / BLEU;PARTIAL
+Deep Learning;CNN + LSTM;M06;Arabic News;CNN + LSTM;XLM-R;Macro-F1;COVERED
+Transformers;BERT;M05 + M06;UD, OpenNER, classification;fine-tuning mBERT et CAMeLBERT;CAMeLBERT et CamemBERT;F1;PARTIAL
+Transformers;GPT;M08;XSum, XL-Sum;evaluation zero-shot;non retenu faute de poids local;ROUGE zero-shot;PARTIAL
+Transformers;T5;M08 + M09;XSum, XL-Sum, MultiUN;fine-tuning mT5;mT5-base;ROUGE / BLEU;PARTIAL
+Components;Embedding Layer;modules DL;tous corpus;nn.Embedding;poids pre-entraines;Suivi de la loss;COVERED
+Components;Convolution;M06;Arabic News;Conv1d;non applicable;Macro-F1;COVERED
+Components;Feature Maps;M06;Arabic News;Conv1d multi-filtres;non applicable;Analyse qualitative;COVERED
+Components;Max Pooling;M06;Arabic News;MaxPool1d;non applicable;Macro-F1;COVERED
+Components;Dropout;modules DL;aucun dataset requis;Dropout 0.3 et 0.5;non applicable;Courbes train / validation;DATASET NOT REQUIRED
+Components;Dense Layers;modules DL;aucun dataset requis;nn.Linear;non applicable;Non applicable;DATASET NOT REQUIRED
+Components;Softmax;M05 + M06;UD, Arabic News;softmax;softmax;F1;COVERED
+Components;Sigmoid;M06;Multilingual (multi-label partiel);sigmoid multi-label;non retenu;F1 micro et macro;PARTIAL

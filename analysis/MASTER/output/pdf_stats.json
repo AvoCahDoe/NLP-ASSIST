@@ -1,0 +1,98 @@
+{
+  "DocLayNet_extra": {
+    "zip_bytes": 8008878198,
+    "members": 162946,
+    "json_files": 81471,
+    "pdf_files": 81473,
+    "json_pdf_matched": 81471,
+    "pdf_without_json": 2,
+    "json_without_pdf": 0,
+    "json_top_keys_sample300": {
+      "metadata": 300,
+      "cells": 300
+    },
+    "cell_keys_sample": {
+      "bbox": 13027,
+      "text": 13027,
+      "font": 13027
+    },
+    "doc_categories_sample300": {
+      "financial_reports": 105,
+      "manuals": 71,
+      "scientific_articles": 43,
+      "laws_and_regulations": 43,
+      "government_tenders": 20,
+      "patents": 18
+    },
+    "collections_sample300": {
+      "manuals": 56,
+      "ann_reports_00_04_fancy": 52,
+      "ann_reports_10_14_fancy": 38,
+      "faa_regulations": 33,
+      "eu_tenders": 19,
+      "arxiv_doublespaced": 18,
+      "arxiv_two_columns": 16,
+      "sec_filings": 15,
+      "redbooks": 15,
+      "arxiv_mediumspaced": 9,
+      "patents_euv_sensitivity": 7,
+      "patents_superacid_pags": 7,
+      "german_laws": 3,
+      "gb_laws": 3,
+      "patents_wp": 2,
+      "us_laws": 2,
+      "patents_cn": 1,
+      "bavaria_tenders": 1,
+      "patents_kr": 1,
+      "philippine_laws": 1,
+      "chinese_laws": 1
+    },
+    "num_pages_stats": {
+      "n": 300,
+      "min": 1,
+      "max": 6228,
+      "mean": 613.33,
+      "median": 102.0
+    },
+    "cells_per_page_sample": {
+      "n": 300,
+      "min": 0,
+      "max": 900,
+      "mean": 107.87,
+      "median": 84.0,
+      "total": 32361
+    },
+    "mean_pdf_bytes_first2000": 103633.6,
+    "has_layout_category_annotations": false,
+    "note": "JSON = per-page text cells (bbox, text, font) + metadata; no COCO layout category field observed in sample"
+  },
+  "GovDocs1_sample": {
+    "pdf_files": 5000,
+    "total_bytes": 2978685066,
+    "mean_bytes": 595737.0,
+    "median_bytes": 157575.0,
+    "min_bytes": 1109,
+    "max_bytes": 21486589,
+    "pdf_sampled": 200,
+    "pages_stats": {
+      "n": 200,
+      "min": 1,
+      "max": 2075,
+      "mean": 35.48,
+      "median": 11.0,
+      "total_pages_sampled": 7096
+    },
+    "multipage_docs": 181,
+    "with_extractable_text_first3_pages": 190,
+    "encrypted": 9,
+    "unreadable": 0
+  },
+  "PubLayNet": {
+    "present": false,
+    "note": "folder exists but is empty"
+  },
+  "GovDocs1_pdf_source_other_folder": {
+    "present": false,
+    "note": "'PDF DOCUMENTS/GovDocs1 PDF Source' folder is empty; PDFs live in PDF_DOCUMENTS/03_GOVDOCS1_SAMPLE"
+  }
+}

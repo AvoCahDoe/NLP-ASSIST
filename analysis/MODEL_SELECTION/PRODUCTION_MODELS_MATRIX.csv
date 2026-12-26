@@ -1,0 +1,17 @@
+﻿Fonction;Modele;Type;Materiel;Licence;Points forts;Limites
+PDF Extraction;pypdf;Bibliotheque;CPU;BSD-3 (Non verifie ici);Rapide, sans dependance lourde;Moins robuste sur PDF complexes
+PDF Extraction;pdfplumber;Bibliotheque;CPU;Non verifie;Tables et positions;Plus lent
+PDF Extraction;PyMuPDF;Bibliotheque;CPU;AGPL-3.0 (verifie);Tres rapide et complet;Licence AGPL: uniquement si le projet accepte l'AGPL
+OCR;Tesseract;Outil OCR;CPU;Apache-2.0 (verifie);Arabe, francais, anglais verifies;Qualite OCR a mesurer
+OCR;PaddleOCR;Modele OCR;CPU/GPU;Apache-2.0 (verifie);Meilleure robustesse attendue;Arabe partiellement verifie
+Document AI;Docling;Pipeline structure;CPU/GPU;MIT (verifie);Layout, tables, lecture multi-format;Arabe support precoce
+Table Extraction;Table Transformer;Modele;CPU/GPU;MIT (verifie);28,8M parametres, detection de tables;Pas de mesure locale
+Embeddings;BAAI/bge-m3;Modele;GPU (CPU possible);MIT (verifie);Multilingue, 1024 dims, 8192 tokens;2,27 Go de poids
+Embeddings CPU;paraphrase-multilingual-MiniLM-L12-v2;Modele;CPU;Apache-2.0 (verifie);118M, 384 dims, rapide;Moins precis
+NER / Classification / POS;XLM-R-base;Modele;GPU;Non verifie;Multilingue, un seul modele pour 3 langues;Plus lourd sur CPU
+POS / Parsing pret a l'emploi;Stanza;Outil;CPU;Apache-2.0 (verifie);UPOS, XPOS, UAS, LAS pour les 3 langues;Pas de mesure locale
+ASR;openai/whisper-small;Modele;CPU/GPU;Apache-2.0/MIT (contradiction);99 langues, 244M;Darija Non verifie
+ASR Darija;MMS ASR;Modele;GPU;CC-BY-NC-4.0 (verifie);Couverture large;"Darija Non verifie; non commercial"
+TTS;XTTS-v2;Modele;CPU/GPU;CPML non commercial (verifie);17 langues dont ar/fr/en;Demonstration seulement
+Summarization;facebook/bart-large-cnn;Modele;CPU/GPU;MIT (verifie);Rouge fort attendu (Non mesure);Anglais seulement
+Translation;mBART-50 M2M;Modele;CPU/GPU;Non verifie;50 langues, ar/fr/en couverts;Qualite Non mesuree

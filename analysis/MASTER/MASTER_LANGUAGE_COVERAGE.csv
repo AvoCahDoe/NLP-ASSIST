@@ -1,0 +1,11 @@
+﻿Task;Arabic;Darija;French;English;Justification
+Summarization;PARTIALLY COVERED;NOT AVAILABLE;NOT AVAILABLE;FULLY COVERED;Arabe: XL-Sum uniquement (news). Français: aucun dataset. Anglais: XSum + CNN/DailyMail. Darija: aucun.
+Translation;FULLY COVERED;NOT AVAILABLE;PARTIALLY COVERED;PARTIALLY COVERED;Arabic: MultiUN ar-en/ar-fr + FLORES. French: FLORES fra + MultiUN ar-fr (1 shard). English: FLORES eng + MultiUN ar-en (1 shard). Darija: absent.
+NER;FULLY COVERED;NOT AVAILABLE;PARTIALLY COVERED;PARTIALLY COVERED;"Arabic: OpenNER main + ANERCorp. French: AdminSet 52 981 tok + FrenchNER 1 427 194 tok (sources hétérogènes). English: OpenNER (2) 254 820 tok; dev (1) anglais. Darija: absent."
+Classification;FULLY COVERED;NOT AVAILABLE;PARTIALLY COVERED;NOT AVAILABLE;Arabic: Arabic News 28 000 + 4 variantes arabes x1 000 dans Multilingual. French: 1 000 lignes fra_Latn. English: aucune colonne eng (translated seulement). Darija: absent.
+Embeddings;PARTIALLY COVERED;NOT AVAILABLE;PARTIALLY COVERED;FULLY COVERED;Arabic: MIRACL ar 621 700 + STS17 ar-ar/en-ar (eval). French: MIRACL fr 232 100 + STS17 fr-en (eval) + WikiMatrix. English: MIRACL en 789 900 + STS17 en-en + WikiMatrix. Darija: absent.
+POS Tagging;FULLY COVERED;NOT AVAILABLE;FULLY COVERED;FULLY COVERED;UD PADT (ar), GSD (fr), EWT (en). Darija: absent.
+Dependency Parsing;FULLY COVERED;NOT AVAILABLE;FULLY COVERED;FULLY COVERED;"Mêmes fichiers UD que POS; pas de constituency parsing."
+Speech ASR;PARTIALLY COVERED;FULLY COVERED;FULLY COVERED;FULLY COVERED;Arabic: FLEURS ar_eg = arabe égyptien (pas MSA, pas darija). Darija: DVOICE. French: FLEURS fr_fr. English: LibriSpeech + FLEURS en_us.
+Speech TTS;NOT VERIFIED;NOT VERIFIED;NOT VERIFIED;NOT VERIFIED;"Aucun dataset TTS dédié; ASR corpus non automatiquement suffisant pour TTS; qualité/suitabilité Non vérifié."
+PDF Documents;NOT VERIFIED;NOT AVAILABLE;NOT VERIFIED;PARTIALLY COVERED;DocLayNet/GovDocs1: langue des PDF non vérifiée. Anglais partiellement (GovDocs1 majoritairement anglophone, non mesuré). Aucune annotation layout supervisée dans DocLayNet_extra.

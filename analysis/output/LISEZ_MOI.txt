@@ -1,0 +1,14 @@
+# Résultats bruts — PDF NLP Assistant
+
+Fichiers produits par l'analyse (lecture seule des datasets) :
+
+- `analysis.json` : profilage initial des 5 datasets. **Attention :** pour CNN/DailyMail, ce fichier inclut encore le shard strictement dupliqué (407 675 lignes lues). Les chiffres corrigés sont dans `cnn_corrected_full.json`.
+- `cnn_corrected_full.json` : statistiques CNN/DailyMail après exclusion du shard dupliqué (311 971 lignes effectives).
+- `deep_checks.json` : vérifications ciblées (shard CNN, outliers arXiv, style des résumés arabes, XL-Sum).
+- `all_columns_missing.json` : contrôle NULL / chaînes vides sur toutes les colonnes.
+- `leakage_check.json` : recherche de fuite résumé → document (sous-chaîne exacte).
+
+Les rapports finaux sont à la racine du projet :
+
+- `RAPPORT_ANALYSE_DATASETS.md`
+- `RAPPORT_ANALYSE_DATASETS.csv`

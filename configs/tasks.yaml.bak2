@@ -1,0 +1,198 @@
+# Graphe de dependances des taches du PDF NLP Assistant.
+# Ordre de declaration = ordre de priorite pour l'ordre topologique (tie-break).
+# Phase 06.2: M01/M02/M03 sont reels; les modules suivants restent des
+# placeholders explicites de la fondation.
+
+schema_version: "1.0"
+
+tasks:
+  - name: "PDF_UPLOAD"
+    module: "M01"
+    description: "Validation et stockage securise du PDF original"
+    outputs: ["document_reference"]
+
+  - name: "PDF_VALIDATION"
+    module: "M01"
+    description: "Verification de signature, structure, chiffrement et limites"
+    dependencies: ["PDF_UPLOAD"]
+    outputs: ["validation_report"]
+
+  - name: "PDF_METADATA"
+    module: "M01"
+    description: "Metadonnees PDF non fiables, page count et empreinte SHA-256"
+    dependencies: ["PDF_VALIDATION"]
+    outputs: ["document_metadata"]
+
+  - name: "PDF_PAGE_ANALYSIS"
+    module: "M02"
+    description: "Preparation de la liste des pages a traiter"
+    dependencies: ["PDF_METADATA"]
+    outputs: ["page_references"]
+
+  - name: "PDF_EXTRACTION"
+    module: "M02"
+    description: "Extraction du texte natif et des coordonnees par page"
+    dependencies: ["PDF_PAGE_ANALYSIS"]
+    outputs: ["structured_document"]
+
+  - name: "NATIVE_TEXT_EXTRACTION"
+    module: "M02"
+    description: "Reference a l'extraction native deja calculee (sans recalcul)"
+    dependencies: ["PDF_EXTRACTION"]
+    outputs: ["native_text"]
+
+  - name: "SCANNED_PAGE_DETECTION"
+    module: "M02"
+    description: "Detection page par page des pages sans couche texte"
+    dependencies: ["NATIVE_TEXT_EXTRACTION"]
+    outputs: ["document_type", "pages_needing_ocr"]
+
+  - name: "OCR"
+    module: "M02"
+    description: "Reconnaissance optique Tesseract des pages selectionnees"
+    dependencies: ["SCANNED_PAGE_DETECTION"]
+    outputs: ["ocr_text"]
+
+  - name: "OCR_TEXT_INTEGRATION"
+    module: "M02"
+    description: "Fusion du texte OCR tout en conservant le texte natif"
+    dependencies: ["OCR", "NATIVE_TEXT_EXTRACTION"]
+    outputs: ["integrated_text"]
+
+  - name: "LAYOUT_EXTRACTION"
+    module: "M03"
+    description: "Blocs, tableaux, figures, ordre de lecture et dimensions"
+    dependencies: ["NATIVE_TEXT_EXTRACTION"]
+    outputs: ["layout_blocks"]
+
+  - name: "PDF_LAYOUT"
+    module: "M03"
+    description: "Reference au layout deja calcule (sans recalcul)"
+    dependencies: ["LAYOUT_EXTRACTION"]
+    outputs: ["layout_reference"]
+
+  - name: "DOCUMENT_RESULT"
+    module: "M02"
+    description: "Agregation des artefacts et resultat documentaire partiel"
+    dependencies: ["PDF_LAYOUT"]
+    outputs: ["document_result"]
+
+  - name: "TEXT_PREPROCESSING"
+    module: "M04"
+    description: "Normalisation et tokenisation, texte original conserve"
+    dependencies: ["PDF_EXTRACTION"]
+    outputs: ["preprocessed_text"]
+
+  - name: "LANGUAGE_DETECTION"
+    module: "M04"
+    description: "Detection de la langue et du script"
+    dependencies: ["TEXT_PREPROCESSING"]
+    outputs: ["language"]
+
+  - name: "NER"
+    module: "M05"
+    description: "Reconnaissance des entites nommees"
+    dependencies: ["TEXT_PREPROCESSING", "LANGUAGE_DETECTION"]
+    outputs: ["entities"]
+
+  - name: "POS_TAGGING"
+    module: "M05"
+    description: "Etiquetage morphosyntaxique"
+    dependencies: ["TEXT_PREPROCESSING", "LANGUAGE_DETECTION"]
+    outputs: ["pos_tokens"]
+
+  - name: "DEPENDENCY_PARSING"
+    module: "M05"
+    description: "Analyse des dependances syntaxiques"
+    dependencies: ["POS_TAGGING"]
+    outputs: ["dependency_arcs"]
+
+  - name: "CONSTITUENCY_PARSING"
+    module: "M05"
+    description: "Analyse syntagmatique (demonstration uniquement)"
+    dependencies: ["DEPENDENCY_PARSING"]
+    outputs: ["constituency_tree"]
+
+  - name: "CLASSIFICATION"
+    module: "M06"
+    description: "Classification documentaire (type, domaine, sujet)"
+    dependencies: ["TEXT_PREPROCESSING", "LANGUAGE_DETECTION"]
+    outputs: ["labels"]
+
+  - name: "EMBEDDINGS"
+    module: "M07"
+    description: "Decoupage en passages et calcul des vecteurs"
+    dependencies: ["TEXT_PREPROCESSING"]
+    outputs: ["chunks", "vectors"]
+
+  - name: "SEMANTIC_SEARCH"
+    module: "M07"
+    description: "Recherche semantique dans les passages indexes"
+    dependencies: ["EMBEDDINGS"]
+    outputs: ["search_results"]
+
+  - name: "SUMMARIZATION"
+    module: "M08"
+    description: "Resume extractif ou abstractif"
+    dependencies: ["TEXT_PREPROCESSING", "LANGUAGE_DETECTION"]
+    outputs: ["summary"]
+
+  - name: "TRANSLATION"
+    module: "M09"
+    description: "Traduction ar/fr/en avec conservation des pages"
+    dependencies: ["TEXT_PREPROCESSING", "LANGUAGE_DETECTION"]
+    outputs: ["translation"]
+
+  - name: "SPEECH_TO_TEXT"
+    module: "M10"
+    description: "Transcription audio (ASR) - source independante"
+    dependencies: []
+    outputs: ["transcript"]
+
+  - name: "TEXT_TO_SPEECH"
+    module: "M10"
+    description: "Synthese vocale (TTS) - demonstration, desactivee par defaut"
+    dependencies: ["TEXT_PREPROCESSING"]
+    outputs: ["audio"]
+    enabled: false
+
+  - name: "PDF_EXPORT"
+    module: "M11"
+    description: "Generation du rapport PDF/DOCX/MD/JSON"
+    dependencies: ["PDF_EXTRACTION"]
+    outputs: ["export_file"]
+  - name: "WORD2VEC_EMBEDDING"
+    module: "M12"
+    description: "Extraction de vecteurs lexicaux CBOW/Skip-Gram pour un mot donné"
+    dependencies: []
+    outputs: ["embedding_vector"]
+  - name: "WORD2VEC_COSINE_SIMILARITY"
+    module: "M12"
+    description: "Similarité cosinus entre deux mots via les embeddings Word2Vec"
+    dependencies: ["WORD2VEC_EMBEDDING"]
+    outputs: ["similarity_score"]
+  - name: "WORD2VEC_NEAREST_NEIGHBORS"
+    module: "M12"
+    description: "Recherche des k mots les plus proches dans l'espace vectoriel"
+    dependencies: ["WORD2VEC_COSINE_SIMILARITY"]
+    outputs: ["neighbor_list"]
+  - name: "WORD2VEC_COMPARE_MODELS"
+    module: "M12"
+    description: "Comparaison des architectures CBOW et Skip-Gram"
+    dependencies: ["WORD2VEC_NEAREST_NEIGHBORS"]
+    outputs: ["model_comparison"]
+  - name: "SENTIMENT_LSTM"
+    module: "M13"
+    description: "Prédiction de sentiment positif/négatif avec le modèle LSTM IMDB"
+    dependencies: ["TEXT_PREPROCESSING"]
+    outputs: ["sentiment_label"]
+  - name: "SENTIMENT_GRU"
+    module: "M13"
+    description: "Prédiction de sentiment positif/négatif avec le modèle GRU IMDB"
+    dependencies: ["TEXT_PREPROCESSING"]
+    outputs: ["sentiment_label"]
+  - name: "SENTIMENT_SIMPLERNN"
+    module: "M13"
+    description: "Prédiction de sentiment positif/négatif avec le modèle SimpleRNN IMDB"
+    dependencies: ["TEXT_PREPROCESSING"]
+    outputs: ["sentiment_label"]

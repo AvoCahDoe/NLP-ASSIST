@@ -1,0 +1,4698 @@
+{
+  "meta": {
+    "projet": "PDF NLP Assistant",
+    "date": "2026-12-12",
+    "methode": "Lecture directe des fichiers réels (parquet/zip/tar.gz) sans extraction permanente, sans entraînement",
+    "note": "Chiffres mesurés; toute valeur non mesurable est marquée Non vérifié"
+  },
+  "volumes": {
+    "DATASETS_octets": 29656256883,
+    "DATASETS_Go": 27.62,
+    "fichiers": 10069
+  },
+  "totaux": {
+    "POS_UD": {
+      "Arabic-PADT": {
+        "sentences": 7664,
+        "tokens": 282384,
+        "mwt": 38333,
+        "empty": 58
+      },
+      "English-EWT": {
+        "sentences": 16622,
+        "tokens": 254820,
+        "mwt": 3327,
+        "empty": 43
+      },
+      "French-GSD": {
+        "sentences": 16342,
+        "tokens": 400203,
+        "mwt": 10835,
+        "empty": 0
+      }
+    },
+    "Embeddings": {
+      "MIRACL_rows": 1643700,
+      "MIRACL_unique_triplets": 1642088,
+      "MIRACL_unique_anchors": 7492,
+      "WikiMatrix_pairs": 1025061,
+      "STS17_pairs": 1000
+    },
+    "NER": {
+      "files": 13,
+      "tokens": 2327979,
+      "ANERCorp_tokens": 25008,
+      "AdminSet_tokens": 52981,
+      "FrenchNER_tokens": 1427194,
+      "OpenNER_tokens": 822796,
+      "WikiANN_present": false
+    },
+    "Summarization": {
+      "XSum_rows": 226711,
+      "CNN_rows_loaded": 407675,
+      "CNN_rows_unique": 311971,
+      "XLSum_rows": 46897,
+      "total_loaded": 681283,
+      "total_unique": 585579
+    },
+    "Speech": {
+      "FLEURS_files": 11,
+      "FLEURS_hours": 31.606,
+      "FLEURS_rows": 10628,
+      "LibriSpeech_hours": 111.382,
+      "LibriSpeech_flac": 33862,
+      "DVOICE_hours_total": 13.504,
+      "DVOICE_hours_original": 2.274,
+      "DVOICE_wav": 13686,
+      "DVOICE_csv_rows": 11346,
+      "total_audio_hours": 156.492
+    },
+    "Classification": {
+      "rows_total": 128000,
+      "Arabic News_rows": 28000,
+      "Multilingual_rows": 100000,
+      "Multilingual_languages": 100
+    },
+    "PDF": {
+      "DocLayNet_pdfs": 81473,
+      "DocLayNet_json": 81471,
+      "GovDocs1_pdfs": 5000,
+      "PubLayNet_present": false
+    },
+    "Translation": {
+      "FLORES_dev_rows": 997,
+      "FLORES_devtest_rows": 1012,
+      "MultiUN_ar_en_rows": 1084348,
+      "MultiUN_ar_fr_rows": 992957,
+      "MultiUN_total_pairs": 2077305,
+      "MultiUN_cross_config_ar_overlap": 793285
+    }
+  },
+  "par_domaine": {
+    "Summarization": {
+      "XSum/train": {
+        "rows": 204045,
+        "non_empty_pairs": 204017,
+        "null_docs": 28,
+        "null_summaries": 0,
+        "duplicate_documents": 199,
+        "duplicate_summaries": 938,
+        "duplicate_pairs": 100,
+        "doc_chars": {
+          "n": 204017,
+          "min": 15,
+          "max": 174045,
+          "mean": 2202.42,
+          "median": 1742,
+          "p95": 5437
+        },
+        "summary_chars": {
+          "n": 204017,
+          "min": 1,
+          "max": 399,
+          "mean": 125.47,
+          "median": 126,
+          "p95": 176
+        },
+        "doc_words": {
+          "n": 204017,
+          "min": 3,
+          "max": 29189,
+          "mean": 373.92,
+          "median": 295,
+          "p95": 927
+        },
+        "summary_words": {
+          "n": 204017,
+          "min": 1,
+          "max": 70,
+          "mean": 21.1,
+          "median": 21,
+          "p95": 29
+        },
+        "compression_ratio_chars": {
+          "mean": 0.1009,
+          "median": 0.0714
+        },
+        "script": {
+          "arabic_chars": 22,
+          "latin_chars": 376898774
+        },
+        "doc_set_sample": []
+      },
+      "XSum/validation": {
+        "rows": 11332,
+        "non_empty_pairs": 11327,
+        "null_docs": 5,
+        "null_summaries": 0,
+        "duplicate_documents": 4,
+        "duplicate_summaries": 9,
+        "duplicate_pairs": 0,
+        "doc_chars": {
+          "n": 11327,
+          "min": 26,
+          "max": 27345,
+          "mean": 2174.71,
+          "median": 1726,
+          "p95": 5375
+        },
+        "summary_chars": {
+          "n": 11327,
+          "min": 5,
+          "max": 500,
+          "mean": 125.59,
+          "median": 126,
+          "p95": 176
+        },
+        "doc_words": {
+          "n": 11327,
+          "min": 5,
+          "max": 3937,
+          "mean": 369.3,
+          "median": 292,
+          "p95": 920
+        },
+        "summary_words": {
+          "n": 11327,
+          "min": 1,
+          "max": 86,
+          "mean": 21.13,
+          "median": 21,
+          "p95": 29
+        },
+        "compression_ratio_chars": {
+          "mean": 0.1009,
+          "median": 0.0719
+        },
+        "script": {
+          "arabic_chars": 0,
+          "latin_chars": 20677469
+        },
+        "doc_set_sample": []
+      },
+      "XSum/test": {
+        "rows": 11334,
+        "non_empty_pairs": 11333,
+        "null_docs": 1,
+        "null_summaries": 0,
+        "duplicate_documents": 4,
+        "duplicate_summaries": 11,
+        "duplicate_pairs": 3,
+        "doc_chars": {
+          "n": 11333,
+          "min": 14,
+          "max": 63937,
+          "mean": 2214.57,
+          "median": 1739,
+          "p95": 5448
+        },
+        "summary_chars": {
+          "n": 11333,
+          "min": 17,
+          "max": 410,
+          "mean": 125.4,
+          "median": 126,
+          "p95": 176
+        },
+        "doc_words": {
+          "n": 11333,
+          "min": 3,
+          "max": 10315,
+          "mean": 376.18,
+          "median": 295,
+          "p95": 926
+        },
+        "summary_words": {
+          "n": 11333,
+          "min": 2,
+          "max": 74,
+          "mean": 21.1,
+          "median": 21,
+          "p95": 29
+        },
+        "compression_ratio_chars": {
+          "mean": 0.1001,
+          "median": 0.0712
+        },
+        "script": {
+          "arabic_chars": 0,
+          "latin_chars": 21041604
+        },
+        "doc_set_sample": []
+      },
+      "CNN_DailyMail": {
+        "test-00000-of-00001.parquet": {
+          "rows": 11490,
+          "non_empty_pairs": 11490,
+          "null_docs": 0,
+          "null_summaries": 0,
+          "duplicate_documents": 2,
+          "duplicate_summaries": 41,
+          "duplicate_pairs": 2,
+          "doc_chars": {
+            "n": 11490,
+            "min": 293,
+            "max": 11991,
+            "mean": 3967.08,
+            "median": 3563.0,
+            "p95": 8050
+          },
+          "summary_chars": {
+            "n": 11490,
+            "min": 51,
+            "max": 3410,
+            "mean": 311.93,
+            "median": 290.0,
+            "p95": 536
+          },
+          "doc_words": {
+            "n": 11490,
+            "min": 55,
+            "max": 1954,
+            "mean": 683.51,
+            "median": 613.0,
+            "p95": 1399
+          },
+          "summary_words": {
+            "n": 11490,
+            "min": 9,
+            "max": 564,
+            "mean": 55.01,
+            "median": 51.0,
+            "p95": 95
+          },
+          "compression_ratio_chars": {
+            "mean": 0.0979,
+            "median": 0.0846
+          },
+          "script": {
+            "arabic_chars": 0,
+            "latin_chars": 38887608
+          },
+          "doc_set_sample": []
+        },
+        "train-00000-of-00003.parquet": {
+          "rows": 95705,
+          "non_empty_pairs": 95705,
+          "null_docs": 0,
+          "null_summaries": 0,
+          "duplicate_documents": 3086,
+          "duplicate_summaries": 3792,
+          "duplicate_pairs": 3081,
+          "doc_chars": {
+            "n": 95705,
+            "min": 106,
+            "max": 12027,
+            "mean": 3954.33,
+            "median": 3657,
+            "p95": 7799
+          },
+          "summary_chars": {
+            "n": 95705,
+            "min": 34,
+            "max": 1123,
+            "mean": 260.74,
+            "median": 265,
+            "p95": 349
+          },
+          "doc_words": {
+            "n": 95705,
+            "min": 18,
+            "max": 1929,
+            "mean": 663.64,
+            "median": 614,
+            "p95": 1313
+          },
+          "summary_words": {
+            "n": 95705,
+            "min": 6,
+            "max": 190,
+            "mean": 44.85,
+            "median": 45,
+            "p95": 61
+          },
+          "compression_ratio_chars": {
+            "mean": 0.0862,
+            "median": 0.0719
+          },
+          "script": {
+            "arabic_chars": 33,
+            "latin_chars": 319771347
+          },
+          "doc_set_sample": []
+        },
+        "train-00001-of-00003.parquet": {
+          "rows": 95704,
+          "non_empty_pairs": 95704,
+          "null_docs": 0,
+          "null_summaries": 0,
+          "duplicate_documents": 2,
+          "duplicate_summaries": 454,
+          "duplicate_pairs": 2,
+          "doc_chars": {
+            "n": 95704,
+            "min": 210,
+            "max": 15925,
+            "mean": 4064.45,
+            "median": 3703.0,
+            "p95": 7745
+          },
+          "summary_chars": {
+            "n": 95704,
+            "min": 25,
+            "max": 7388,
+            "mean": 292.67,
+            "median": 274.0,
+            "p95": 521
+          },
+          "doc_words": {
+            "n": 95704,
+            "min": 38,
+            "max": 2195,
+            "mean": 707.62,
+            "median": 643.0,
+            "p95": 1351
+          },
+          "summary_words": {
+            "n": 95704,
+            "min": 4,
+            "max": 1296,
+            "mean": 51.6,
+            "median": 48.0,
+            "p95": 92
+          },
+          "compression_ratio_chars": {
+            "mean": 0.0825,
+            "median": 0.0736
+          },
+          "script": {
+            "arabic_chars": 0,
+            "latin_chars": 326670670
+          },
+          "doc_set_sample": []
+        },
+        "train-00002-of-00003 (1).parquet": {
+          "rows": 95704,
+          "non_empty_pairs": 95704,
+          "null_docs": 0,
+          "null_summaries": 0,
+          "duplicate_documents": 20,
+          "duplicate_summaries": 324,
+          "duplicate_pairs": 15,
+          "doc_chars": {
+            "n": 95704,
+            "min": 48,
+            "max": 14659,
+            "mean": 4082.2,
+            "median": 3675.0,
+            "p95": 8230
+          },
+          "summary_chars": {
+            "n": 95704,
+            "min": 14,
+            "max": 5419,
+            "mean": 330.91,
+            "median": 300.0,
+            "p95": 575
+          },
+          "doc_words": {
+            "n": 95704,
+            "min": 8,
+            "max": 2347,
+            "mean": 704.35,
+            "median": 633.0,
+            "p95": 1426
+          },
+          "summary_words": {
+            "n": 95704,
+            "min": 4,
+            "max": 981,
+            "mean": 58.28,
+            "median": 54.0,
+            "p95": 101
+          },
+          "compression_ratio_chars": {
+            "mean": 0.0972,
+            "median": 0.0857
+          },
+          "script": {
+            "arabic_chars": 3,
+            "latin_chars": 333678828
+          },
+          "doc_set_sample": []
+        },
+        "train-00002-of-00003.parquet": {
+          "rows": 95704,
+          "non_empty_pairs": 95704,
+          "null_docs": 0,
+          "null_summaries": 0,
+          "duplicate_documents": 20,
+          "duplicate_summaries": 324,
+          "duplicate_pairs": 15,
+          "doc_chars": {
+            "n": 95704,
+            "min": 48,
+            "max": 14659,
+            "mean": 4082.2,
+            "median": 3675.0,
+            "p95": 8230
+          },
+          "summary_chars": {
+            "n": 95704,
+            "min": 14,
+            "max": 5419,
+            "mean": 330.91,
+            "median": 300.0,
+            "p95": 575
+          },
+          "doc_words": {
+            "n": 95704,
+            "min": 8,
+            "max": 2347,
+            "mean": 704.35,
+            "median": 633.0,
+            "p95": 1426
+          },
+          "summary_words": {
+            "n": 95704,
+            "min": 4,
+            "max": 981,
+            "mean": 58.28,
+            "median": 54.0,
+            "p95": 101
+          },
+          "compression_ratio_chars": {
+            "mean": 0.0972,
+            "median": 0.0857
+          },
+          "script": {
+            "arabic_chars": 3,
+            "latin_chars": 333678828
+          },
+          "doc_set_sample": []
+        },
+        "validation-00000-of-00001.parquet": {
+          "rows": 13368,
+          "non_empty_pairs": 13368,
+          "null_docs": 0,
+          "null_summaries": 0,
+          "duplicate_documents": 0,
+          "duplicate_summaries": 68,
+          "duplicate_pairs": 0,
+          "doc_chars": {
+            "n": 13368,
+            "min": 245,
+            "max": 11412,
+            "mean": 3923.83,
+            "median": 3523.0,
+            "p95": 7931
+          },
+          "summary_chars": {
+            "n": 13368,
+            "min": 52,
+            "max": 8541,
+            "mean": 328.03,
+            "median": 299.0,
+            "p95": 562
+          },
+          "doc_words": {
+            "n": 13368,
+            "min": 41,
+            "max": 1917,
+            "mean": 676.03,
+            "median": 608.0,
+            "p95": 1370
+          },
+          "summary_words": {
+            "n": 13368,
+            "min": 10,
+            "max": 1440,
+            "mean": 57.91,
+            "median": 54.0,
+            "p95": 99
+          },
+          "compression_ratio_chars": {
+            "mean": 0.1021,
+            "median": 0.0902
+          },
+          "script": {
+            "arabic_chars": 0,
+            "latin_chars": 44966359
+          },
+          "doc_set_sample": []
+        }
+      },
+      "XLSum_AR/train": {
+        "rows": 37519,
+        "non_empty_pairs": 37519,
+        "null_docs": 0,
+        "null_summaries": 0,
+        "duplicate_documents": 94,
+        "duplicate_summaries": 79,
+        "duplicate_pairs": 0,
+        "doc_chars": {
+          "n": 37519,
+          "min": 129,
+          "max": 47043,
+          "mean": 2536.13,
+          "median": 1868,
+          "p95": 6941
+        },
+        "summary_chars": {
+          "n": 37519,
+          "min": 4,
+          "max": 1376,
+          "mean": 153.35,
+          "median": 144,
+          "p95": 256
+        },
+        "doc_words": {
+          "n": 37519,
+          "min": 22,
+          "max": 8149,
+          "mean": 428.74,
+          "median": 313,
+          "p95": 1181
+        },
+        "summary_words": {
+          "n": 37519,
+          "min": 1,
+          "max": 236,
+          "mean": 25.57,
+          "median": 24,
+          "p95": 43
+        },
+        "compression_ratio_chars": {
+          "mean": 0.095,
+          "median": 0.0757
+        },
+        "script": {
+          "arabic_chars": 81746307,
+          "latin_chars": 83105
+        },
+        "doc_set_sample": []
+      },
+      "XLSum_AR/validation": {
+        "rows": 4689,
+        "non_empty_pairs": 4689,
+        "null_docs": 0,
+        "null_summaries": 0,
+        "duplicate_documents": 0,
+        "duplicate_summaries": 1,
+        "duplicate_pairs": 0,
+        "doc_chars": {
+          "n": 4689,
+          "min": 431,
+          "max": 7002,
+          "mean": 2252.42,
+          "median": 1886,
+          "p95": 4992
+        },
+        "summary_chars": {
+          "n": 4689,
+          "min": 52,
+          "max": 284,
+          "mean": 142.76,
+          "median": 139,
+          "p95": 214
+        },
+        "doc_words": {
+          "n": 4689,
+          "min": 77,
+          "max": 1172,
+          "mean": 379.71,
+          "median": 316,
+          "p95": 853
+        },
+        "summary_words": {
+          "n": 4689,
+          "min": 9,
+          "max": 45,
+          "mean": 23.77,
+          "median": 23,
+          "p95": 36
+        },
+        "compression_ratio_chars": {
+          "mean": 0.0811,
+          "median": 0.0728
+        },
+        "script": {
+          "arabic_chars": 9104757,
+          "latin_chars": 7109
+        },
+        "doc_set_sample": []
+      },
+      "XLSum_AR/test": {
+        "rows": 4689,
+        "non_empty_pairs": 4689,
+        "null_docs": 0,
+        "null_summaries": 0,
+        "duplicate_documents": 0,
+        "duplicate_summaries": 6,
+        "duplicate_pairs": 0,
+        "doc_chars": {
+          "n": 4689,
+          "min": 320,
+          "max": 7211,
+          "mean": 2246.55,
+          "median": 1866,
+          "p95": 5023
+        },
+        "summary_chars": {
+          "n": 4689,
+          "min": 48,
+          "max": 273,
+          "mean": 142.95,
+          "median": 139,
+          "p95": 215
+        },
+        "doc_words": {
+          "n": 4689,
+          "min": 52,
+          "max": 1216,
+          "mean": 378.78,
+          "median": 312,
+          "p95": 852
+        },
+        "summary_words": {
+          "n": 4689,
+          "min": 3,
+          "max": 47,
+          "mean": 23.76,
+          "median": 23,
+          "p95": 36
+        },
+        "compression_ratio_chars": {
+          "mean": 0.0813,
+          "median": 0.073
+        },
+        "script": {
+          "arabic_chars": 9082769,
+          "latin_chars": 7782
+        },
+        "doc_set_sample": []
+      },
+      "XSum_cross_split_dup": {
+        "train__validation": 10,
+        "train__test": 6,
+        "validation__test": 2
+      },
+      "XLSum_cross_split_dup": {
+        "train__validation": 0,
+        "train__test": 0,
+        "validation__test": 0
+      },
+      "CNN_shard2_identical": {
+        "sha_a": "ef3b5a190df25ac99592b802f070e244251553b78a5157a0c88fa19d8ef1a13b",
+        "sha_b": "ef3b5a190df25ac99592b802f070e244251553b78a5157a0c88fa19d8ef1a13b",
+        "same": true
+      }
+    },
+    "Translation": {
+      "FLORES-200": {
+        "dev": {
+          "rows": 997,
+          "n_columns": 204,
+          "has_arb_Arab": true,
+          "has_fra_Latn": true,
+          "has_eng_Latn": true,
+          "columns_sample": [
+            "ace_Arab",
+            "ace_Latn",
+            "acm_Arab",
+            "acq_Arab",
+            "aeb_Arab",
+            "afr_Latn",
+            "ajp_Arab",
+            "aka_Latn",
+            "als_Latn",
+            "amh_Ethi",
+            "...",
+            "yue_Hant",
+            "zho_Hans",
+            "zho_Hant",
+            "zsm_Latn",
+            "zul_Latn"
+          ],
+          "columns_total": 204,
+          "null_counts_nonzero": {},
+          "mean_chars_arb": 110.91,
+          "mean_chars_fra": 149.24,
+          "mean_chars_eng": 125.57,
+          "duplicate_arb": 0,
+          "duplicate_fra": 0,
+          "duplicate_eng": 0
+        },
+        "devtest": {
+          "rows": 1012,
+          "n_columns": 204,
+          "has_arb_Arab": true,
+          "has_fra_Latn": true,
+          "has_eng_Latn": true,
+          "columns_sample": [
+            "ace_Arab",
+            "ace_Latn",
+            "acm_Arab",
+            "acq_Arab",
+            "aeb_Arab",
+            "afr_Latn",
+            "ajp_Arab",
+            "aka_Latn",
+            "als_Latn",
+            "amh_Ethi",
+            "...",
+            "yue_Hant",
+            "zho_Hans",
+            "zho_Hant",
+            "zsm_Latn",
+            "zul_Latn"
+          ],
+          "columns_total": 204,
+          "null_counts_nonzero": {},
+          "mean_chars_arb": 114.93,
+          "mean_chars_fra": 155.77,
+          "mean_chars_eng": 130.4,
+          "duplicate_arb": 0,
+          "duplicate_fra": 0,
+          "duplicate_eng": 0
+        },
+        "dev_devtest_arb_overlap": 0
+      },
+      "MultiUN": {
+        "train-00000-of-00009.parquet": {
+          "rows": 1084348,
+          "keys": {
+            "ar": 1084348,
+            "en": 1084348
+          },
+          "bad_rows": 0,
+          "n_ar": 1084348,
+          "duplicate_ar": 153486,
+          "mean_chars": {
+            "ar": 140.73,
+            "en": 170.37
+          },
+          "shard_info": "train-00000-of-00009.parquet",
+          "hf_features": [
+            "translation"
+          ],
+          "hf_splits": null
+        },
+        "train-00000-of-00010.parquet": {
+          "rows": 992957,
+          "keys": {
+            "ar": 992957,
+            "fr": 992957
+          },
+          "bad_rows": 0,
+          "n_ar": 992957,
+          "duplicate_ar": 145840,
+          "mean_chars": {
+            "ar": 140.68,
+            "fr": 192.72
+          },
+          "shard_info": "train-00000-of-00010.parquet",
+          "hf_features": [
+            "translation"
+          ],
+          "hf_splits": null
+        },
+        "cross_config_ar_overlap": 793285
+      }
+    },
+    "NER": {
+      "ANERCorp": {
+        "rows_tokens": 25008,
+        "sentences": null,
+        "unique_forms": 9075,
+        "tag_counts": {
+          "O": 21633,
+          "B-PERS": 858,
+          "B-LOC": 668,
+          "I-PERS": 641,
+          "B-ORG": 450,
+          "I-ORG": 275,
+          "B-MISC": 235,
+          "I-MISC": 165,
+          "I-LOC": 83
+        },
+        "entities": 2285,
+        "entity_types": {
+          "PERS": 907,
+          "LOC": 676,
+          "ORG": 459,
+          "MISC": 243
+        },
+        "script": {
+          "arabic_chars": 107979,
+          "latin_chars": 349,
+          "dominant": "ar"
+        },
+        "splits": {
+          "test": 25008
+        },
+        "empty_tokens": 0
+      },
+      "AdminSet-NER": {
+        "0000 (1).parquet": {
+          "segments": 729,
+          "tokens": 46195,
+          "tag_counts": {
+            "O": 41212,
+            "I-ORG": 1476,
+            "I-PER": 1092,
+            "B-ORG": 770,
+            "B-PER": 764,
+            "B-LOC": 454,
+            "I-LOC": 427
+          },
+          "entities": 1988,
+          "entity_types": {
+            "ORG": 770,
+            "PER": 764,
+            "LOC": 454
+          },
+          "script": {
+            "arabic_chars": 0,
+            "latin_chars": 201432,
+            "dominant": "lat"
+          }
+        },
+        "0000 (2).parquet": {
+          "segments": 85,
+          "tokens": 6786,
+          "tag_counts": {
+            "O": 6092,
+            "I-ORG": 203,
+            "I-PER": 138,
+            "B-PER": 124,
+            "B-ORG": 123,
+            "I-LOC": 54,
+            "B-LOC": 52
+          },
+          "entities": 299,
+          "entity_types": {
+            "PER": 124,
+            "ORG": 123,
+            "LOC": 52
+          },
+          "script": {
+            "arabic_chars": 0,
+            "latin_chars": 27063,
+            "dominant": "lat"
+          }
+        }
+      },
+      "FrenchNER 4 Entities": {
+        "0000 (1).parquet": {
+          "segments": 24131,
+          "tokens": 614347,
+          "label_token_counts": {
+            "0": 544580,
+            "1": 24034,
+            "3": 21585,
+            "4": 18221,
+            "2": 5927
+          },
+          "label_span_counts": {
+            "3": 15434,
+            "1": 12295,
+            "4": 10235,
+            "2": 2778
+          },
+          "label_examples": {
+            "2": "France",
+            "3": "France",
+            "1": "Stéphane",
+            "4": "Le"
+          },
+          "sources": {
+            "multinerd": 17310,
+            "wikiner": 5994,
+            "multiconer": 827
+          },
+          "label_counts_by_source": {
+            "wikiner": {
+              "0": 137107,
+              "3": 7204,
+              "1": 5481,
+              "4": 3828,
+              "2": 2121
+            },
+            "multinerd": {
+              "0": 397409,
+              "1": 17484,
+              "3": 13992,
+              "4": 13557,
+              "2": 3478
+            },
+            "multiconer": {
+              "0": 10064,
+              "1": 1069,
+              "4": 836,
+              "3": 389,
+              "2": 328
+            }
+          },
+          "script": {
+            "arabic_chars": 10,
+            "latin_chars": 2516800,
+            "dominant": "lat"
+          }
+        },
+        "0000 (2).parquet": {
+          "segments": 31885,
+          "tokens": 812847,
+          "label_token_counts": {
+            "0": 720623,
+            "1": 32870,
+            "3": 29683,
+            "4": 21760,
+            "2": 7911
+          },
+          "label_span_counts": {
+            "3": 21205,
+            "1": 17404,
+            "4": 11972,
+            "2": 3887
+          },
+          "label_examples": {
+            "3": "Manhattan",
+            "1": "Richard",
+            "4": "X",
+            "2": "Massachusetts"
+          },
+          "sources": {
+            "multinerd": 17637,
+            "wikiner": 13393,
+            "multiconer": 855
+          },
+          "label_counts_by_source": {
+            "wikiner": {
+              "0": 305034,
+              "3": 15213,
+              "1": 13324,
+              "4": 8176,
+              "2": 3894
+            },
+            "multinerd": {
+              "0": 405176,
+              "1": 18567,
+              "3": 14083,
+              "4": 12710,
+              "2": 3636
+            },
+            "multiconer": {
+              "0": 10413,
+              "1": 979,
+              "4": 874,
+              "3": 387,
+              "2": 381
+            }
+          },
+          "script": {
+            "arabic_chars": 19,
+            "latin_chars": 3348021,
+            "dominant": "lat"
+          }
+        }
+      },
+      "OpenNER 1.0": {
+        "dev-00000-of-00001 (1).parquet": {
+          "sentences": 2001,
+          "tokens": 25149,
+          "labels_present": 7,
+          "tag_counts": {
+            "O": 23653,
+            "B-LOC": 399,
+            "B-PER": 343,
+            "B-ORG": 224,
+            "I-PER": 196,
+            "I-ORG": 186,
+            "I-LOC": 148
+          },
+          "entities": 966,
+          "entity_types": {
+            "LOC": 399,
+            "PER": 343,
+            "ORG": 224
+          },
+          "script": {
+            "arabic_chars": 0,
+            "latin_chars": 97115,
+            "dominant": "lat"
+          }
+        },
+        "dev-00000-of-00001.parquet": {
+          "sentences": 710,
+          "tokens": 19519,
+          "labels_present": 9,
+          "tag_counts": {
+            "O": 17630,
+            "B-MISC": 660,
+            "I-MISC": 439,
+            "B-PER": 292,
+            "B-LOC": 146,
+            "B-ORG": 114,
+            "I-ORG": 106,
+            "I-PER": 89,
+            "I-LOC": 43
+          },
+          "entities": 1212,
+          "entity_types": {
+            "MISC": 660,
+            "PER": 292,
+            "LOC": 146,
+            "ORG": 114
+          },
+          "script": {
+            "arabic_chars": 79816,
+            "latin_chars": 1090,
+            "dominant": "ar"
+          }
+        },
+        "test-00000-of-00001 (1).parquet": {
+          "sentences": 2000,
+          "tokens": 88469,
+          "labels_present": 31,
+          "tag_counts": {
+            "O": 65552,
+            "B-PER": 4230,
+            "I-PER": 2186,
+            "I-ORG": 2143,
+            "I-DATETIME": 2009,
+            "B-GPE": 1728,
+            "B-DATETIME": 1625,
+            "B-ORG": 1312,
+            "B-NUM": 1187,
+            "I-ART": 909,
+            "B-NORP": 781,
+            "I-LOC": 503,
+            "I-MONEY": 393,
+            "I-PERIOD": 392,
+            "I-EVENT": 387,
+            "B-LOC": 373,
+            "I-FACILITY": 364,
+            "B-ORDINAL": 304,
+            "I-GPE": 273,
+            "B-ART": 263,
+            "B-QUANTITY": 246,
+            "B-MONEY": 224,
+            "B-PERIOD": 197,
+            "I-ORDINAL": 180,
+            "I-QUANTITY": 177,
+            "B-FACILITY": 173,
+            "B-EVENT": 169,
+            "B-LANG": 73,
+            "I-NUM": 51,
+            "I-LANG": 42,
+            "I-NORP": 23
+          },
+          "entities": 12885,
+          "entity_types": {
+            "PER": 4230,
+            "GPE": 1728,
+            "DATETIME": 1625,
+            "ORG": 1312,
+            "NUM": 1187,
+            "NORP": 781,
+            "LOC": 373,
+            "ORDINAL": 304,
+            "ART": 263,
+            "QUANTITY": 246,
+            "MONEY": 224,
+            "PERIOD": 197,
+            "FACILITY": 173,
+            "EVENT": 169,
+            "LANG": 73
+          },
+          "script": {
+            "arabic_chars": 0,
+            "latin_chars": 368247,
+            "dominant": "lat"
+          }
+        },
+        "test-00000-of-00001 (2).parquet": {
+          "sentences": 2077,
+          "tokens": 25097,
+          "labels_present": 7,
+          "tag_counts": {
+            "O": 23418,
+            "B-PER": 449,
+            "B-ORG": 322,
+            "B-LOC": 317,
+            "I-ORG": 276,
+            "I-PER": 243,
+            "I-LOC": 72
+          },
+          "entities": 1088,
+          "entity_types": {
+            "PER": 449,
+            "ORG": 322,
+            "LOC": 317
+          },
+          "script": {
+            "arabic_chars": 0,
+            "latin_chars": 95792,
+            "dominant": "lat"
+          }
+        },
+        "test-00000-of-00001.parquet": {
+          "sentences": 605,
+          "tokens": 18284,
+          "labels_present": 9,
+          "tag_counts": {
+            "O": 15585,
+            "B-MISC": 722,
+            "I-MISC": 516,
+            "B-PER": 424,
+            "I-PER": 330,
+            "B-LOC": 326,
+            "I-LOC": 155,
+            "I-ORG": 124,
+            "B-ORG": 102
+          },
+          "entities": 1574,
+          "entity_types": {
+            "MISC": 722,
+            "PER": 424,
+            "LOC": 326,
+            "ORG": 102
+          },
+          "script": {
+            "arabic_chars": 74839,
+            "latin_chars": 3752,
+            "dominant": "ar"
+          }
+        },
+        "train-00000-of-00001 (1).parquet": {
+          "sentences": 9000,
+          "tokens": 405649,
+          "labels_present": 31,
+          "tag_counts": {
+            "O": 302952,
+            "B-PER": 19167,
+            "I-PER": 9476,
+            "I-ORG": 8903,
+            "I-DATETIME": 8542,
+            "B-GPE": 8193,
+            "B-DATETIME": 6960,
+            "B-NUM": 5734,
+            "B-ORG": 5688,
+            "I-ART": 4033,
+            "B-NORP": 3673,
+            "I-LOC": 2176,
+            "I-MONEY": 1977,
+            "I-EVENT": 1859,
+            "I-PERIOD": 1842,
+            "B-LOC": 1824,
+            "I-FACILITY": 1713,
+            "B-ORDINAL": 1377,
+            "I-GPE": 1243,
+            "B-QUANTITY": 1161,
+            "B-ART": 1157,
+            "B-MONEY": 1041,
+            "I-ORDINAL": 877,
+            "B-PERIOD": 862,
+            "B-FACILITY": 840,
+            "B-EVENT": 826,
+            "I-QUANTITY": 790,
+            "B-LANG": 342,
+            "I-NUM": 214,
+            "I-LANG": 147,
+            "I-NORP": 60
+          },
+          "entities": 58845,
+          "entity_types": {
+            "PER": 19167,
+            "GPE": 8193,
+            "DATETIME": 6960,
+            "NUM": 5734,
+            "ORG": 5688,
+            "NORP": 3673,
+            "LOC": 1824,
+            "ORDINAL": 1377,
+            "QUANTITY": 1161,
+            "ART": 1157,
+            "MONEY": 1041,
+            "PERIOD": 862,
+            "FACILITY": 840,
+            "EVENT": 826,
+            "LANG": 342
+          },
+          "script": {
+            "arabic_chars": 0,
+            "latin_chars": 1672132,
+            "dominant": "lat"
+          }
+        },
+        "train-00000-of-00001 (2).parquet": {
+          "sentences": 12543,
+          "tokens": 204579,
+          "labels_present": 7,
+          "tag_counts": {
+            "O": 194219,
+            "B-PER": 2874,
+            "B-LOC": 2712,
+            "B-ORG": 1436,
+            "I-PER": 1294,
+            "I-ORG": 1167,
+            "I-LOC": 877
+          },
+          "entities": 7022,
+          "entity_types": {
+            "PER": 2874,
+            "LOC": 2712,
+            "ORG": 1436
+          },
+          "script": {
+            "arabic_chars": 0,
+            "latin_chars": 783860,
+            "dominant": "lat"
+          }
+        },
+        "train-00000-of-00001.parquet": {
+          "sentences": 1328,
+          "tokens": 36050,
+          "labels_present": 9,
+          "tag_counts": {
+            "O": 31193,
+            "B-MISC": 1129,
+            "B-LOC": 971,
+            "B-PER": 753,
+            "I-MISC": 597,
+            "I-PER": 510,
+            "I-LOC": 404,
+            "I-ORG": 258,
+            "B-ORG": 235
+          },
+          "entities": 3088,
+          "entity_types": {
+            "MISC": 1129,
+            "LOC": 971,
+            "PER": 753,
+            "ORG": 235
+          },
+          "script": {
+            "arabic_chars": 148864,
+            "latin_chars": 2636,
+            "dominant": "ar"
+          }
+        }
+      },
+      "OpenNER_duplicates": {
+        "(1)": {},
+        "main": {
+          "dev__train": 1
+        },
+        "(2)": {
+          "test__train": 47
+        }
+      },
+      "FrenchNER_duplicates": {},
+      "TOTAL_TOKENS_ALL_NER": 2327979,
+      "TOTAL_OPENNER_TOKENS": 822796
+    },
+    "Classification": {
+      "Arabic News Classification": {
+        "rows": 28000,
+        "columns": [
+          "title",
+          "content",
+          "category"
+        ],
+        "categories": {
+          "سياسة": 7000,
+          "اقتصاد": 7000,
+          "صحة": 7000,
+          "رياضة": 7000
+        },
+        "n_categories": 4,
+        "null_title": 0,
+        "null_content": 0,
+        "empty_title": 0,
+        "empty_content": 0,
+        "duplicate_titles": 213,
+        "duplicate_contents": 41,
+        "duplicate_pairs": 0,
+        "title_chars": {
+          "n": 28000,
+          "min": 18,
+          "max": 200,
+          "mean": 64.45,
+          "median": 66.0,
+          "p95": 81
+        },
+        "content_chars": {
+          "n": 28000,
+          "min": 101,
+          "max": 22608,
+          "mean": 1693.29,
+          "median": 1429.5,
+          "p95": 3648
+        },
+        "content_words": {
+          "n": 28000,
+          "min": 17,
+          "max": 3700,
+          "mean": 279.1,
+          "median": 236.0,
+          "p95": 596
+        },
+        "script": {
+          "arabic_chars": 39476470,
+          "latin_chars": 154735
+        },
+        "split": "single file, no official split"
+      },
+      "Multilingual Document Classification": {
+        "rows": 100000,
+        "n_languages": 100,
+        "languages_top": {
+          "hun_Latn": 1000,
+          "lvs_Latn": 1000,
+          "eus_Latn": 1000,
+          "ory_Orya": 1000,
+          "npi_Deva": 1000,
+          "lat_Latn": 1000,
+          "pol_Latn": 1000,
+          "snd_Arab": 1000,
+          "div_Thaa": 1000,
+          "ben_Beng": 1000,
+          "fil_Latn": 1000,
+          "kaz_Cyrl": 1000,
+          "spa_Latn": 1000,
+          "ita_Latn": 1000,
+          "bos_Latn": 1000,
+          "bel_Cyrl": 1000,
+          "deu_Latn": 1000,
+          "kin_Latn": 1000,
+          "hye_Armn": 1000,
+          "glg_Latn": 1000,
+          "bul_Cyrl": 1000,
+          "gle_Latn": 1000,
+          "khk_Cyrl": 1000,
+          "sin_Sinh": 1000,
+          "swe_Latn": 1000
+        },
+        "languages_all": {
+          "afr_Latn": 1000,
+          "als_Latn": 1000,
+          "amh_Ethi": 1000,
+          "arb_Arab": 1000,
+          "ars_Arab": 1000,
+          "ary_Arab": 1000,
+          "arz_Arab": 1000,
+          "asm_Beng": 1000,
+          "azj_Latn": 1000,
+          "bel_Cyrl": 1000,
+          "ben_Beng": 1000,
+          "bew_Latn": 1000,
+          "bos_Latn": 1000,
+          "bul_Cyrl": 1000,
+          "cat_Latn": 1000,
+          "ces_Latn": 1000,
+          "ckb_Arab": 1000,
+          "cmn_Hani": 1000,
+          "cym_Latn": 1000,
+          "dan_Latn": 1000,
+          "deu_Latn": 1000,
+          "div_Thaa": 1000,
+          "ekk_Latn": 1000,
+          "ell_Grek": 1000,
+          "epo_Latn": 1000,
+          "eus_Latn": 1000,
+          "fao_Latn": 1000,
+          "fas_Arab": 1000,
+          "fil_Latn": 1000,
+          "fin_Latn": 1000,
+          "fra_Latn": 1000,
+          "fry_Latn": 1000,
+          "gle_Latn": 1000,
+          "glg_Latn": 1000,
+          "guj_Gujr": 1000,
+          "hau_Latn": 1000,
+          "heb_Hebr": 1000,
+          "hin_Deva": 1000,
+          "hrv_Latn": 1000,
+          "hun_Latn": 1000,
+          "hye_Armn": 1000,
+          "ind_Latn": 1000,
+          "isl_Latn": 1000,
+          "ita_Latn": 1000,
+          "jpn_Jpan": 1000,
+          "kan_Knda": 1000,
+          "kat_Geor": 1000,
+          "kaz_Cyrl": 1000,
+          "khk_Cyrl": 1000,
+          "khm_Khmr": 1000,
+          "kin_Latn": 1000,
+          "kir_Cyrl": 1000,
+          "kmr_Latn": 1000,
+          "kor_Hang": 1000,
+          "lao_Laoo": 1000,
+          "lat_Latn": 1000,
+          "lit_Latn": 1000,
+          "ltz_Latn": 1000,
+          "lvs_Latn": 1000,
+          "mal_Mlym": 1000,
+          "mar_Deva": 1000,
+          "mkd_Cyrl": 1000,
+          "mlt_Latn": 1000,
+          "mya_Mymr": 1000,
+          "nld_Latn": 1000,
+          "nno_Latn": 1000,
+          "nob_Latn": 1000,
+          "npi_Deva": 1000,
+          "nrm_Latn": 1000,
+          "ory_Orya": 1000,
+          "pan_Guru": 1000,
+          "pbt_Arab": 1000,
+          "plt_Latn": 1000,
+          "pol_Latn": 1000,
+          "por_Latn": 1000,
+          "ron_Latn": 1000,
+          "rus_Cyrl": 1000,
+          "sin_Sinh": 1000,
+          "slk_Latn": 1000,
+          "slv_Latn": 1000,
+          "snd_Arab": 1000,
+          "som_Latn": 1000,
+          "spa_Latn": 1000,
+          "srp_Cyrl": 1000,
+          "srp_Latn": 1000,
+          "swe_Latn": 1000,
+          "swh_Latn": 1000,
+          "tam_Taml": 1000,
+          "tel_Telu": 1000,
+          "tgk_Cyrl": 1000,
+          "tha_Thai": 1000,
+          "tur_Latn": 1000,
+          "ukr_Cyrl": 1000,
+          "urd_Arab": 1000,
+          "uzn_Cyrl": 1000,
+          "uzn_Latn": 1000,
+          "vie_Latn": 1000,
+          "xho_Latn": 1000,
+          "yue_Hani": 1000,
+          "zsm_Latn": 1000
+        },
+        "arabic_languages": {
+          "ary_Arab": 1000,
+          "arz_Arab": 1000,
+          "ars_Arab": 1000,
+          "arb_Arab": 1000
+        },
+        "french_languages": {
+          "fra_Latn": 1000
+        },
+        "english_languages": {},
+        "any_eng_source_code": [],
+        "domains": {
+          "News": 12896,
+          "People_and_Society": 10426,
+          "Sensitive_Subjects": 10163,
+          "Arts_and_Entertainment": 9135,
+          "Sports": 6053,
+          "Travel_and_Transportation": 5440,
+          "Law_and_Government": 5176,
+          "Health": 4811,
+          "Jobs_and_Education": 4126,
+          "Food_and_Drink": 3922,
+          "Business_and_Industrial": 3467,
+          "Science": 2682,
+          "Computers_and_Electronics": 2672,
+          "Internet_and_Telecom": 2181,
+          "Books_and_Literature": 2171,
+          "Beauty_and_Fitness": 1950,
+          "Home_and_Garden": 1825,
+          "Games": 1713,
+          "Finance": 1708,
+          "Autos_and_Vehicles": 1563
+        },
+        "doc_type_v1": {
+          "News/Editorial": 49134,
+          "Reference": 29841,
+          "Promotional": 8237,
+          "Personal": 4746,
+          "Social": 2264,
+          "Literary": 1325,
+          "E-Commerce": 1308,
+          "Reviews": 904,
+          "Government": 597,
+          "Academic/Research": 567,
+          "Legal": 555,
+          "Machine-Generated": 350,
+          "Search": 127,
+          "Adult": 19,
+          "Code": 17,
+          "Media": 5,
+          "null": 3,
+          "Other": 1
+        },
+        "doc_type_v2": {
+          "News Article": 39273,
+          "Knowledge Article": 17402,
+          "News (Org.)": 10434,
+          "Product Page": 10019,
+          "Personal Blog": 6240,
+          "About (Org.)": 2414,
+          "Tutorial": 2366,
+          "Q&A Forum": 1601,
+          "Creative Writing": 1577,
+          "Content Listing": 1570,
+          "Listicle": 1146,
+          "About (Personal)": 786,
+          "User Review": 643,
+          "Academic Writing": 639,
+          "Documentation": 627,
+          "Audio Transcript": 612,
+          "Customer Support": 596,
+          "Legal Notices": 555,
+          "Comment Section": 473,
+          "Structured Data": 239,
+          "FAQ": 222,
+          "Other/Unclassified": 206,
+          "Nonfiction Writing": 165,
+          "Spam / Ads": 101,
+          "Truncated": 94
+        },
+        "doc_type_v1_secondary": {
+          "null": 82485,
+          "Reference": 6878,
+          "Promotional": 4113,
+          "Government": 2548,
+          "Literary": 764,
+          "Personal": 645,
+          "News/Editorial": 599,
+          "Reviews": 414,
+          "Academic/Research": 405,
+          "Social": 344
+        },
+        "bloom_primary": {
+          "Understand": 75899,
+          "Remember": 9580,
+          "Evaluate": 8697,
+          "Apply": 4448,
+          "Analyze": 988,
+          "null": 364,
+          "Create": 24
+        },
+        "education_primary": {
+          "General": 90616,
+          "High School": 6990,
+          "Undergraduate": 1688,
+          "Indeterminate": 408,
+          "Graduate/Expert": 298
+        },
+        "missing_content_primary": {
+          "No Missing Content": 86430,
+          "Truncated Snippets": 5649,
+          "Missing Images": 5192,
+          "Click Here References": 2368,
+          "Incoherent Flow": 205,
+          "Indeterminate": 124,
+          "Missing Referenced Data": 32
+        },
+        "extraction_artifacts_primary": {
+          "No Artifacts": 91070,
+          "Irrelevant Content": 8613,
+          "Text Extraction Errors": 187,
+          "Leftover HTML": 128,
+          "Indeterminate": 2
+        },
+        "duplicate_ids": 0,
+        "duplicate_original": 0,
+        "duplicate_translated": 0,
+        "null_original": 0,
+        "null_translated": 0,
+        "original_chars": {
+          "n": 100000,
+          "min": 101,
+          "max": 133055,
+          "mean": 1314.66,
+          "median": 1022.0,
+          "p95": 3120
+        },
+        "translated_chars": {
+          "n": 100000,
+          "min": 51,
+          "max": 122629,
+          "mean": 1442.91,
+          "median": 1108.0,
+          "p95": 3370
+        },
+        "original_words": {
+          "n": 100000,
+          "min": 1,
+          "max": 24527,
+          "mean": 195.08,
+          "median": 148.0,
+          "p95": 483
+        },
+        "translated_words": {
+          "n": 100000,
+          "min": 7,
+          "max": 19530,
+          "mean": 237.24,
+          "median": 181.0,
+          "p95": 557
+        },
+        "split": "single file, no official split",
+        "label_type": "multi-label metadata (primary/secondary) but one primary label per field"
+      }
+    },
+    "Embeddings": {
+      "MIRACL": {
+        "Arabic": {
+          "files": [
+            "train-00000-of-00003.parquet",
+            "train-00001-of-00003.parquet",
+            "train-00002-of-00003.parquet"
+          ],
+          "rows": 621700,
+          "unique_triplets": 621059,
+          "unique_anchors": 3495,
+          "unique_positives": 5648,
+          "unique_negatives": 253852,
+          "per_file": {
+            "train-00000-of-00003.parquet": {
+              "rows": 207234,
+              "unique_anchors": 1170,
+              "unique_triplets": 207038
+            },
+            "train-00001-of-00003.parquet": {
+              "rows": 207233,
+              "unique_anchors": 1309,
+              "unique_triplets": 207123
+            },
+            "train-00002-of-00003.parquet": {
+              "rows": 207233,
+              "unique_anchors": 1018,
+              "unique_triplets": 206898
+            }
+          },
+          "duplicate_rows_vs_unique": 641,
+          "avg_positive_per_query": 177.7
+        },
+        "English": {
+          "files": [
+            "train-00000-of-00003 (1).parquet",
+            "train-00001-of-00003 (1).parquet",
+            "train-00002-of-00003 (1).parquet"
+          ],
+          "rows": 789900,
+          "unique_triplets": 789517,
+          "unique_anchors": 2863,
+          "unique_positives": 7612,
+          "unique_negatives": 264095,
+          "per_file": {
+            "train-00000-of-00003 (1).parquet": {
+              "rows": 263300,
+              "unique_anchors": 986,
+              "unique_triplets": 263186
+            },
+            "train-00001-of-00003 (1).parquet": {
+              "rows": 263300,
+              "unique_anchors": 925,
+              "unique_triplets": 263110
+            },
+            "train-00002-of-00003 (1).parquet": {
+              "rows": 263300,
+              "unique_anchors": 954,
+              "unique_triplets": 263221
+            }
+          },
+          "duplicate_rows_vs_unique": 383,
+          "avg_positive_per_query": 275.77
+        },
+        "French": {
+          "files": [
+            "train-00000-of-00001.parquet"
+          ],
+          "rows": 232100,
+          "unique_triplets": 231512,
+          "unique_anchors": 1134,
+          "unique_positives": 2280,
+          "unique_negatives": 108417,
+          "per_file": {
+            "train-00000-of-00001.parquet": {
+              "rows": 232100,
+              "unique_anchors": 1134,
+              "unique_triplets": 231512
+            }
+          },
+          "duplicate_rows_vs_unique": 588,
+          "avg_positive_per_query": 204.16
+        }
+      },
+      "WikiMatrix": {
+        "train-00000-of-00001 (1).parquet": {
+          "rows": 1024061,
+          "unique_pairs": 1024061,
+          "duplicate_pairs": 0,
+          "lang_guess_sample_2000": {
+            "fr": 3300,
+            "pt": 1594,
+            "it": 1515,
+            "nl": 1335,
+            "es": 1214,
+            "en": 251,
+            "de": 41
+          },
+          "sample_non_english": [
+            "De fait, parce qu'il n'existe pas sur le continent asiatique, on pense qu'il a été inventé au Japon.",
+            "Il a fait le ciel et la terre à leur intention, puis il a repoussé le Vorace des Eaux.",
+            "Quiconque la touche maintenant commet l'adultère et l'inceste !",
+            "Je ne suis pas pro-Irak.",
+            "Elle découvre qu'une groac'h y habite.",
+            "En décembre 2000, Cuno a été analysé par radar pour déterminer sa forme.",
+            "Nous sommes malades et consternés, comme le reste de la nation, par ce qui s'est passé hier dans le Colorado.",
+            "Tout est entouré par l'idée de quelque chose de militaire."
+          ]
+        },
+        "dev-00000-of-00001 (1).parquet": {
+          "rows": 1000,
+          "unique_pairs": 1000,
+          "duplicate_pairs": 0,
+          "lang_guess_sample_2000": {
+            "fr": 1426,
+            "pt": 658,
+            "it": 653,
+            "nl": 516,
+            "es": 510,
+            "en": 149,
+            "de": 18
+          },
+          "sample_non_english": [
+            "Once Upon A Soul: Stories of Striving and Yearning.",
+            "Vous avez cru jusqu'à ce jour qu'il y avait des tyrans ?",
+            "Comment nourrissez-vous votre famille ?\"",
+            "Le premier ciel est une voûte à laquelle la terre est fixée par ses extrémités.",
+            "No Mistrals for you!»",
+            "Il est dit après cela, qu'il s'est divisé en mille morceaux, et est devenu les étoiles.",
+            "Ils sont serviles à son égard, et créés pour une fin purement pratique.",
+            "La sourate 19.35 : « Il ne convient pas à Allah de S'attribuer un fils."
+          ]
+        }
+      },
+      "STS17": {
+        "ar-ar.jsonl.gz": {
+          "rows": 250,
+          "lang_field": {
+            "ar-ar": 250
+          },
+          "unique_pairs": 250,
+          "score_mean": 2.217
+        },
+        "en-ar.jsonl.gz": {
+          "rows": 250,
+          "lang_field": {
+            "en-ar": 250
+          },
+          "unique_pairs": 250,
+          "score_mean": 2.142
+        },
+        "en-en.jsonl.gz": {
+          "rows": 250,
+          "lang_field": {
+            "en-en": 250
+          },
+          "unique_pairs": 250,
+          "score_mean": 2.278
+        },
+        "fr-en.jsonl.gz": {
+          "rows": 250,
+          "lang_field": {
+            "fr-en": 250
+          },
+          "unique_pairs": 250,
+          "score_mean": 2.278
+        }
+      },
+      "STS17_overlaps": {
+        "ar-ar.jsonl.gz__en-ar.jsonl.gz": 0,
+        "ar-ar.jsonl.gz__en-en.jsonl.gz": 0,
+        "ar-ar.jsonl.gz__fr-en.jsonl.gz": 0,
+        "en-ar.jsonl.gz__en-en.jsonl.gz": 0,
+        "en-ar.jsonl.gz__fr-en.jsonl.gz": 0,
+        "en-en.jsonl.gz__fr-en.jsonl.gz": 0
+      }
+    },
+    "POS_Tagging": {
+      "Arabic-PADT": {
+        "totals": {
+          "sentences": 7664,
+          "tokens": 282384,
+          "mwt": 38333,
+          "empty": 58
+        },
+        "splits": {
+          "train": {
+            "sentences": 6075,
+            "tokens": 223881,
+            "unique_forms": 21915,
+            "unique_lemmas": 13550,
+            "upos": {
+              "NOUN": 74546,
+              "ADP": 33617,
+              "ADJ": 23498,
+              "PUNCT": 17511,
+              "VERB": 16790,
+              "CCONJ": 15791,
+              "X": 13747,
+              "PRON": 8533,
+              "NUM": 6010,
+              "DET": 4648,
+              "SCONJ": 4380,
+              "PART": 1723,
+              "AUX": 1684,
+              "ADV": 880,
+              "SYM": 329,
+              "PROPN": 187,
+              "INTJ": 7
+            },
+            "xpos": {
+              "P---------": 28834,
+              "C---------": 20171,
+              "G---------": 17839,
+              "N------S2D": 16821,
+              "N------S2R": 16069,
+              "U---------": 9299,
+              "N------P2D": 7364,
+              "N------S2I": 7078,
+              "A-----FS2D": 6091,
+              "VP-A-3MS--": 5311,
+              "A-----MS2D": 4590,
+              "PI------4-": 4288,
+              "Q---------": 4264,
+              "X---------": 4125,
+              "N------S1R": 3564,
+              "N------S4R": 3559,
+              "N------P2R": 3416,
+              "N------S1D": 3047,
+              "VIIA-3MS--": 3034,
+              "F---------": 3006,
+              "N------S4I": 2950,
+              "VP-A-3FS--": 2810,
+              "N------S4D": 2698,
+              "VIIA-3FS--": 2518,
+              "SP---3FS2-": 2328,
+              "SP---3MS2-": 2157,
+              "N------P2I": 1894,
+              "A-----FS2I": 1814,
+              "A-----MS4I": 1571,
+              "N------S1I": 1454,
+              "A-----MS2I": 1298,
+              "A-----MS1D": 1112,
+              "A-----FS1D": 1050,
+              "SP---3MS4-": 1042,
+              "N------P1D": 1010,
+              "S---------": 967,
+              "SR----FS2-": 886,
+              "A-----FS4I": 872,
+              "D---------": 843,
+              "A-----MS4D": 775,
+              "N------P4D": 767,
+              "A-----FS4D": 732,
+              "SP---3FS4-": 721,
+              "SP---3MP2-": 709,
+              "A-----FS1I": 616,
+              "N------P1R": 607,
+              "A-----MS1I": 573,
+              "N------P4R": 571,
+              "SD----MS2-": 565,
+              "A-----MP2D": 541,
+              "VISA-3MS--": 457,
+              "A-----MS2R": 456,
+              "SD----FS2-": 453,
+              "PI------2-": 450,
+              "VISA-3FS--": 448,
+              "QM-----S4R": 448,
+              "N------P1I": 439,
+              "N------P4I": 432,
+              "SR----MS2-": 373,
+              "VP-A-3MP--": 366,
+              "Y---------": 361,
+              "SP---3MS1-": 360,
+              "VIIA-3MP--": 320,
+              "N------D2D": 314,
+              "VIIP-3MS--": 279,
+              "VIJA-3MS--": 249,
+              "SP---3FS1-": 249,
+              "QM-----S2R": 248,
+              "SD----MS1-": 236,
+              "A-----MS1R": 233,
+              "SP---1MP2-": 223,
+              "A-----MS4R": 200,
+              "VIJA-3FS--": 194,
+              "VP-P-3MS--": 189,
+              "VIIP-3FS--": 174,
+              "SR----FS4-": 167,
+              "SR----MS1-": 167,
+              "Z---------": 167,
+              "SD----MS4-": 160,
+              "SR----FS1-": 136,
+              "VP-P-3FS--": 133,
+              "SP---3MP4-": 130,
+              "SP---3MD2-": 127,
+              "QM-----P2R": 127,
+              "N------D2I": 121,
+              "SD----FS4-": 120,
+              "SP---2MS2-": 115,
+              "SD----FS1-": 111,
+              "A-----MP2I": 109,
+              "QC-----S2D": 105,
+              "A-----MP1I": 102,
+              "N------D2R": 96,
+              "QV----M-2R": 95,
+              "SR----MP2-": 94,
+              "A-----MP1D": 91,
+              "SR----MS4-": 87,
+              "A-----FS2R": 87,
+              "SP---1MP4-": 75,
+              "A-----MP2R": 75,
+              "QM-----S4I": 65,
+              "SP---1MS2-": 64,
+              "A-----MP4D": 63,
+              "VISA-3MP--": 63,
+              "A-----FP2D": 58,
+              "VP-A-3MD--": 56,
+              "A-----MD2D": 54,
+              "QV----M-4R": 51,
+              "VIIA-1MP--": 51,
+              "VIIA-2MS--": 49,
+              "A-----MP4I": 47,
+              "VIIA-3MD--": 47,
+              "QV----F-2R": 47,
+              "N------D1D": 46,
+              "PI------1-": 45,
+              "N------D4I": 44,
+              "SP---3MP1-": 43,
+              "QV----M-2D": 43,
+              "VCJ---MS--": 39,
+              "QM-----S2I": 38,
+              "VP-P-3MP--": 37,
+              "A-----FP2R": 37,
+              "N------D4D": 34,
+              "SP---1MS4-": 33,
+              "QV----F-2D": 32,
+              "VIIA-1MS--": 32,
+              "N------D4R": 32,
+              "QL------2D": 28,
+              "QM-----P2I": 27,
+              "A-----FD2I": 26,
+              "QL------2I": 25,
+              "QV----M-1R": 25,
+              "N------D1R": 25,
+              "SP---1MP1-": 25,
+              "VIIA-3FD--": 24,
+              "VP-A-3FD--": 23,
+              "SP---3FD2-": 23,
+              "N------D1I": 22,
+              "SP---2MS4-": 22,
+              "SD----MP2-": 22,
+              "QV----F-4R": 21,
+              "A-----FD2D": 21,
+              "VIJP-3MS--": 21,
+              "A-----FP2I": 21,
+              "SP---2MP2-": 21,
+              "VP-A-1MP--": 21,
+              "SP---3FP2-": 20,
+              "VIJA-3MP--": 20,
+              "SR----MP1-": 20,
+              "Z--------D": 19,
+              "VISA-2MS--": 19,
+              "VISP-3MS--": 18,
+              "VP-A-1MS--": 17,
+              "A-----MD4I": 16,
+              "VIJA-1MP--": 16,
+              "QY----M---": 15,
+              "QM-----D2R": 15,
+              "QM-----P4R": 15,
+              "QX----M-2R": 15,
+              "A-----FS1R": 15,
+              "A-----MD2I": 15,
+              "QX----F-2R": 14,
+              "QU----M-2I": 14,
+              "SR----MP4-": 14,
+              "VIJP-3FS--": 14,
+              "A-----FS4R": 14,
+              "QV----M-2I": 13,
+              "SP---3MD4-": 13,
+              "VISA-1MP--": 13,
+              "VP-A-2MS--": 13,
+              "QI----M-2I": 12,
+              "VIJA-2MS--": 12,
+              "A-----MS4C": 11,
+              "QM-----S2D": 11,
+              "QV----F-1R": 10,
+              "A-----MD1I": 10,
+              "VISP-3FS--": 10,
+              "QY----F---": 10,
+              "N-------2D": 10,
+              "VP-P-3MD--": 9,
+              "SR----FP2-": 9,
+              "VP-A-3FP--": 9,
+              "A-----MP1R": 9,
+              "QV----M-1I": 9,
+              "N------S4A": 9,
+              "QC-----S2R": 9,
+              "SP---3MD1-": 9,
+              "VCJ---MP--": 9,
+              "A-----FS2C": 9,
+              "N--------D": 9,
+              "VIIA-3FP--": 8,
+              "A-----FD4I": 8,
+              "SP---1MS1-": 8,
+              "QM-----P1R": 8,
+              "QM-----D4R": 8,
+              "VISA-3MD--": 8,
+              "QV----M-1D": 8,
+              "N-------2R": 8,
+              "SD----MP4-": 8,
+              "VIIP-3MP--": 8,
+              "N-----FP2D": 8,
+              "QU----M-4I": 7,
+              "QM-----P2D": 7,
+              "A-----FP1D": 7,
+              "I---------": 7,
+              "QX----F-2D": 6,
+              "QX----F-4R": 6,
+              "VISA-1MS--": 6,
+              "SD----MP1-": 6,
+              "A-----MP4R": 6,
+              "S----3MS2-": 6,
+              "A-----FP1R": 6,
+              "A-----FD1I": 5,
+              "QL------4I": 5,
+              "SD----MD2-": 5,
+              "QX----M-4R": 5,
+              "A-----MD4D": 5,
+              "QV----M-4I": 5,
+              "A-----FP4D": 5,
+              "A-----FP1I": 5,
+              "SR--------": 5,
+              "QM-----S1R": 4,
+              "QC-----D2R": 4,
+              "QM-----P1I": 4,
+              "QC-----P2R": 4,
+              "A-----FD4D": 4,
+              "VIIA-2MP--": 4,
+              "A-----FS4C": 4,
+              "VP-A-2MP--": 4,
+              "SR----FD2-": 4,
+              "SR----MD2-": 4,
+              "QL------1I": 4,
+              "A-----FD1D": 4,
+              "VISP-3MP--": 4,
+              "QX----M-1R": 4,
+              "N---------": 4,
+              "SD----MD1-": 4,
+              "N-----FP2R": 4,
+              "QV----F-2I": 3,
+              "QI----F-2I": 3,
+              "SR----MD4-": 3,
+              "SP---3FD4-": 3,
+              "A-----MD1D": 3,
+              "VIJA-1MS--": 3,
+              "A-----FP4I": 3,
+              "SP---2MS1-": 3,
+              "QM-----P1D": 3,
+              "QV----F-1D": 3,
+              "QI----M-1I": 3,
+              "A-----FP4R": 3,
+              "S----3FS2-": 3,
+              "QX----M-2I": 3,
+              "A-----MP2C": 3,
+              "QV----F-4D": 3,
+              "QM-----S4D": 3,
+              "QV----M-4D": 2,
+              "N-----FS2I": 2,
+              "SP---3FP1-": 2,
+              "N-----FS2R": 2,
+              "VIJA-3FD--": 2,
+              "SD----MD4-": 2,
+              "SD----FD2-": 2,
+              "VIIP-3MD--": 2,
+              "SR----FD1-": 2,
+              "N------P4A": 2,
+              "SP---2MD2-": 2,
+              "VIIP-2MS--": 2,
+              "QV----F-4I": 2,
+              "N-------4I": 2,
+              "VIIA-2MD--": 2,
+              "QC-----P1R": 2,
+              "VIJA-3MD--": 2,
+              "QC-----P4R": 2,
+              "SP---2FS2-": 2,
+              "QU----M-1I": 2,
+              "SR----MD1-": 2,
+              "A-----MP4C": 2,
+              "N------S1A": 2,
+              "SP---3FP4-": 2,
+              "QI----M-2D": 2,
+              "VIJP-3MP--": 2,
+              "QU----F-2R": 2,
+              "QX----M-2D": 2,
+              "QM-----S1I": 2,
+              "SD----FD1-": 2,
+              "QV----F-4C": 2,
+              "N-----FP-D": 2,
+              "VCJ---FP--": 2,
+              "VIIP-1MS--": 1,
+              "N-------1D": 1,
+              "QC-----S4D": 1,
+              "QX----F-1D": 1,
+              "VP-P-3FP--": 1,
+              "QX----M-1D": 1,
+              "Z-----FS-D": 1,
+              "A-----MS4A": 1,
+              "VISP-1MS--": 1,
+              "QU----M-1D": 1,
+              "SP---2MP1-": 1,
+              "VCE---MD--": 1,
+              "QU----M-4R": 1,
+              "VISA-2MP--": 1,
+              "QX----M-4D": 1,
+              "N-------2I": 1,
+              "QU----F-2I": 1,
+              "QC-----P1I": 1,
+              "QC-----S2I": 1,
+              "A-----MS2C": 1,
+              "QU----F-1I": 1,
+              "SR----FD4-": 1,
+              "VISA-3FD--": 1,
+              "N-----MP2D": 1,
+              "A-----MD2R": 1,
+              "A-----FS1C": 1,
+              "S----1-S4-": 1,
+              "N-----FP--": 1,
+              "A-----MD1C": 1,
+              "A-----MD4R": 1,
+              "VISA-3FP--": 1,
+              "A-----MS1C": 1,
+              "QM-----D4I": 1,
+              "A-----MS2A": 1,
+              "S----1-P4-": 1,
+              "VIJA-2MP--": 1,
+              "A-----FS4A": 1,
+              "QI----F-4I": 1,
+              "QX----M-1I": 1,
+              "QC-----P2I": 1,
+              "QM-----P4I": 1,
+              "QM-----D1R": 1,
+              "QV----F-1I": 1,
+              "SP---2MP4-": 1,
+              "QM-----S4A": 1,
+              "A-----MS1A": 1,
+              "QI----M-4I": 1,
+              "QV----M-2C": 1,
+              "N-----FS4R": 1,
+              "N-----FP2I": 1,
+              "QC-----S4R": 1,
+              "QM-----P4D": 1,
+              "QM-----D2I": 1,
+              "N------P2A": 1,
+              "N------S2A": 1,
+              "QV----M-4C": 1,
+              "A-----FD1R": 1,
+              "QU----M-4D": 1,
+              "QL------4D": 1
+            },
+            "deprel": {
+              "nmod": 55497,
+              "case": 31889,
+              "amod": 18274,
+              "punct": 17506,
+              "nsubj": 13405,
+              "cc": 11646,
+              "obl": 10668,
+              "conj": 10640,
+              "obl:arg": 6735,
+              "obj": 6710,
+              "mark": 6099,
+              "root": 6075,
+              "parataxis": 4277,
+              "acl": 2570,
+              "ccomp": 2537,
+              "nummod": 2377,
+              "fixed": 2177,
+              "dep": 1930,
+              "acl:relcl": 1708,
+              "advmod": 1686,
+              "det": 1413,
+              "advcl:pred": 1346,
+              "advcl": 1302,
+              "aux": 1231,
+              "advmod:emph": 860,
+              "appos": 618,
+              "flat": 596,
+              "nsubj:pass": 528,
+              "cop": 502,
+              "csubj": 388,
+              "orphan": 174,
+              "dislocated": 172,
+              "xcomp": 145,
+              "iobj": 89,
+              "aux:pass": 87,
+              "discourse": 15,
+              "compound": 9
+            },
+            "feats_keys": {
+              "Number": 128580,
+              "Case": 116741,
+              "Definite": 99760,
+              "Gender": 53432,
+              "AdpType": 33617,
+              "Person": 25684,
+              "Aspect": 17140,
+              "Voice": 17140,
+              "PronType": 13181,
+              "Mood": 8192,
+              "VerbForm": 8192,
+              "NumForm": 6010,
+              "Foreign": 4125,
+              "ExtPos": 1743,
+              "NumValue": 424,
+              "Abbr": 361,
+              "Polarity": 20,
+              "ConjType": 4
+            },
+            "missing": {
+              "lemma_underscore": 0,
+              "feats_underscore": 50851,
+              "misc_underscore": 0,
+              "xpos_underscore": 0,
+              "upos_underscore": 0,
+              "form_underscore": 0
+            },
+            "sentence_length": {
+              "min": 1,
+              "max": 398,
+              "mean": 36.85,
+              "median": 33
+            },
+            "script": {
+              "arabic_chars": 846809,
+              "latin_chars": 61,
+              "diacritic_or_tatweel_chars": 3133
+            },
+            "dep": {
+              "roots": 6075,
+              "head_missing": 0,
+              "head_invalid": 0,
+              "cycles": 0,
+              "sentences_multi_root": 0,
+              "tokens_with_deps": 223881
+            },
+            "multiword_tokens": 30459,
+            "empty_nodes": 44,
+            "comment_lines": 24354,
+            "malformed_lines": 0,
+            "malformed_sample": [],
+            "file_bytes": 40697805
+          },
+          "dev": {
+            "sentences": 909,
+            "tokens": 30239,
+            "unique_forms": 6834,
+            "unique_lemmas": 4508,
+            "upos": {
+              "NOUN": 9612,
+              "ADP": 4410,
+              "ADJ": 2916,
+              "PUNCT": 2882,
+              "VERB": 2318,
+              "X": 2041,
+              "CCONJ": 2013,
+              "PRON": 1211,
+              "NUM": 969,
+              "DET": 625,
+              "SCONJ": 560,
+              "PART": 275,
+              "AUX": 253,
+              "ADV": 108,
+              "PROPN": 27,
+              "SYM": 18,
+              "INTJ": 1
+            },
+            "xpos": {
+              "P---------": 3787,
+              "G---------": 2900,
+              "C---------": 2573,
+              "N------S2D": 2051,
+              "N------S2R": 2035,
+              "U---------": 1176,
+              "N------S2I": 989,
+              "N------P2D": 843,
+              "VP-A-3MS--": 774,
+              "Q---------": 756,
+              "X---------": 731,
+              "A-----FS2D": 666,
+              "A-----MS2D": 596,
+              "PI------4-": 546,
+              "N------S1R": 479,
+              "F---------": 479,
+              "N------S4R": 467,
+              "N------S4D": 440,
+              "N------P2R": 438,
+              "N------S4I": 423,
+              "N------S1D": 399,
+              "VIIA-3MS--": 381,
+              "VP-A-3FS--": 370,
+              "SP---3MS2-": 340,
+              "VIIA-3FS--": 299,
+              "SP---3FS2-": 298,
+              "N------P2I": 270,
+              "A-----FS2I": 245,
+              "N------S1I": 243,
+              "A-----MS4I": 221,
+              "A-----MS2I": 171,
+              "A-----MS1D": 166,
+              "SP---3MS4-": 155,
+              "Y---------": 136,
+              "SR----FS2-": 130,
+              "S---------": 117,
+              "A-----FS1D": 114,
+              "SP---3MP2-": 104,
+              "D---------": 104,
+              "A-----MS4D": 100,
+              "SP---3FS4-": 97,
+              "N------P1D": 96,
+              "A-----FS4I": 92,
+              "VISA-3MS--": 86,
+              "A-----FS4D": 86,
+              "A-----MS1I": 83,
+              "N------P4R": 78,
+              "N------P4D": 76,
+              "N------P4I": 73,
+              "N------P1R": 71,
+              "PI------2-": 70,
+              "SD----MS2-": 65,
+              "A-----MS2R": 65,
+              "SD----FS2-": 63,
+              "A-----MP2D": 62,
+              "A-----FS1I": 57,
+              "VP-P-3MS--": 55,
+              "SP---1MP2-": 53,
+              "SR----MS2-": 52,
+              "VP-A-3MP--": 52,
+              "VISA-3FS--": 49,
+              "VIIA-3MP--": 44,
+              "QM-----S2R": 41,
+              "VIIP-3MS--": 41,
+              "SP---3MS1-": 37,
+              "N------P1I": 36,
+              "QM-----S4R": 35,
+              "VIIP-3FS--": 35,
+              "VIJA-3MS--": 30,
+              "A-----MS4R": 29,
+              "SD----MS1-": 28,
+              "SR----MP2-": 27,
+              "N------D2I": 26,
+              "SP---3FS1-": 25,
+              "SR----MS1-": 24,
+              "Z---------": 24,
+              "SR----FS1-": 21,
+              "A-----MP2I": 21,
+              "VIIA-1MP--": 20,
+              "A-----MS1R": 20,
+              "SR----FS4-": 19,
+              "SP---1MS2-": 18,
+              "VIJA-3FS--": 18,
+              "N------D2D": 17,
+              "N------D2R": 17,
+              "A-----MP1I": 17,
+              "QV----M-2R": 16,
+              "SD----MS4-": 16,
+              "SD----FS1-": 15,
+              "A-----MP4I": 14,
+              "SP---1MP4-": 14,
+              "VP-P-3FS--": 14,
+              "SD----FS4-": 14,
+              "SR----MS4-": 13,
+              "A-----MP1D": 13,
+              "QL------2I": 12,
+              "QM-----P2R": 12,
+              "SP---3MD2-": 12,
+              "SP---3MP4-": 12,
+              "VISA-1MP--": 11,
+              "VIIA-1MS--": 11,
+              "A-----MP2R": 10,
+              "QV----M-1R": 9,
+              "N------D4I": 9,
+              "SP---1MS4-": 8,
+              "QV----M-2D": 8,
+              "QV----M-4R": 8,
+              "N------D4R": 8,
+              "A-----FP2R": 8,
+              "A-----MD2I": 7,
+              "N------D4D": 7,
+              "PI------1-": 7,
+              "VIJP-3MS--": 6,
+              "VP-P-3MP--": 6,
+              "VP-A-3MD--": 6,
+              "N------D1D": 6,
+              "SP---3MP1-": 6,
+              "A-----MD2D": 6,
+              "QC-----S2D": 6,
+              "A-----FS2R": 6,
+              "VP-A-1MS--": 6,
+              "VISA-3MP--": 6,
+              "QU----M-2I": 5,
+              "SR----MP1-": 5,
+              "N------D1I": 5,
+              "QV----M-2I": 5,
+              "VP-P-3MD--": 5,
+              "A-----FP2D": 5,
+              "VISP-3FS--": 5,
+              "QV----F-2D": 5,
+              "SP---1MP1-": 5,
+              "SP---2MS2-": 4,
+              "A-----FS4R": 4,
+              "A-----MP4D": 4,
+              "SR----MP4-": 4,
+              "QV----F-2R": 4,
+              "VIIA-3MD--": 4,
+              "SP---2MP2-": 4,
+              "QL------2D": 4,
+              "QM-----P2I": 4,
+              "SP---3FP2-": 4,
+              "SD----MP4-": 3,
+              "QL------4I": 3,
+              "QM-----D2R": 3,
+              "SP---3FD2-": 3,
+              "SD----MP2-": 3,
+              "N------D1R": 3,
+              "VIIA-2MP--": 3,
+              "A-----FS2C": 3,
+              "QX----M-2R": 3,
+              "A-----FS1R": 3,
+              "VIJA-3MP--": 3,
+              "SP---1MS1-": 3,
+              "VIIA-2MS--": 3,
+              "VISA-1MS--": 2,
+              "SP---3MD4-": 2,
+              "QV----F-1R": 2,
+              "QV----M-1I": 2,
+              "VIJA-1MS--": 2,
+              "VISP-3MS--": 2,
+              "A-----MP1R": 2,
+              "A-----MD1D": 2,
+              "QV----F-4R": 2,
+              "VP-A-3FD--": 2,
+              "QY----M---": 2,
+              "VP-A-2MS--": 2,
+              "A-----FP2I": 2,
+              "SD----MD2-": 2,
+              "SP---2MP1-": 2,
+              "QM-----S4I": 2,
+              "N-------2R": 2,
+              "QX----F-2R": 2,
+              "Z-----FS2D": 2,
+              "VCJ---MS--": 2,
+              "X": 2,
+              "VP-A-1MP--": 2,
+              "VIJP-3FS--": 2,
+              "A-----MD4I": 1,
+              "VISA-2MS--": 1,
+              "SP---2MS4-": 1,
+              "QU----M-1I": 1,
+              "VIJA-1MP--": 1,
+              "A-----FD1I": 1,
+              "SR----FD2-": 1,
+              "VIIA-3FD--": 1,
+              "A-----MD4D": 1,
+              "SR----MD4-": 1,
+              "QC-----S1R": 1,
+              "QV----F-1D": 1,
+              "VISP-3MD--": 1,
+              "A-----FS4C": 1,
+              "QY----F---": 1,
+              "A-----MP2C": 1,
+              "QC-----S2R": 1,
+              "QM-----P1R": 1,
+              "SP---2MP4-": 1,
+              "QM-----P1D": 1,
+              "SP---3FD1-": 1,
+              "I---------": 1,
+              "A-----FD4D": 1,
+              "QX----M-4D": 1,
+              "QI----M-2I": 1,
+              "QM-----S2D": 1,
+              "SR----MD2-": 1,
+              "QV----M-4D": 1,
+              "A-----FP4R": 1,
+              "N------P4A": 1,
+              "QC-----D2R": 1,
+              "QI----F-2D": 1,
+              "QX----M-4R": 1,
+              "A-----FD1D": 1,
+              "QM-----D4R": 1,
+              "N-----FP2R": 1,
+              "S----3MS2-": 1,
+              "QM-----P4R": 1,
+              "A-----MD1I": 1,
+              "QV----M-1D": 1,
+              "A-----MS2A": 1,
+              "N-----FS2I": 1,
+              "A-----FP1I": 1,
+              "VIIP-3MP--": 1,
+              "A-----MS4C": 1,
+              "A-----FP4D": 1,
+              "N-----FP4D": 1,
+              "QX----F-4R": 1,
+              "VCJ---MP--": 1,
+              "A-----MP4R": 1,
+              "SP---3FP4-": 1,
+              "A-----FP1D": 1,
+              "A-----FD2D": 1,
+              "SP---2MS1-": 1,
+              "N------S4A": 1,
+              "VP-P-1MS--": 1,
+              "VP-A-2MP--": 1,
+              "Z--------D": 1
+            },
+            "deprel": {
+              "nmod": 7195,
+              "case": 4171,
+              "punct": 2882,
+              "amod": 2223,
+              "nsubj": 1807,
+              "obl": 1550,
+              "cc": 1349,
+              "conj": 1303,
+              "root": 909,
+              "obj": 882,
+              "mark": 796,
+              "obl:arg": 791,
+              "parataxis": 663,
+              "dep": 453,
+              "nummod": 363,
+              "ccomp": 356,
+              "acl": 327,
+              "fixed": 267,
+              "acl:relcl": 264,
+              "advmod": 253,
+              "advcl:pred": 231,
+              "aux": 199,
+              "det": 193,
+              "advcl": 185,
+              "appos": 137,
+              "flat": 120,
+              "nsubj:pass": 118,
+              "advmod:emph": 80,
+              "cop": 57,
+              "csubj": 39,
+              "dislocated": 18,
+              "orphan": 17,
+              "xcomp": 14,
+              "iobj": 12,
+              "aux:pass": 10,
+              "discourse": 5
+            },
+            "feats_keys": {
+              "Number": 16725,
+              "Case": 15082,
+              "Definite": 12738,
+              "Gender": 7090,
+              "AdpType": 4410,
+              "Person": 3576,
+              "Aspect": 2364,
+              "Voice": 2364,
+              "PronType": 1836,
+              "Mood": 1071,
+              "VerbForm": 1071,
+              "NumForm": 969,
+              "Foreign": 731,
+              "ExtPos": 214,
+              "Abbr": 136,
+              "NumValue": 69,
+              "Polarity": 3
+            },
+            "missing": {
+              "lemma_underscore": 0,
+              "feats_underscore": 7200,
+              "misc_underscore": 0,
+              "xpos_underscore": 0,
+              "upos_underscore": 0,
+              "form_underscore": 0
+            },
+            "sentence_length": {
+              "min": 2,
+              "max": 112,
+              "mean": 33.27,
+              "median": 32
+            },
+            "script": {
+              "arabic_chars": 109787,
+              "latin_chars": 8,
+              "diacritic_or_tatweel_chars": 304
+            },
+            "dep": {
+              "roots": 909,
+              "head_missing": 0,
+              "head_invalid": 0,
+              "cycles": 0,
+              "sentences_multi_root": 0,
+              "tokens_with_deps": 30239
+            },
+            "multiword_tokens": 4010,
+            "empty_nodes": 11,
+            "comment_lines": 3590,
+            "malformed_lines": 0,
+            "malformed_sample": [],
+            "file_bytes": 5397910
+          },
+          "test": {
+            "sentences": 680,
+            "tokens": 28264,
+            "unique_forms": 6436,
+            "unique_lemmas": 4228,
+            "upos": {
+              "NOUN": 9547,
+              "ADP": 4528,
+              "ADJ": 2937,
+              "VERB": 2189,
+              "PUNCT": 2052,
+              "CCONJ": 1962,
+              "X": 1380,
+              "PRON": 1133,
+              "NUM": 779,
+              "DET": 623,
+              "SCONJ": 535,
+              "PART": 228,
+              "AUX": 195,
+              "ADV": 104,
+              "SYM": 41,
+              "PROPN": 31
+            },
+            "xpos": {
+              "P---------": 3929,
+              "C---------": 2497,
+              "N------S2D": 2202,
+              "G---------": 2093,
+              "N------S2R": 2082,
+              "U---------": 1134,
+              "N------P2D": 936,
+              "N------S2I": 867,
+              "A-----FS2D": 778,
+              "VP-A-3MS--": 691,
+              "A-----MS2D": 602,
+              "PI------4-": 543,
+              "Q---------": 501,
+              "N------P2R": 486,
+              "N------S4R": 456,
+              "N------S1R": 406,
+              "N------S1D": 403,
+              "VP-A-3FS--": 397,
+              "N------S4I": 389,
+              "F---------": 369,
+              "VIIA-3MS--": 362,
+              "N------S4D": 356,
+              "SP---3FS2-": 340,
+              "VIIA-3FS--": 300,
+              "SP---3MS2-": 273,
+              "N------P2I": 258,
+              "X---------": 241,
+              "A-----FS2I": 212,
+              "A-----MS4I": 208,
+              "A-----MS2I": 160,
+              "N------S1I": 144,
+              "S---------": 137,
+              "SP---3MP2-": 135,
+              "SP---3MS4-": 133,
+              "A-----MS1D": 121,
+              "SR----FS2-": 117,
+              "A-----FS4D": 112,
+              "N------P1D": 108,
+              "A-----FS1D": 108,
+              "A-----MS4D": 102,
+              "D---------": 102,
+              "A-----FS4I": 98,
+              "SP---3FS4-": 92,
+              "N------P4D": 91,
+              "N------P1R": 79,
+              "SD----MS2-": 77,
+              "A-----FS1I": 73,
+              "A-----MS1I": 71,
+              "N------P4R": 71,
+              "A-----MP2D": 69,
+              "VISA-3MS--": 68,
+              "N------P1I": 64,
+              "QM-----S4R": 64,
+              "SD----FS2-": 64,
+              "N------P4I": 62,
+              "VP-A-3MP--": 58,
+              "A-----MS2R": 53,
+              "VISA-3FS--": 52,
+              "PI------2-": 51,
+              "SR----MS2-": 48,
+              "SP---3MS1-": 45,
+              "VP-P-3MS--": 44,
+              "VIIA-3MP--": 43,
+              "VIJA-3MS--": 43,
+              "VIJA-3FS--": 35,
+              "QM-----S2R": 33,
+              "VIIP-3MS--": 32,
+              "VIIP-3FS--": 30,
+              "Z---------": 30,
+              "SD----MS1-": 29,
+              "SR----FS4-": 26,
+              "SP---3FS1-": 25,
+              "N------D2D": 25,
+              "A-----MP2I": 23,
+              "QV----M-2R": 23,
+              "A-----MS1R": 23,
+              "SP---1MP2-": 23,
+              "A-----MS4R": 22,
+              "SR----FS1-": 22,
+              "SP---3MP4-": 22,
+              "SR----MP2-": 20,
+              "SP---3MD2-": 19,
+              "A-----MP1I": 18,
+              "VP-P-3FS--": 18,
+              "QM-----P2R": 18,
+              "QC-----S2D": 18,
+              "SR----MS1-": 17,
+              "N------D2R": 15,
+              "SD----FS4-": 14,
+              "SD----MS4-": 14,
+              "N------D2I": 12,
+              "VIIA-1MP--": 12,
+              "SD----FS1-": 12,
+              "A-----MP1D": 11,
+              "SR----MS4-": 11,
+              "QM-----S4I": 11,
+              "A-----MP2R": 11,
+              "QV----M-4R": 10,
+              "A-----MP4I": 9,
+              "QV----M-2D": 9,
+              "N------D1I": 9,
+              "VISA-3MP--": 8,
+              "VP-A-3MD--": 8,
+              "SD----MP2-": 8,
+              "A-----FP2D": 7,
+              "QV----M-1I": 7,
+              "Y---------": 7,
+              "A-----MP4D": 7,
+              "QV----M-1R": 6,
+              "SP---1MP1-": 6,
+              "QV----F-2R": 5,
+              "VP-P-3MP--": 5,
+              "A-----MD2I": 5,
+              "SP---1MP4-": 5,
+              "N------D1D": 5,
+              "A-----FD2D": 5,
+              "PI------1-": 5,
+              "VIJP-3FS--": 5,
+              "N------D1R": 4,
+              "VIIA-3FD--": 4,
+              "A-----MD2D": 4,
+              "QL------2I": 4,
+              "N------D4R": 4,
+              "QV----F-2D": 4,
+              "SP---3MP1-": 4,
+              "A-----FS2R": 4,
+              "A-----MD1I": 4,
+              "A-----FS1R": 3,
+              "QV----F-4R": 3,
+              "QV----M-2I": 3,
+              "QV----M-4I": 3,
+              "VP-A-3FD--": 3,
+              "QL------2D": 3,
+              "QM-----P4R": 3,
+              "QM-----D2R": 3,
+              "VIJA-3MP--": 3,
+              "SP---3MD4-": 3,
+              "SP---1MS2-": 3,
+              "SP---3MD1-": 3,
+              "N------D4D": 3,
+              "QM-----P2I": 3,
+              "VISP-3MS--": 3,
+              "QV----F-4D": 2,
+              "VISP-3FS--": 2,
+              "QX----F-2R": 2,
+              "N------S4A": 2,
+              "QX----M-2R": 2,
+              "QU----F-1I": 2,
+              "QU----M-2I": 2,
+              "N------D4I": 2,
+              "QI----M-4I": 2,
+              "QU----M-1I": 2,
+              "QL------4I": 2,
+              "QI----M-1I": 2,
+              "N--------D": 2,
+              "VIJA-1MP--": 2,
+              "VIJP-3MS--": 2,
+              "A-----MD4D": 2,
+              "VIIA-3MD--": 2,
+              "A-----FS4R": 2,
+              "QV----M-1D": 2,
+              "A-----FS2C": 2,
+              "N-----FP2I": 2,
+              "QM-----S2I": 2,
+              "QX----M-4R": 2,
+              "QL------4R": 1,
+              "VP-A-1MP--": 1,
+              "QV----M-4D": 1,
+              "A-----MD1D": 1,
+              "QV----F-2I": 1,
+              "VIJP-3MP--": 1,
+              "QU----M-4I": 1,
+              "VIIP-3MP--": 1,
+              "QX----M-1R": 1,
+              "VIJA-3MD--": 1,
+              "VP-P-3MD--": 1,
+              "QX----M-1I": 1,
+              "QI----M-4R": 1,
+              "QY----M---": 1,
+              "SD----MP4-": 1,
+              "VIIA-1MS--": 1,
+              "QV----F-1R": 1,
+              "SR----MP4-": 1,
+              "N---------": 1,
+              "VP-A-1MS--": 1,
+              "VIJP-1MS--": 1,
+              "QM-----S2D": 1,
+              "A-----FP4R": 1,
+              "A-----FP2R": 1,
+              "VISA-2MS--": 1,
+              "Z-------2R": 1,
+              "SR----FD4-": 1,
+              "SR----FD1-": 1,
+              "QC-----S4R": 1,
+              "QM-----D1R": 1,
+              "QU----M-2D": 1,
+              "QL------4D": 1,
+              "QI----F-4I": 1,
+              "QX----F-4R": 1,
+              "A-----MP4R": 1,
+              "A-----MP1R": 1,
+              "SP---3FP4-": 1,
+              "VISA-1MP--": 1,
+              "SR----MD1-": 1,
+              "QM-----D4I": 1,
+              "QM-----P2D": 1,
+              "N-------2R": 1,
+              "S----3FS2-": 1,
+              "QI----M-2I": 1,
+              "A-----FP1I": 1,
+              "A-----FP2I": 1,
+              "SP---3FD2-": 1,
+              "A-----FP1R": 1,
+              "QI----M-4D": 1,
+              "SD----MD2-": 1,
+              "QC-----S2R": 1,
+              "VP-A-2MS--": 1
+            },
+            "deprel": {
+              "nmod": 7151,
+              "case": 4279,
+              "amod": 2278,
+              "punct": 2052,
+              "nsubj": 1689,
+              "cc": 1447,
+              "obl": 1330,
+              "conj": 1223,
+              "obl:arg": 910,
+              "obj": 879,
+              "mark": 765,
+              "root": 680,
+              "parataxis": 514,
+              "acl": 351,
+              "ccomp": 319,
+              "nummod": 308,
+              "fixed": 263,
+              "advmod": 240,
+              "acl:relcl": 231,
+              "dep": 217,
+              "advcl": 207,
+              "det": 180,
+              "advcl:pred": 169,
+              "aux": 132,
+              "advmod:emph": 97,
+              "nsubj:pass": 92,
+              "appos": 69,
+              "cop": 64,
+              "csubj": 37,
+              "flat": 29,
+              "xcomp": 22,
+              "aux:pass": 13,
+              "dislocated": 13,
+              "iobj": 6,
+              "orphan": 5,
+              "discourse": 2,
+              "compound": 1
+            },
+            "feats_keys": {
+              "Number": 16503,
+              "Case": 14977,
+              "Definite": 12759,
+              "Gender": 6907,
+              "AdpType": 4528,
+              "Person": 3377,
+              "Aspect": 2243,
+              "Voice": 2243,
+              "PronType": 1756,
+              "Mood": 1015,
+              "VerbForm": 1015,
+              "NumForm": 779,
+              "Foreign": 241,
+              "ExtPos": 192,
+              "NumValue": 89,
+              "Abbr": 7,
+              "Polarity": 2,
+              "ConjType": 1
+            },
+            "missing": {
+              "lemma_underscore": 0,
+              "feats_underscore": 6188,
+              "misc_underscore": 0,
+              "xpos_underscore": 0,
+              "upos_underscore": 0,
+              "form_underscore": 0
+            },
+            "sentence_length": {
+              "min": 2,
+              "max": 263,
+              "mean": 41.56,
+              "median": 34.0
+            },
+            "script": {
+              "arabic_chars": 107165,
+              "latin_chars": 18,
+              "diacritic_or_tatweel_chars": 585
+            },
+            "dep": {
+              "roots": 680,
+              "head_missing": 0,
+              "head_invalid": 0,
+              "cycles": 0,
+              "sentences_multi_root": 0,
+              "tokens_with_deps": 28264
+            },
+            "multiword_tokens": 3864,
+            "empty_nodes": 3,
+            "comment_lines": 2706,
+            "malformed_lines": 0,
+            "malformed_sample": [],
+            "file_bytes": 5163014
+          }
+        },
+        "cross_split_duplicates": {
+          "dev__train": {
+            "overlap_sentences": 3,
+            "pct_of_smaller": 0.331
+          },
+          "dev__test": {
+            "overlap_sentences": 0,
+            "pct_of_smaller": 0.0
+          },
+          "test__train": {
+            "overlap_sentences": 11,
+            "pct_of_smaller": 1.632
+          }
+        },
+        "within_split_duplicate_sentences": {
+          "train": 117,
+          "dev": 3,
+          "test": 6
+        }
+      },
+      "English-EWT": {
+        "totals": {
+          "sentences": 16622,
+          "tokens": 254820,
+          "mwt": 3327,
+          "empty": 43
+        },
+        "splits": {
+          "train": {
+            "sentences": 12544,
+            "tokens": 204578,
+            "unique_forms": 19674,
+            "unique_lemmas": 14108,
+            "upos": {
+              "NOUN": 34742,
+              "PUNCT": 23596,
+              "VERB": 22576,
+              "PRON": 18678,
+              "ADP": 17715,
+              "DET": 16299,
+              "ADJ": 13136,
+              "AUX": 12815,
+              "PROPN": 12629,
+              "ADV": 10172,
+              "CCONJ": 6687,
+              "PART": 5748,
+              "NUM": 4126,
+              "SCONJ": 3818,
+              "SYM": 746,
+              "INTJ": 695,
+              "X": 400
+            },
+            "xpos": {
+              "NN": 26905,
+              "IN": 20798,
+              "DT": 16852,
+              "NNP": 12403,
+              "PRP": 12220,
+              "JJ": 11567,
+              "RB": 10657,
+              ".": 10317,
+              "VB": 9477,
+              "NNS": 8460,
+              ",": 8035,
+              "CC": 6687,
+              "VBD": 5406,
+              "VBP": 5350,
+              "VBZ": 4571,
+              "CD": 3996,
+              "VBN": 3956,
+              "VBG": 3328,
+              "MD": 3292,
+              "TO": 3285,
+              "PRP$": 3043,
+              "-RRB-": 1007,
+              "-LRB-": 973,
+              "WDT": 967,
+              ":": 867,
+              "WRB": 848,
+              "``": 812,
+              "''": 786,
+              "WP": 766,
+              "RP": 758,
+              "UH": 695,
+              "POS": 685,
+              "HYPH": 660,
+              "NNPS": 573,
+              "JJR": 510,
+              "JJS": 446,
+              "EX": 361,
+              "NFP": 337,
+              "RBR": 318,
+              "ADD": 295,
+              "GW": 291,
+              "$": 259,
+              "SYM": 188,
+              "PDT": 175,
+              "LS": 117,
+              "FW": 102,
+              "RBS": 101,
+              "AFX": 62,
+              "WP$": 14
+            },
+            "deprel": {
+              "punct": 23556,
+              "case": 17449,
+              "nsubj": 15968,
+              "det": 15725,
+              "root": 12544,
+              "advmod": 11301,
+              "obj": 9893,
+              "amod": 9585,
+              "obl": 8807,
+              "conj": 7617,
+              "compound": 7182,
+              "mark": 7123,
+              "nmod": 6871,
+              "cc": 6756,
+              "aux": 6501,
+              "cop": 4728,
+              "advcl": 3808,
+              "nmod:poss": 3688,
+              "xcomp": 3090,
+              "ccomp": 2114,
+              "acl:relcl": 1922,
+              "flat": 1859,
+              "parataxis": 1551,
+              "acl": 1493,
+              "nummod": 1477,
+              "appos": 1387,
+              "aux:pass": 1358,
+              "nsubj:pass": 1183,
+              "nmod:unmarked": 1130,
+              "obl:unmarked": 1019,
+              "discourse": 812,
+              "compound:prt": 745,
+              "list": 670,
+              "iobj": 649,
+              "expl": 601,
+              "fixed": 523,
+              "nmod:desc": 354,
+              "obl:agent": 312,
+              "csubj": 277,
+              "nsubj:outer": 213,
+              "det:predet": 177,
+              "vocative": 147,
+              "goeswith": 131,
+              "advcl:relcl": 121,
+              "cc:preconj": 81,
+              "reparandum": 36,
+              "orphan": 26,
+              "csubj:pass": 7,
+              "dislocated": 6,
+              "dep": 3,
+              "csubj:outer": 2
+            },
+            "feats_keys": {
+              "Number": 77716,
+              "PronType": 37142,
+              "VerbForm": 35391,
+              "Person": 30634,
+              "Tense": 21660,
+              "Mood": 16550,
+              "Case": 15593,
+              "Degree": 13947,
+              "Definite": 13312,
+              "NumForm": 4601,
+              "NumType": 4601,
+              "Gender": 4049,
+              "Poss": 3093,
+              "Voice": 2666,
+              "Polarity": 1905,
+              "Typo": 1063,
+              "ExtPos": 702,
+              "Abbr": 442,
+              "Reflex": 139,
+              "Style": 73,
+              "Foreign": 24
+            },
+            "missing": {
+              "lemma_underscore": 136,
+              "feats_underscore": 63705,
+              "misc_underscore": 158031,
+              "xpos_underscore": 0,
+              "upos_underscore": 0,
+              "form_underscore": 5
+            },
+            "sentence_length": {
+              "min": 1,
+              "max": 159,
+              "mean": 16.31,
+              "median": 14.0
+            },
+            "script": {
+              "arabic_chars": 0,
+              "latin_chars": 783860,
+              "diacritic_or_tatweel_chars": 0
+            },
+            "dep": {
+              "roots": 12544,
+              "head_missing": 0,
+              "head_invalid": 0,
+              "cycles": 0,
+              "sentences_multi_root": 0,
+              "tokens_with_deps": 204578
+            },
+            "multiword_tokens": 2614,
+            "empty_nodes": 37,
+            "comment_lines": 28090,
+            "malformed_lines": 0,
+            "malformed_sample": [],
+            "file_bytes": 15040965
+          },
+          "dev": {
+            "sentences": 2001,
+            "tokens": 25148,
+            "unique_forms": 5493,
+            "unique_lemmas": 4209,
+            "upos": {
+              "NOUN": 4210,
+              "PUNCT": 3075,
+              "VERB": 2707,
+              "PRON": 2225,
+              "ADP": 2038,
+              "DET": 1900,
+              "PROPN": 1867,
+              "ADJ": 1865,
+              "AUX": 1567,
+              "ADV": 1232,
+              "CCONJ": 780,
+              "PART": 647,
+              "SCONJ": 397,
+              "NUM": 383,
+              "INTJ": 115,
+              "SYM": 81,
+              "X": 59
+            },
+            "xpos": {
+              "NN": 3353,
+              "IN": 2361,
+              "DT": 1951,
+              "NNP": 1809,
+              "JJ": 1645,
+              ".": 1503,
+              "PRP": 1486,
+              "RB": 1273,
+              "VB": 1122,
+              ",": 931,
+              "NNS": 928,
+              "CC": 780,
+              "VBP": 767,
+              "VBZ": 641,
+              "VBD": 519,
+              "VBN": 479,
+              "VBG": 383,
+              "CD": 375,
+              "TO": 359,
+              "MD": 358,
+              "PRP$": 316,
+              "-RRB-": 120,
+              "-LRB-": 117,
+              "WRB": 114,
+              "WP": 114,
+              "UH": 114,
+              ":": 106,
+              "WDT": 104,
+              "HYPH": 94,
+              "``": 91,
+              "''": 88,
+              "POS": 87,
+              "JJS": 86,
+              "ADD": 83,
+              "RP": 74,
+              "NNPS": 70,
+              "NFP": 59,
+              "EX": 57,
+              "JJR": 48,
+              "GW": 34,
+              "FW": 30,
+              "RBR": 29,
+              "SYM": 27,
+              "PDT": 21,
+              "RBS": 16,
+              "$": 14,
+              "AFX": 5,
+              "LS": 5,
+              "WP$": 2
+            },
+            "deprel": {
+              "punct": 3061,
+              "case": 2017,
+              "root": 2001,
+              "nsubj": 1957,
+              "det": 1817,
+              "advmod": 1355,
+              "amod": 1326,
+              "obj": 1209,
+              "obl": 1000,
+              "conj": 918,
+              "compound": 890,
+              "nmod": 813,
+              "cc": 786,
+              "mark": 757,
+              "aux": 749,
+              "cop": 627,
+              "nmod:poss": 391,
+              "xcomp": 381,
+              "advcl": 361,
+              "flat": 284,
+              "parataxis": 247,
+              "acl:relcl": 218,
+              "ccomp": 202,
+              "acl": 164,
+              "aux:pass": 162,
+              "appos": 155,
+              "nsubj:pass": 154,
+              "nummod": 153,
+              "discourse": 128,
+              "nmod:unmarked": 120,
+              "obl:unmarked": 113,
+              "list": 101,
+              "expl": 87,
+              "iobj": 75,
+              "compound:prt": 73,
+              "fixed": 57,
+              "nmod:desc": 41,
+              "csubj": 35,
+              "obl:agent": 28,
+              "goeswith": 26,
+              "nsubj:outer": 25,
+              "det:predet": 24,
+              "vocative": 24,
+              "cc:preconj": 12,
+              "reparandum": 9,
+              "advcl:relcl": 9,
+              "dislocated": 2,
+              "orphan": 2,
+              "dep": 2
+            },
+            "feats_keys": {
+              "Number": 9713,
+              "PronType": 4412,
+              "VerbForm": 4274,
+              "Person": 3732,
+              "Tense": 2666,
+              "Mood": 2135,
+              "Degree": 1962,
+              "Case": 1842,
+              "Definite": 1528,
+              "NumForm": 430,
+              "NumType": 430,
+              "Gender": 398,
+              "Poss": 319,
+              "Voice": 309,
+              "Polarity": 220,
+              "Typo": 202,
+              "Abbr": 72,
+              "ExtPos": 66,
+              "Foreign": 26,
+              "Reflex": 18,
+              "Style": 14
+            },
+            "missing": {
+              "lemma_underscore": 26,
+              "feats_underscore": 7685,
+              "misc_underscore": 19202,
+              "xpos_underscore": 0,
+              "upos_underscore": 0,
+              "form_underscore": 0
+            },
+            "sentence_length": {
+              "min": 1,
+              "max": 75,
+              "mean": 12.57,
+              "median": 10
+            },
+            "script": {
+              "arabic_chars": 0,
+              "latin_chars": 97115,
+              "diacritic_or_tatweel_chars": 0
+            },
+            "dep": {
+              "roots": 2001,
+              "head_missing": 0,
+              "head_invalid": 0,
+              "cycles": 0,
+              "sentences_multi_root": 0,
+              "tokens_with_deps": 25148
+            },
+            "multiword_tokens": 359,
+            "empty_nodes": 4,
+            "comment_lines": 5070,
+            "malformed_lines": 0,
+            "malformed_sample": [],
+            "file_bytes": 1899904
+          },
+          "test": {
+            "sentences": 2077,
+            "tokens": 25094,
+            "unique_forms": 5629,
+            "unique_lemmas": 4388,
+            "upos": {
+              "NOUN": 4123,
+              "PUNCT": 3096,
+              "VERB": 2605,
+              "PRON": 2164,
+              "PROPN": 2075,
+              "ADP": 2025,
+              "DET": 1897,
+              "ADJ": 1788,
+              "AUX": 1543,
+              "ADV": 1191,
+              "CCONJ": 736,
+              "PART": 649,
+              "NUM": 542,
+              "SCONJ": 384,
+              "INTJ": 121,
+              "SYM": 113,
+              "X": 42
+            },
+            "xpos": {
+              "NN": 3319,
+              "IN": 2321,
+              "NNP": 1986,
+              "DT": 1955,
+              "JJ": 1563,
+              ".": 1451,
+              "PRP": 1424,
+              "RB": 1251,
+              "VB": 1125,
+              ",": 979,
+              "NNS": 906,
+              "CC": 736,
+              "VBP": 719,
+              "VBZ": 578,
+              "CD": 535,
+              "VBD": 531,
+              "VBN": 453,
+              "MD": 400,
+              "TO": 375,
+              "VBG": 342,
+              "PRP$": 330,
+              "UH": 118,
+              "-LRB-": 114,
+              "-RRB-": 114,
+              "WDT": 112,
+              "NFP": 103,
+              ":": 100,
+              "HYPH": 98,
+              "ADD": 97,
+              "WP": 92,
+              "RP": 92,
+              "WRB": 90,
+              "``": 89,
+              "''": 88,
+              "NNPS": 87,
+              "JJS": 86,
+              "POS": 70,
+              "EX": 48,
+              "JJR": 48,
+              "RBR": 33,
+              "$": 30,
+              "SYM": 23,
+              "GW": 20,
+              "PDT": 19,
+              "RBS": 18,
+              "FW": 15,
+              "AFX": 8,
+              "LS": 3
+            },
+            "deprel": {
+              "punct": 3065,
+              "root": 2077,
+              "case": 1969,
+              "nsubj": 1950,
+              "det": 1829,
+              "advmod": 1324,
+              "amod": 1247,
+              "obj": 1153,
+              "obl": 1010,
+              "compound": 975,
+              "conj": 861,
+              "aux": 816,
+              "nmod": 759,
+              "mark": 752,
+              "cc": 750,
+              "cop": 584,
+              "nmod:poss": 387,
+              "xcomp": 363,
+              "flat": 358,
+              "advcl": 357,
+              "list": 290,
+              "parataxis": 232,
+              "ccomp": 223,
+              "acl:relcl": 201,
+              "acl": 174,
+              "nummod": 164,
+              "appos": 148,
+              "discourse": 126,
+              "aux:pass": 123,
+              "obl:unmarked": 113,
+              "nmod:unmarked": 111,
+              "nsubj:pass": 108,
+              "compound:prt": 89,
+              "iobj": 71,
+              "expl": 68,
+              "fixed": 64,
+              "nmod:desc": 44,
+              "obl:agent": 36,
+              "det:predet": 25,
+              "csubj": 23,
+              "vocative": 21,
+              "nsubj:outer": 16,
+              "goeswith": 15,
+              "advcl:relcl": 11,
+              "cc:preconj": 5,
+              "reparandum": 4,
+              "csubj:pass": 1,
+              "orphan": 1,
+              "csubj:outer": 1
+            },
+            "feats_keys": {
+              "Number": 9756,
+              "PronType": 4331,
+              "VerbForm": 4148,
+              "Person": 3588,
+              "Tense": 2536,
+              "Mood": 1997,
+              "Degree": 1877,
+              "Case": 1783,
+              "Definite": 1540,
+              "NumForm": 577,
+              "NumType": 577,
+              "Gender": 390,
+              "Poss": 333,
+              "Voice": 280,
+              "Polarity": 227,
+              "Typo": 171,
+              "ExtPos": 101,
+              "Abbr": 38,
+              "Foreign": 11,
+              "Style": 6,
+              "Reflex": 4
+            },
+            "missing": {
+              "lemma_underscore": 15,
+              "feats_underscore": 7636,
+              "misc_underscore": 19197,
+              "xpos_underscore": 0,
+              "upos_underscore": 0,
+              "form_underscore": 0
+            },
+            "sentence_length": {
+              "min": 1,
+              "max": 81,
+              "mean": 12.08,
+              "median": 9
+            },
+            "script": {
+              "arabic_chars": 0,
+              "latin_chars": 95792,
+              "diacritic_or_tatweel_chars": 0
+            },
+            "dep": {
+              "roots": 2077,
+              "head_missing": 0,
+              "head_invalid": 0,
+              "cycles": 0,
+              "sentences_multi_root": 0,
+              "tokens_with_deps": 25094
+            },
+            "multiword_tokens": 354,
+            "empty_nodes": 2,
+            "comment_lines": 5324,
+            "malformed_lines": 0,
+            "malformed_sample": [],
+            "file_bytes": 1901339
+          }
+        },
+        "cross_split_duplicates": {
+          "dev__train": {
+            "overlap_sentences": 39,
+            "pct_of_smaller": 2.043
+          },
+          "dev__test": {
+            "overlap_sentences": 29,
+            "pct_of_smaller": 1.519
+          },
+          "test__train": {
+            "overlap_sentences": 53,
+            "pct_of_smaller": 2.697
+          }
+        },
+        "within_split_duplicate_sentences": {
+          "train": 832,
+          "dev": 92,
+          "test": 112
+        }
+      },
+      "French-GSD": {
+        "totals": {
+          "sentences": 16342,
+          "tokens": 400203,
+          "mwt": 10835,
+          "empty": 0
+        },
+        "splits": {
+          "train": {
+            "sentences": 14450,
+            "tokens": 354486,
+            "unique_forms": 42304,
+            "unique_lemmas": 31613,
+            "upos": {
+              "NOUN": 66673,
+              "ADP": 56339,
+              "DET": 53948,
+              "PUNCT": 39018,
+              "VERB": 28185,
+              "PROPN": 24655,
+              "ADJ": 21001,
+              "PRON": 15598,
+              "ADV": 12760,
+              "AUX": 11586,
+              "CCONJ": 9433,
+              "NUM": 9289,
+              "X": 2708,
+              "SCONJ": 2602,
+              "SYM": 619,
+              "INTJ": 72
+            },
+            "xpos": {
+              "_": 354486
+            },
+            "deprel": {
+              "det": 53737,
+              "case": 51346,
+              "punct": 39018,
+              "nmod": 31617,
+              "amod": 17687,
+              "nsubj": 16789,
+              "root": 14450,
+              "obl:mod": 13538,
+              "conj": 12726,
+              "advmod": 12605,
+              "obj": 11164,
+              "cc": 9629,
+              "obl:arg": 8149,
+              "flat:name": 6211,
+              "mark": 5911,
+              "appos": 5629,
+              "cop": 4922,
+              "acl": 4332,
+              "xcomp": 3971,
+              "aux:tense": 3368,
+              "nsubj:pass": 3281,
+              "nummod": 3086,
+              "aux:pass": 3048,
+              "advcl": 3041,
+              "acl:relcl": 2884,
+              "fixed": 2702,
+              "obl:agent": 1385,
+              "ccomp": 1278,
+              "flat:foreign": 994,
+              "expl:pv": 884,
+              "parataxis": 821,
+              "expl:subj": 799,
+              "iobj": 769,
+              "expl:pass": 621,
+              "obj:lvc": 491,
+              "aux:caus": 218,
+              "expl:comp": 183,
+              "advcl:cleft": 181,
+              "orphan": 180,
+              "csubj": 172,
+              "parataxis:insert": 158,
+              "nsubj:caus": 119,
+              "obj:agent": 95,
+              "dislocated": 44,
+              "discourse": 39,
+              "dep": 31,
+              "goeswith": 29,
+              "csubj:pass": 22,
+              "iobj:agent": 21,
+              "nsubj:outer": 19,
+              "obl": 16,
+              "dep:comp": 15,
+              "vocative": 14,
+              "dislocated:subj": 14,
+              "flat": 14,
+              "aux": 9,
+              "compound": 6,
+              "dislocated:obj": 3,
+              "parataxis:parenth": 1
+            },
+            "feats_keys": {
+              "Number": 198047,
+              "Gender": 148707,
+              "PronType": 70067,
+              "Definite": 47155,
+              "VerbForm": 39744,
+              "Person": 34731,
+              "Tense": 34290,
+              "Mood": 22026,
+              "ExtPos": 10126,
+              "Voice": 9937,
+              "Emph": 9070,
+              "Case": 7113,
+              "Number[psor]": 3890,
+              "Person[psor]": 3890,
+              "Poss": 3887,
+              "Polarity": 2840,
+              "Reflex": 2193,
+              "Foreign": 1802,
+              "Typo": 815,
+              "NumType": 191
+            },
+            "missing": {
+              "lemma_underscore": 29,
+              "feats_underscore": 135276,
+              "misc_underscore": 200663,
+              "xpos_underscore": 354486,
+              "upos_underscore": 0,
+              "form_underscore": 0
+            },
+            "sentence_length": {
+              "min": 2,
+              "max": 389,
+              "mean": 24.53,
+              "median": 22.0
+            },
+            "script": {
+              "arabic_chars": 11,
+              "latin_chars": 1450596,
+              "diacritic_or_tatweel_chars": 0
+            },
+            "dep": {
+              "roots": 14450,
+              "head_missing": 0,
+              "head_invalid": 0,
+              "cycles": 0,
+              "sentences_multi_root": 0,
+              "tokens_with_deps": 0
+            },
+            "multiword_tokens": 9521,
+            "empty_nodes": 0,
+            "comment_lines": 28950,
+            "malformed_lines": 0,
+            "malformed_sample": [],
+            "file_bytes": 25775984
+          },
+          "dev": {
+            "sentences": 1476,
+            "tokens": 35706,
+            "unique_forms": 9277,
+            "unique_lemmas": 7208,
+            "upos": {
+              "NOUN": 6792,
+              "ADP": 5728,
+              "DET": 5490,
+              "PUNCT": 3802,
+              "VERB": 2763,
+              "PROPN": 2550,
+              "ADJ": 2211,
+              "PRON": 1537,
+              "ADV": 1250,
+              "AUX": 1137,
+              "NUM": 961,
+              "CCONJ": 946,
+              "SCONJ": 253,
+              "X": 218,
+              "SYM": 62,
+              "INTJ": 6
+            },
+            "xpos": {
+              "_": 35706
+            },
+            "deprel": {
+              "det": 5463,
+              "case": 5249,
+              "punct": 3802,
+              "nmod": 3222,
+              "amod": 1889,
+              "nsubj": 1670,
+              "root": 1476,
+              "obl:mod": 1390,
+              "advmod": 1238,
+              "conj": 1201,
+              "obj": 1110,
+              "cc": 964,
+              "obl:arg": 871,
+              "flat:name": 671,
+              "appos": 582,
+              "mark": 570,
+              "cop": 485,
+              "acl": 421,
+              "xcomp": 388,
+              "aux:tense": 338,
+              "nummod": 325,
+              "nsubj:pass": 318,
+              "advcl": 302,
+              "aux:pass": 291,
+              "acl:relcl": 286,
+              "fixed": 281,
+              "obl:agent": 137,
+              "expl:pv": 104,
+              "ccomp": 102,
+              "expl:subj": 86,
+              "flat:foreign": 78,
+              "parataxis": 74,
+              "iobj": 69,
+              "expl:pass": 55,
+              "obj:lvc": 46,
+              "advcl:cleft": 23,
+              "aux:caus": 20,
+              "orphan": 17,
+              "csubj": 16,
+              "expl:comp": 15,
+              "parataxis:insert": 12,
+              "nsubj:caus": 9,
+              "obj:agent": 9,
+              "goeswith": 7,
+              "dislocated": 6,
+              "obl": 3,
+              "discourse": 3,
+              "dep": 3,
+              "nsubj:outer": 3,
+              "csubj:pass": 2,
+              "dep:comp": 1,
+              "aux": 1,
+              "vocative": 1,
+              "iobj:agent": 1
+            },
+            "feats_keys": {
+              "Number": 20079,
+              "Gender": 15126,
+              "PronType": 7077,
+              "Definite": 4868,
+              "VerbForm": 3899,
+              "Person": 3437,
+              "Tense": 3375,
+              "Mood": 2190,
+              "ExtPos": 1021,
+              "Voice": 974,
+              "Emph": 890,
+              "Case": 695,
+              "Poss": 359,
+              "Number[psor]": 358,
+              "Person[psor]": 358,
+              "Polarity": 258,
+              "Reflex": 241,
+              "Foreign": 135,
+              "Typo": 81,
+              "NumType": 21
+            },
+            "missing": {
+              "lemma_underscore": 7,
+              "feats_underscore": 13581,
+              "misc_underscore": 20194,
+              "xpos_underscore": 35706,
+              "upos_underscore": 0,
+              "form_underscore": 0
+            },
+            "sentence_length": {
+              "min": 3,
+              "max": 114,
+              "mean": 24.19,
+              "median": 21.0
+            },
+            "script": {
+              "arabic_chars": 0,
+              "latin_chars": 146566,
+              "diacritic_or_tatweel_chars": 0
+            },
+            "dep": {
+              "roots": 1476,
+              "head_missing": 0,
+              "head_invalid": 0,
+              "cycles": 0,
+              "sentences_multi_root": 0,
+              "tokens_with_deps": 0
+            },
+            "multiword_tokens": 1041,
+            "empty_nodes": 0,
+            "comment_lines": 2959,
+            "malformed_lines": 0,
+            "malformed_sample": [],
+            "file_bytes": 2595547
+          },
+          "test": {
+            "sentences": 416,
+            "tokens": 10011,
+            "unique_forms": 3281,
+            "unique_lemmas": 2636,
+            "upos": {
+              "NOUN": 1870,
+              "ADP": 1479,
+              "DET": 1473,
+              "PUNCT": 1186,
+              "VERB": 821,
+              "ADJ": 609,
+              "PRON": 552,
+              "ADV": 491,
+              "PROPN": 487,
+              "AUX": 359,
+              "CCONJ": 252,
+              "NUM": 229,
+              "SCONJ": 128,
+              "SYM": 39,
+              "X": 27,
+              "INTJ": 9
+            },
+            "xpos": {
+              "_": 10011
+            },
+            "deprel": {
+              "det": 1460,
+              "case": 1308,
+              "punct": 1186,
+              "nmod": 865,
+              "nsubj": 520,
+              "amod": 484,
+              "advmod": 473,
+              "root": 416,
+              "obj": 340,
+              "obl:mod": 335,
+              "conj": 319,
+              "cc": 256,
+              "mark": 244,
+              "obl:arg": 196,
+              "cop": 153,
+              "aux:tense": 132,
+              "flat:name": 122,
+              "xcomp": 115,
+              "appos": 112,
+              "advcl": 111,
+              "acl": 107,
+              "nummod": 102,
+              "fixed": 94,
+              "acl:relcl": 70,
+              "nsubj:pass": 64,
+              "aux:pass": 62,
+              "ccomp": 55,
+              "expl:subj": 46,
+              "parataxis": 37,
+              "obl:agent": 33,
+              "iobj": 32,
+              "expl:pv": 29,
+              "obj:lvc": 17,
+              "parataxis:insert": 13,
+              "expl:comp": 13,
+              "aux:caus": 12,
+              "orphan": 11,
+              "csubj": 10,
+              "expl:pass": 10,
+              "advcl:cleft": 8,
+              "obj:agent": 7,
+              "discourse": 7,
+              "dislocated:subj": 5,
+              "nsubj:caus": 4,
+              "flat:foreign": 3,
+              "csubj:pass": 2,
+              "goeswith": 2,
+              "flat": 2,
+              "iobj:agent": 2,
+              "dislocated:obj": 2,
+              "nsubj:outer": 1,
+              "dislocated:mod": 1,
+              "obl": 1
+            },
+            "feats_keys": {
+              "Number": 5640,
+              "Gender": 4175,
+              "PronType": 2037,
+              "Definite": 1261,
+              "VerbForm": 1178,
+              "Person": 1132,
+              "Tense": 986,
+              "Mood": 662,
+              "Emph": 338,
+              "ExtPos": 270,
+              "Case": 257,
+              "Voice": 249,
+              "Polarity": 142,
+              "Number[psor]": 113,
+              "Person[psor]": 113,
+              "Poss": 113,
+              "Reflex": 56,
+              "Typo": 37,
+              "Foreign": 9,
+              "NumType": 5
+            },
+            "missing": {
+              "lemma_underscore": 2,
+              "feats_underscore": 3680,
+              "misc_underscore": 5589,
+              "xpos_underscore": 10011,
+              "upos_underscore": 0,
+              "form_underscore": 0
+            },
+            "sentence_length": {
+              "min": 3,
+              "max": 91,
+              "mean": 24.06,
+              "median": 22.0
+            },
+            "script": {
+              "arabic_chars": 0,
+              "latin_chars": 39512,
+              "diacritic_or_tatweel_chars": 0
+            },
+            "dep": {
+              "roots": 416,
+              "head_missing": 0,
+              "head_invalid": 0,
+              "cycles": 0,
+              "sentences_multi_root": 0,
+              "tokens_with_deps": 0
+            },
+            "multiword_tokens": 273,
+            "empty_nodes": 0,
+            "comment_lines": 833,
+            "malformed_lines": 0,
+            "malformed_sample": [],
+            "file_bytes": 729227
+          }
+        },
+        "cross_split_duplicates": {
+          "dev__train": {
+            "overlap_sentences": 1,
+            "pct_of_smaller": 0.068
+          },
+          "dev__test": {
+            "overlap_sentences": 1,
+            "pct_of_smaller": 0.24
+          },
+          "test__train": {
+            "overlap_sentences": 0,
+            "pct_of_smaller": 0.0
+          }
+        },
+        "within_split_duplicate_sentences": {
+          "train": 0,
+          "dev": 0,
+          "test": 0
+        }
+      }
+    },
+    "Dependency_Parsing": {
+      "Arabic-PADT": {
+        "splits": {
+          "train": {
+            "sentences": 6075,
+            "tokens": 223881,
+            "dep": {
+              "roots": 6075,
+              "head_missing": 0,
+              "head_invalid": 0,
+              "cycles": 0,
+              "sentences_multi_root": 0,
+              "tokens_with_deps": 223881
+            }
+          },
+          "dev": {
+            "sentences": 909,
+            "tokens": 30239,
+            "dep": {
+              "roots": 909,
+              "head_missing": 0,
+              "head_invalid": 0,
+              "cycles": 0,
+              "sentences_multi_root": 0,
+              "tokens_with_deps": 30239
+            }
+          },
+          "test": {
+            "sentences": 680,
+            "tokens": 28264,
+            "dep": {
+              "roots": 680,
+              "head_missing": 0,
+              "head_invalid": 0,
+              "cycles": 0,
+              "sentences_multi_root": 0,
+              "tokens_with_deps": 28264
+            }
+          }
+        },
+        "same_physical_file_as_pos": true
+      },
+      "English-EWT": {
+        "splits": {
+          "train": {
+            "sentences": 12544,
+            "tokens": 204578,
+            "dep": {
+              "roots": 12544,
+              "head_missing": 0,
+              "head_invalid": 0,
+              "cycles": 0,
+              "sentences_multi_root": 0,
+              "tokens_with_deps": 204578
+            }
+          },
+          "dev": {
+            "sentences": 2001,
+            "tokens": 25148,
+            "dep": {
+              "roots": 2001,
+              "head_missing": 0,
+              "head_invalid": 0,
+              "cycles": 0,
+              "sentences_multi_root": 0,
+              "tokens_with_deps": 25148
+            }
+          },
+          "test": {
+            "sentences": 2077,
+            "tokens": 25094,
+            "dep": {
+              "roots": 2077,
+              "head_missing": 0,
+              "head_invalid": 0,
+              "cycles": 0,
+              "sentences_multi_root": 0,
+              "tokens_with_deps": 25094
+            }
+          }
+        },
+        "same_physical_file_as_pos": true
+      },
+      "French-GSD": {
+        "splits": {
+          "train": {
+            "sentences": 14450,
+            "tokens": 354486,
+            "dep": {
+              "roots": 14450,
+              "head_missing": 0,
+              "head_invalid": 0,
+              "cycles": 0,
+              "sentences_multi_root": 0,
+              "tokens_with_deps": 0
+            }
+          },
+          "dev": {
+            "sentences": 1476,
+            "tokens": 35706,
+            "dep": {
+              "roots": 1476,
+              "head_missing": 0,
+              "head_invalid": 0,
+              "cycles": 0,
+              "sentences_multi_root": 0,
+              "tokens_with_deps": 0
+            }
+          },
+          "test": {
+            "sentences": 416,
+            "tokens": 10011,
+            "dep": {
+              "roots": 416,
+              "head_missing": 0,
+              "head_invalid": 0,
+              "cycles": 0,
+              "sentences_multi_root": 0,
+              "tokens_with_deps": 0
+            }
+          }
+        },
+        "same_physical_file_as_pos": true
+      }
+    },
+    "Speech": {
+      "FLEURS": {
+        "test-00000-of-00001 (1).parquet": {
+          "rows": 676,
+          "languages": {
+            "French": 676
+          },
+          "lang_ids": {
+            "fr_fr": 676
+          },
+          "gender": {
+            "0": 501,
+            "1": 175
+          },
+          "total_samples": 112385280,
+          "duration_hours_at_16k": 1.9511,
+          "duration_seconds": 7024.08,
+          "mean_seconds": 10.391,
+          "empty_transcription": 0,
+          "duplicate_transcriptions": 344,
+          "duplicate_raw_transcriptions": 344
+        },
+        "test-00000-of-00001 (2).parquet": {
+          "rows": 647,
+          "languages": {
+            "English": 647
+          },
+          "lang_ids": {
+            "en_us": 647
+          },
+          "gender": {
+            "1": 412,
+            "0": 235
+          },
+          "total_samples": 102206400,
+          "duration_hours_at_16k": 1.7744,
+          "duration_seconds": 6387.9,
+          "mean_seconds": 9.873,
+          "empty_transcription": 0,
+          "duplicate_transcriptions": 297,
+          "duplicate_raw_transcriptions": 297
+        },
+        "test-00000-of-00001.parquet": {
+          "rows": 428,
+          "languages": {
+            "Arabic": 428
+          },
+          "lang_ids": {
+            "ar_eg": 428
+          },
+          "gender": {
+            "1": 428
+          },
+          "total_samples": 74967473,
+          "duration_hours_at_16k": 1.3015,
+          "duration_seconds": 4685.47,
+          "mean_seconds": 10.947,
+          "empty_transcription": 0,
+          "duplicate_transcriptions": 145,
+          "duplicate_raw_transcriptions": 145
+        },
+        "train-00000-of-00001 (1).parquet": {
+          "rows": 3193,
+          "languages": {
+            "French": 3193
+          },
+          "lang_ids": {
+            "fr_fr": 3193
+          },
+          "gender": {
+            "1": 2324,
+            "0": 869
+          },
+          "total_samples": 594601920,
+          "duration_hours_at_16k": 10.323,
+          "duration_seconds": 37162.62,
+          "mean_seconds": 11.639,
+          "empty_transcription": 0,
+          "duplicate_transcriptions": 1690,
+          "duplicate_raw_transcriptions": 1690
+        },
+        "train-00000-of-00001 (2).parquet": {
+          "rows": 2602,
+          "languages": {
+            "English": 2602
+          },
+          "lang_ids": {
+            "en_us": 2602
+          },
+          "gender": {
+            "1": 1570,
+            "0": 1032
+          },
+          "total_samples": 431470400,
+          "duration_hours_at_16k": 7.4908,
+          "duration_seconds": 26966.9,
+          "mean_seconds": 10.364,
+          "empty_transcription": 0,
+          "duplicate_transcriptions": 1126,
+          "duplicate_raw_transcriptions": 1126
+        },
+        "train-00000-of-00003.parquet": {
+          "rows": 702,
+          "languages": {
+            "Arabic": 702
+          },
+          "lang_ids": {
+            "ar_eg": 702
+          },
+          "gender": {
+            "1": 571,
+            "0": 131
+          },
+          "total_samples": 116694720,
+          "duration_hours_at_16k": 2.0259,
+          "duration_seconds": 7293.42,
+          "mean_seconds": 10.389,
+          "empty_transcription": 0,
+          "duplicate_transcriptions": 98,
+          "duplicate_raw_transcriptions": 98
+        },
+        "train-00001-of-00003.parquet": {
+          "rows": 701,
+          "languages": {
+            "Arabic": 701
+          },
+          "lang_ids": {
+            "ar_eg": 701
+          },
+          "gender": {
+            "1": 559,
+            "0": 142
+          },
+          "total_samples": 116953314,
+          "duration_hours_at_16k": 2.0304,
+          "duration_seconds": 7309.58,
+          "mean_seconds": 10.427,
+          "empty_transcription": 0,
+          "duplicate_transcriptions": 103,
+          "duplicate_raw_transcriptions": 103
+        },
+        "train-00002-of-00003.parquet": {
+          "rows": 701,
+          "languages": {
+            "Arabic": 701
+          },
+          "lang_ids": {
+            "ar_eg": 701
+          },
+          "gender": {
+            "1": 556,
+            "0": 145
+          },
+          "total_samples": 114801073,
+          "duration_hours_at_16k": 1.9931,
+          "duration_seconds": 7175.07,
+          "mean_seconds": 10.235,
+          "empty_transcription": 0,
+          "duplicate_transcriptions": 111,
+          "duplicate_raw_transcriptions": 111
+        },
+        "validation-00000-of-00001 (1).parquet": {
+          "rows": 289,
+          "languages": {
+            "French": 289
+          },
+          "lang_ids": {
+            "fr_fr": 289
+          },
+          "gender": {
+            "0": 227,
+            "1": 62
+          },
+          "total_samples": 45804480,
+          "duration_hours_at_16k": 0.7952,
+          "duration_seconds": 2862.78,
+          "mean_seconds": 9.906,
+          "empty_transcription": 0,
+          "duplicate_transcriptions": 152,
+          "duplicate_raw_transcriptions": 152
+        },
+        "validation-00000-of-00001 (2).parquet": {
+          "rows": 394,
+          "languages": {
+            "English": 394
+          },
+          "lang_ids": {
+            "en_us": 394
+          },
+          "gender": {
+            "1": 245,
+            "0": 149
+          },
+          "total_samples": 60242880,
+          "duration_hours_at_16k": 1.0459,
+          "duration_seconds": 3765.18,
+          "mean_seconds": 9.556,
+          "empty_transcription": 0,
+          "duplicate_transcriptions": 244,
+          "duplicate_raw_transcriptions": 244
+        },
+        "validation-00000-of-00001.parquet": {
+          "rows": 295,
+          "languages": {
+            "Arabic": 295
+          },
+          "lang_ids": {
+            "ar_eg": 295
+          },
+          "gender": {
+            "1": 295
+          },
+          "total_samples": 50365120,
+          "duration_hours_at_16k": 0.8744,
+          "duration_seconds": 3147.82,
+          "mean_seconds": 10.671,
+          "empty_transcription": 0,
+          "duplicate_transcriptions": 151,
+          "duplicate_raw_transcriptions": 151
+        }
+      },
+      "LibriSpeech": {
+        "dev-clean.tar.gz": {
+          "flac_files": 2703,
+          "other_files": 5,
+          "speakers": 40,
+          "total_samples": 310337932,
+          "sample_rate": 16000,
+          "hours": 5.388,
+          "sample_rates": {
+            "16000": 2703
+          },
+          "bits": {
+            "16": 2703
+          },
+          "channels": {
+            "1": 2703
+          },
+          "transcript_files": 97,
+          "transcript_lines": 2703,
+          "flac_ids": 2703,
+          "transcript_ids": 2703,
+          "transcript_coverage_pct": 100.0
+        },
+        "test-clean.tar.gz": {
+          "flac_files": 2620,
+          "other_files": 5,
+          "speakers": 40,
+          "total_samples": 311239690,
+          "sample_rate": 16000,
+          "hours": 5.403,
+          "sample_rates": {
+            "16000": 2620
+          },
+          "bits": {
+            "16": 2620
+          },
+          "channels": {
+            "1": 2620
+          },
+          "transcript_files": 87,
+          "transcript_lines": 2620,
+          "flac_ids": 2620,
+          "transcript_ids": 2620,
+          "transcript_coverage_pct": 100.0
+        },
+        "train-clean-100.tar.gz": {
+          "flac_files": 28539,
+          "other_files": 5,
+          "speakers": 251,
+          "total_samples": 5794034668,
+          "sample_rate": 16000,
+          "hours": 100.591,
+          "sample_rates": {
+            "16000": 28539
+          },
+          "bits": {
+            "16": 28539
+          },
+          "channels": {
+            "1": 28539
+          },
+          "transcript_files": 585,
+          "transcript_lines": 28539,
+          "flac_ids": 28539,
+          "transcript_ids": 28539,
+          "transcript_coverage_pct": 100.0
+        }
+      },
+      "DVOICE": {
+        "splits": {
+          "dev": {
+            "rows": 2252,
+            "unique_wav_names": 2252,
+            "total_declared_seconds": 7962.8,
+            "total_declared_hours": 2.212,
+            "mean_declared_seconds": 3.536,
+            "empty_words": 0,
+            "duplicate_words": 925,
+            "prefix_counts": {
+              "original": 401,
+              "frequency_dropout": 339,
+              "speed_perturbation": 383,
+              "time_dropout": 340,
+              "augmentation_lobe": 402,
+              "clipping": 387
+            },
+            "script_arabic_chars": 39231,
+            "sample": [
+              "ادي قصه وقعت القصه",
+              "معلم دق طيحه العلاقات شاهي",
+              "عشرالاف"
+            ]
+          },
+          "test": {
+            "rows": 2267,
+            "unique_wav_names": 2267,
+            "total_declared_seconds": 7870.7,
+            "total_declared_hours": 2.186,
+            "mean_declared_seconds": 3.472,
+            "empty_words": 0,
+            "duplicate_words": 926,
+            "prefix_counts": {
+              "clipping": 383,
+              "frequency_dropout": 411,
+              "time_dropout": 391,
+              "speed_perturbation": 368,
+              "original": 361,
+              "augmentation_lobe": 353
+            },
+            "script_arabic_chars": 38101,
+            "sample": [
+              "ممكن تعيطي ليها في لبورطابل",
+              "صور هديه جميله جدا",
+              "دراغون بول"
+            ]
+          },
+          "train": {
+            "rows": 6827,
+            "unique_wav_names": 6827,
+            "total_declared_seconds": 23754.42,
+            "total_declared_hours": 6.598,
+            "mean_declared_seconds": 3.479,
+            "empty_words": 0,
+            "duplicate_words": 5032,
+            "prefix_counts": {
+              "clipping": 1121,
+              "original": 1129,
+              "time_dropout": 1160,
+              "frequency_dropout": 1141,
+              "speed_perturbation": 1140,
+              "augmentation_lobe": 1136
+            },
+            "script_arabic_chars": 117410,
+            "sample": [
+              "النار سمعت واحد قال لصاحبه رخص يكون عندنا شويه التراب",
+              "مرام راكان اسمع والدلائل شيء واحد",
+              "ممكن نكون جاي في الطريق"
+            ]
+          }
+        },
+        "files_not_in_csv": 0,
+        "n_wav": 13686,
+        "n_csv": 3,
+        "csv_total_rows": 11346,
+        "csv_total_declared_hours": 10.997,
+        "all_words": 11346,
+        "unique_words": 1804,
+        "duplicate_words_all": 9542,
+        "base_id_overlap_across_splits": {
+          "dev__test": 974,
+          "dev__train": 1376,
+          "test__train": 1382
+        },
+        "unique_base_ids": 1891,
+        "wav_header_parsed": 13686,
+        "wav_header_failed": 0,
+        "wav_total_seconds": 48614.4,
+        "wav_total_hours": 13.504,
+        "prefix_counts_all_wav": {
+          "original": 2281,
+          "frequency_dropout": 2281,
+          "speed_perturbation": 2281,
+          "time_dropout": 2281,
+          "clipping": 2281,
+          "augmentation_lobe": 2281
+        },
+        "prefix_hours_all_wav": {
+          "original": 2.274,
+          "frequency_dropout": 2.274,
+          "speed_perturbation": 2.047,
+          "time_dropout": 2.274,
+          "clipping": 2.274,
+          "augmentation_lobe": 2.361
+        },
+        "n_wav_not_referenced_in_csv": 2340,
+        "sample_unreferenced": [
+          "130cbd6c-935a-49c5-9548-35ad0676c5de.wav",
+          "669cf619-e947-45cb-bd9c-10b22c4552ae.wav",
+          "43b68a32-aaa8-4c67-86df-e348e80617a4.wav",
+          "99fed7a9-07e4-492e-8c94-1dc481d73902.wav",
+          "958b2726-2db6-4921-9ade-3fe62328443d.wav",
+          "a33db8a8-f465-4413-b48a-2973f6f91b0f.wav",
+          "a1440319-0eee-48bb-85f4-79c799361e85.wav",
+          "736bd8a7-7a74-4c50-bf12-8b08fc36e176.wav",
+          "7000c615-a878-4e83-b61a-928fd80cc649.wav",
+          "23be8357-4a99-440c-8b0b-de8a4905c28a.wav"
+        ],
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "bits": 16
+      }
+    },
+    "PDF_Documents": {
+      "DocLayNet_extra": {
+        "zip_bytes": 8008878198,
+        "members": 162946,
+        "json_files": 81471,
+        "pdf_files": 81473,
+        "json_pdf_matched": 81471,
+        "pdf_without_json": 2,
+        "json_without_pdf": 0,
+        "json_top_keys_sample300": {
+          "metadata": 300,
+          "cells": 300
+        },
+        "cell_keys_sample": {
+          "bbox": 13027,
+          "text": 13027,
+          "font": 13027
+        },
+        "doc_categories_sample300": {
+          "financial_reports": 105,
+          "manuals": 71,
+          "scientific_articles": 43,
+          "laws_and_regulations": 43,
+          "government_tenders": 20,
+          "patents": 18
+        },
+        "collections_sample300": {
+          "manuals": 56,
+          "ann_reports_00_04_fancy": 52,
+          "ann_reports_10_14_fancy": 38,
+          "faa_regulations": 33,
+          "eu_tenders": 19,
+          "arxiv_doublespaced": 18,
+          "arxiv_two_columns": 16,
+          "sec_filings": 15,
+          "redbooks": 15,
+          "arxiv_mediumspaced": 9,
+          "patents_euv_sensitivity": 7,
+          "patents_superacid_pags": 7,
+          "german_laws": 3,
+          "gb_laws": 3,
+          "patents_wp": 2,
+          "us_laws": 2,
+          "patents_cn": 1,
+          "bavaria_tenders": 1,
+          "patents_kr": 1,
+          "philippine_laws": 1,
+          "chinese_laws": 1
+        },
+        "num_pages_stats": {
+          "n": 300,
+          "min": 1,
+          "max": 6228,
+          "mean": 613.33,
+          "median": 102.0
+        },
+        "cells_per_page_sample": {
+          "n": 300,
+          "min": 0,
+          "max": 900,
+          "mean": 107.87,
+          "median": 84.0,
+          "total": 32361
+        },
+        "mean_pdf_bytes_first2000": 103633.6,
+        "has_layout_category_annotations": false,
+        "note": "JSON = per-page text cells (bbox, text, font) + metadata; no COCO layout category field observed in sample"
+      },
+      "GovDocs1_sample": {
+        "pdf_files": 5000,
+        "total_bytes": 2978685066,
+        "mean_bytes": 595737.0,
+        "median_bytes": 157575.0,
+        "min_bytes": 1109,
+        "max_bytes": 21486589,
+        "pdf_sampled": 200,
+        "pages_stats": {
+          "n": 200,
+          "min": 1,
+          "max": 2075,
+          "mean": 35.48,
+          "median": 11.0,
+          "total_pages_sampled": 7096
+        },
+        "multipage_docs": 181,
+        "with_extractable_text_first3_pages": 190,
+        "encrypted": 9,
+        "unreadable": 0
+      },
+      "PubLayNet": {
+        "present": false,
+        "note": "folder exists but is empty"
+      },
+      "GovDocs1_pdf_source_other_folder": {
+        "present": false,
+        "note": "'PDF DOCUMENTS/GovDocs1 PDF Source' folder is empty; PDFs live in PDF_DOCUMENTS/03_GOVDOCS1_SAMPLE"
+      }
+    }
+  },
+  "licences": {
+    "Arabic-PADT": "Héritée de PADT 1.0 (texte de licence présent dans le ZIP, non lu intégralement: Non vérifié)",
+    "English-EWT": "CC BY-SA 4.0 (texte présent dans le ZIP)",
+    "French-GSD": "CC BY-SA 4.0 (texte présent dans le ZIP)",
+    "autres": "Non vérifié (aucun fichier de licence sur disque pour les parquet extraits)"
+  },
+  "prises_de_position_non_verifiees": [
+    "Provenance exacte des exports Hugging Face (noms de dépôts) absente des métadonnées: Non vérifié",
+    "Licences des datasets non UD: Non vérifié"
+  ]
+}

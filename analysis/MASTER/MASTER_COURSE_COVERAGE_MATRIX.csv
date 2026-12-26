@@ -1,0 +1,87 @@
+﻿Chapitre;Technique / Modèle;Fonction du projet;Dataset disponible;Langue;Type de données requis;Suffisant ?;Limites
+1. NLP Fundamentals;Natural Language Understanding (NLU);Compréhension du PDF (POS, NER, parsing, classification);UD, OpenNER, Arabic News, Multilingual;ar/fr/en;Texte annoté;COVERED;Pas de benchmark NLU unifié
+1. NLP Fundamentals;Natural Language Generation (NLG);Résumé, traduction, export PDF;XSum, CNN/DailyMail, XL-Sum, MultiUN;ar/fr/en;Paires texte→texte;PARTIALLY COVERED;Génération évaluable mais pas de corpus de génération de PDF
+1. NLP Fundamentals;Statistical NLP;Toutes les expériences classiques (n-grams, HMM, CRF);Tous les corpus texte;ar/fr/en;Texte;COVERED;
+1. NLP Fundamentals;N-Grams;Modèles de langue, TF-IDF;XSum, MultiUN, UD, MIRACL;ar/fr/en;Texte brut;COVERED;
+1. NLP Fundamentals;Hidden Markov Models;Étiquetage de séquences (POS), alignement;UD (POS gold);ar/fr/en;Séquences étiquetées;COVERED;
+1. NLP Fundamentals;Machine Translation;Traduction du document PDF;MultiUN (ar-en, ar-fr), FLORES-200;ar/fr/en;Paires parallèles;COVERED;MultiUN local = 2 shards seulement
+1. NLP Fundamentals;Text Summarization;Résumé du PDF;XSum, CNN/DailyMail, XL-Sum;en/ar;Paires document→résumé;COVERED;Pas de résumé de documents administratifs/PDF
+1. NLP Fundamentals;Information Extraction;Extraction d'entités et de champs du PDF;OpenNER, ANERCorp, AdminSet, FrenchNER;ar/fr/en;Texte + étiquettes;COVERED;
+1. NLP Fundamentals;Phonetics;Analyse des commandes vocales / ASR;FLEURS, LibriSpeech, DVOICE (audio);ar/darija/fr/en;Audio;PARTIALLY COVERED;"Aucune annotation phonétique; audio seul"
+1. NLP Fundamentals;Phonology;Étude des variantes dialectales;DVOICE (darija), FLEURS ar_eg;ar/darija;Audio + transcription;PARTIALLY COVERED;Pas d'annotation phonologique
+1. NLP Fundamentals;Morphology;POS, FEATS, lemmatisation;UD Arabic-PADT (FEATS riches), French-GSD, English-EWT;ar/fr/en;Tokens + traits morphologiques;COVERED;
+1. NLP Fundamentals;Syntax;Parsing de dépendances;UD (3 langues);ar/fr/en;Arbres de dépendances;COVERED;Constituency absente
+1. NLP Fundamentals;Semantics;Recherche sémantique, similarité;STS17, MIRACL, WikiMatrix;ar/fr/en;Paires/triplets;COVERED;
+1. NLP Fundamentals;Pragmatics;Compréhension des documents administratifs réels;Aucun dataset dédié;–;Annotations pragmatiques;NEEDS VALIDATION;Aucune donnée annotée en pragmatique
+1. NLP Fundamentals;Discourse Analysis;Structure du document, résumé;XSum/CNN (documents longs);en;Documents + résumés;PARTIALLY COVERED;Pas d'annotations discursives (RST, coref)
+1. NLP Fundamentals;Speech Recognition;Commande vocale, ASR;FLEURS, LibriSpeech, DVOICE;ar/darija/fr/en;Audio + transcription;COVERED;arabe égyptien, pas MSA
+1. NLP Fundamentals;Speech Synthesis;Sortie vocale (TTS);Aucun dataset TTS dédié;–;Audio + phonèmes/prosodie;NOT COVERED;"ASR ≠ TTS; aucun corpus TTS"
+2. Preprocessing;Word Tokenization;Découpage du texte PDF;UD CoNLL-U (gold tokens);ar/fr/en;Texte + frontières;COVERED;
+2. Preprocessing;Sentence Tokenization;Découpage en phrases;UD CoNLL-U (gold sentence boundaries);ar/fr/en;Texte + frontières;COVERED;
+2. Preprocessing;Normalization;Nettoyage du texte extrait;Tous les corpus;ar/fr/en;Texte;COVERED;
+2. Preprocessing;Case Folding;Prétraitement en/fr;Tous les corpus;fr/en;Texte;COVERED;Sans objet pour l'arabe
+2. Preprocessing;Punctuation Removal;Prétraitement;Tous les corpus;ar/fr/en;Texte;COVERED;
+2. Preprocessing;Abbreviation Normalization;PDF administratifs (M., Dr, etc.);AdminSet-NER, GovDocs1 (texte);fr/en;Texte;PARTIALLY COVERED;Pas d'annotations d'abréviations gold
+2. Preprocessing;Number Normalization;Montants, dates des PDF;MultiUN, XL-Sum, GovDocs1;ar/fr/en;Texte;COVERED;
+2. Preprocessing;Emoji Processing;PDF et texte web;Corpus présents (peu d'emojis);ar/fr/en;Texte;PARTIALLY COVERED;"Aucun corpus dédié aux emojis; fréquence non mesurée"
+2. Preprocessing;Stopword Removal;Prétraitement classique;Aucun dataset requis (règles);ar/fr/en;–;DATASET NOT REQUIRED;Ressource de listes à fournir
+2. Preprocessing;Porter Stemmer;Racines anglaises;Corpus anglais (XSum, EWT, LibriSpeech textes);en;Texte;COVERED;
+2. Preprocessing;Snowball Stemmer;Racines multilingues;Corpus fr/en/ar;fr/en;Texte;COVERED;Pas de stemmer arabe standard évaluable ici
+2. Preprocessing;Lancaster Stemmer;Racines anglaises;Corpus anglais;en;Texte;COVERED;
+2. Preprocessing;Lemmatization;Lemmes POS;UD (gold lemmas);ar/fr/en;Tokens + lemmes;COVERED;
+2. Preprocessing;WordNet Lemmatizer;Lemmatisation en;Corpus anglais + WordNet;en;Texte + WordNet;COVERED;WordNet lui-même non présent sur disque
+2. Linguistic Analysis;POS Tagging;Étiquetage grammatical du PDF;UD Arabic-PADT, English-EWT, French-GSD;ar/fr/en;Tokens + UPOS/XPOS;COVERED;
+2. Linguistic Analysis;Named Entity Recognition;Extraction d'entités du PDF;OpenNER, ANERCorp, AdminSet, FrenchNER;ar/fr/en;Tokens + BIO;COVERED;Pas d'anglais NER natif abondant
+2. Linguistic Analysis;Rule-based Matching;Patterns administratifs (dates, montants);Aucun dataset requis;ar/fr/en;–;DATASET NOT REQUIRED;Patterns à écrire
+2. Linguistic Analysis;spaCy Matcher;Patterns token-level;Aucun dataset requis;ar/fr/en;–;DATASET NOT REQUIRED;spaCy arabe limité
+2. Linguistic Analysis;PhraseMatcher;Expressions administratives;Aucun dataset requis;ar/fr/en;–;DATASET NOT REQUIRED;
+2. Linguistic Analysis;DependencyMatcher;Patterns syntaxiques;UD (arbres gold);ar/fr/en;Arbres de dépendances;COVERED;
+2. Linguistic Analysis;Dependency Parsing;Structure syntaxique du PDF;UD (3 langues);ar/fr/en;Arbres de dépendances;COVERED;
+2. Linguistic Analysis;Constituency Parsing;Groupes syntaxiques;Aucun treebank de constituency;–;Arbres syntagmatiques;NOT COVERED;Lacune: aucun corpus disponible
+3. Text Representation;One-Hot Encoding;Représentation de base;Tout texte;ar/fr/en;Texte;DATASET NOT REQUIRED;Pas de dataset spécifique
+3. Text Representation;Bag of Words;Classification de documents;Arabic News, Multilingual;ar/fr/en;Texte;COVERED;
+3. Text Representation;Unigram;Modèles de langue;Tous les corpus texte;ar/fr/en;Texte;COVERED;
+3. Text Representation;Bigram;Modèles de langue;Tous les corpus texte;ar/fr/en;Texte;COVERED;
+3. Text Representation;Trigram;Modèles de langue;Tous les corpus texte;ar/fr/en;Texte;COVERED;
+3. Text Representation;N-Grams;TF-IDF de n-grams;Tous les corpus texte;ar/fr/en;Texte;COVERED;
+3. Text Representation;TF-IDF;Classifieur de base;Arabic News, Multilingual;ar/fr/en;Texte;COVERED;
+3. Text Representation;Word2Vec;Embeddings de mots;MIRACL positives, WikiMatrix, UD forms;ar/fr/en;Texte brut;COVERED;
+3. Text Representation;CBOW;Word2Vec;Mêmes corpus;ar/fr/en;Texte brut;COVERED;
+3. Text Representation;Skip-Gram;Word2Vec;Mêmes corpus;ar/fr/en;Texte brut;COVERED;
+3. Text Representation;Negative Sampling;Word2Vec;MIRACL (colonne negative);ar/fr/en;Triplets;COVERED;
+3. Text Representation;Hierarchical Softmax;Word2Vec;Tous les corpus texte;ar/fr/en;Texte brut;COVERED;
+3. Text Representation;GloVe;Embeddings de mots;Corpus texte brut;ar/fr/en;Texte brut;COVERED;Taille du corpus brut à évaluer
+3. Text Representation;FastText;Embeddings de mots;Corpus texte brut;ar/fr/en;Texte brut;COVERED;
+3. Text Representation;Cosine Similarity;Recherche sémantique;STS17 (scores);ar/fr/en;Paires + scores;COVERED;
+ML;Rule-based NLP;Extraction de champs administratifs;Aucun dataset requis;ar/fr/en;–;DATASET NOT REQUIRED;
+ML;Regex;Dates, montants, numéros;Aucun dataset requis;ar/fr/en;–;DATASET NOT REQUIRED;
+ML;N-Gram Language Models;Détection de langue, génération;Tous les corpus texte;ar/fr/en;Texte;COVERED;
+ML;Hidden Markov Models;POS tagging;UD POS gold;ar/fr/en;Séquences;COVERED;
+ML;Conditional Random Fields;NER, POS;OpenNER, UD;ar/fr/en;Séquences étiquetées;COVERED;
+ML;TF-IDF;Classification;Arabic News, Multilingual;ar/fr/en;Texte;COVERED;
+ML;Cosine Similarity;Retrieval;STS17, MIRACL;ar/fr/en;Paires/triplets;COVERED;
+ML;Classification Models;Classification de documents;Arabic News (4 classes), Multilingual (25+ champs);ar/fr;Texte + labels;COVERED;Pas de classes administratives (facture/contrat)
+ML;Sequence Labeling;POS/NER;UD, OpenNER;ar/fr/en;Séquences;COVERED;
+4. Deep Learning;CNN;Classification de texte;Arabic News, Multilingual;ar/fr/en;Texte + labels;COVERED;
+4. Deep Learning;RNN;Séquences NLP;UD, NER, translation;ar/fr/en;Séquences;COVERED;
+4. Deep Learning;LSTM;POS/NER/résumé;UD, OpenNER, XSum;ar/fr/en;Séquences;COVERED;
+4. Deep Learning;GRU;Variante LSTM;UD, OpenNER;ar/fr/en;Séquences;COVERED;
+4. Deep Learning;Seq2Seq;Traduction, résumé;MultiUN, XSum, XL-Sum;ar/fr/en;Paires texte→texte;COVERED;
+4. Deep Learning;Encoder-Decoder;Traduction, résumé;MultiUN, XSum, XL-Sum;ar/fr/en;Paires;COVERED;
+4. Deep Learning;Attention;Traduction, résumé;MultiUN, XSum, XL-Sum;ar/fr/en;Paires;COVERED;
+4. Deep Learning;Bi-LSTM;POS/NER;UD, OpenNER;ar/fr/en;Séquences;COVERED;
+4. Deep Learning;CRF;Couche de sortie séquence;UD, OpenNER;ar/fr/en;Séquences;COVERED;
+4. Deep Learning;Bi-LSTM-CRF;POS/NER;UD, OpenNER;ar/fr/en;Séquences;COVERED;
+4. Deep Learning;Transformers;Fine-tuning NLP;Tous les datasets supervisés;ar/fr/en;Texte;PARTIALLY COVERED;Poids pré-entraînés non fournis avec les datasets
+4. Deep Learning;CNN + LSTM;Classification/séquences;Arabic News, UD;ar/fr/en;Texte;COVERED;
+4. Transformers;BERT;Fine-tuning compréhension;UD, NER, classification;ar/fr/en;Texte;PARTIALLY COVERED;Nécessite un modèle pré-entraîné externe
+4. Transformers;GPT;Génération/résumé;XSum, XL-Sum, MultiUN;ar/fr/en;Paires;PARTIALLY COVERED;Ne pas pré-entraîner de zéro avec ces volumes
+4. Transformers;T5;Traduction/résumé;MultiUN, XSum, XL-Sum;ar/fr/en;Paires;PARTIALLY COVERED;Nécessite un modèle pré-entraîné
+4. Components;Embedding Layer;Toutes les architectures neuronales;Tous les corpus;ar/fr/en;Tokens;COVERED;
+4. Components;Convolution;CNN texte;Arabic News, Multilingual;ar/fr/en;Texte;COVERED;
+4. Components;Feature Maps;CNN texte;Arabic News, Multilingual;ar/fr/en;Texte;COVERED;
+4. Components;Max Pooling;CNN texte;Arabic News, Multilingual;ar/fr/en;Texte;COVERED;
+4. Components;Dropout;Régularisation;Tous;ar/fr/en;–;DATASET NOT REQUIRED;Hyperparamètre, pas de données
+4. Components;Dense Layers;Toutes les architectures;Tous;ar/fr/en;–;DATASET NOT REQUIRED;
+4. Components;Softmax;Classification multi-classes;Arabic News, Multilingual, POS;ar/fr/en;Labels;COVERED;
+4. Components;Sigmoid;Classification multi-label;Silent Witness (absent), Multilingual secondaires;ar/fr;Labels;PARTIALLY COVERED;Pas de dataset multi-label pur présent

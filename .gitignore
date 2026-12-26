@@ -1,0 +1,159 @@
+
+# ==================================================
+# PYTHON
+# ==================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyd
+*.egg-info/
+.eggs/
+build/
+dist/
+*.egg
+
+# ==================================================
+# VIRTUAL ENVIRONMENTS
+# ==================================================
+.venv*/
+venv/
+env/
+ENV/
+virtualenv/
+
+# ==================================================
+# SECRETS & ENVIRONMENT VARIABLES
+# ==================================================
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.pem
+*.key
+
+# ==================================================
+# CACHE
+# ==================================================
+cache/
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.huggingface/
+.ipynb_checkpoints/
+
+# ==================================================
+# DATASETS & LOCAL STORAGE
+# ==================================================
+/DATASETS/
+/storage/
+/cours nlp/
+/model resultats/
+
+# ==================================================
+# AI / ML MODEL WEIGHTS
+# ==================================================
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.gguf
+*.h5
+*.pkl
+*.pickle
+*.joblib
+*.npy
+*.npz
+*.tflite
+*.model
+*.vec
+
+# ==================================================
+# DATABASES & VECTOR STORES
+# ==================================================
+*.db
+*.sqlite
+*.sqlite3
+*.faiss
+*.index
+chroma_db/
+vector_store/
+
+# ==================================================
+# LOGS & GENERATED OUTPUTS
+# ==================================================
+logs/
+*.log
+*_output.txt
+/FINAL_ANSWER.txt
+/func_def.txt
+/migration_complete.txt
+
+# ==================================================
+# BACKUPS & TEMPORARY FILES
+# ==================================================
+backups*/
+backup/
+*.bak
+*.backup
+*.tmp
+*.temp
+*.old
+*.swp
+.gitignore.txt
+
+# ==================================================
+# TEMPORARY ROOT-LEVEL DEVELOPMENT SCRIPTS
+# ==================================================
+/check_*.py
+/fix_*.py
+/debug_*.py
+/inspect_*.py
+/analyze_*.py
+/verify_*.py
+/validate_*.py
+/update_*.py
+/add_*.py
+/find_*.py
+/test*.py
+/diagnose.py
+/quick_test.py
+/comprehensive_test.py
+/modify_streamlit.py
+/extract_func.py
+/list_cells.py
+/list_models.py
+/search_phases.py
+/tab_audit.py
+
+# ==================================================
+# GENERATED REPORTS
+# ==================================================
+/FINAL_*.md
+/PHASE*.md
+/FIX_*.md
+/DATASET_*.md
+/MODEL_*.md
+/STREAMLIT_*_REPORT.md
+/AUDIT_REPORT.md
+/NOTEBOOK_REPAIR_CONFIRMATION.md
+/VERDICT_FAIL.md
+
+# ==================================================
+# TEST COVERAGE
+# ==================================================
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# ==================================================
+# IDE & OPERATING SYSTEM
+# ==================================================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
