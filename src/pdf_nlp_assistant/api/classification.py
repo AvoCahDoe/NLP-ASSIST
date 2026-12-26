@@ -1,7 +1,7 @@
 """Phase 06.4 classification endpoints."""
 from typing import Any, Literal
 from fastapi import APIRouter, Request
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict
 
 router = APIRouter(prefix="/api/classification", tags=["classification"])
 

@@ -9,7 +9,6 @@ DO NOT retrain these models. Load only the existing checkpoints.
 
 from __future__ import annotations
 
-import sys
 from pathlib import Path
 from typing import Any, Dict, List, Literal, Optional, Tuple
 
@@ -119,17 +118,6 @@ def get_embedding(
     weight_matrix = state_dict[weight_key]  # shape: (vocab_size, embed_dim)
     embedding = weight_matrix[idx].detach().cpu().numpy().tolist()
     return embedding
-
-
-def get_embeddings_batch(
-    words: List[str],
-    model: Literal["cbow", "skipgram"] = "cbow",
-) -> Dict[str, Optional[List[float]]]:
-    """Return embeddings for a list of words (unknown words map to ``None``)."""
-    result: Dict[str, Optional[List[float]]] = {}
-    for w in words:
-        result[w] = get_embedding(w, model=model)
-    return result
 
 
 def cosine_similarity(

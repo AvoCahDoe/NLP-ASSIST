@@ -13,47 +13,18 @@ Endpoints:
 
 from __future__ import annotations
 
-from typing import Any, Dict, List
+from typing import Any, Dict, Literal
 
 from fastapi import APIRouter, HTTPException, Request
-from pydantic import BaseModel, ConfigDict, Field
 
 from pdf_nlp_assistant.services.word2vec_service import (
     get_embedding,
-    get_embeddings_batch,
     cosine_similarity,
     nearest_neighbors,
     compare_models,
 )
 
 router = APIRouter(prefix="/api/word2vec", tags=["word2vec"])
-
-
-# ---- Pydantic models --------------------------------------------------------
-
-class Word2VecEmbeddingRequest(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-    word: str
-    model: Literal["cbow", "skipgram"] = "cbow"
-
-
-class Word2VecSimilarityRequest(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-    word_a: str
-    word_b: str
-    model: Literal["cbow", "skipgram"] = "cbow"
-
-
-class Word2VecNeighborsRequest(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-    word: str
-    k: int = 5
-    model: Literal["cbow", "skipgram"] = "cbow"
-
-
-class Word2VecCompareRequest(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-    models: Literal["cbow", "skipgram"] | None = None
 
 
 # ---- Endpoints --------------------------------------------------------------
@@ -155,8 +126,7 @@ def word2vec_nearest_neighbors(
     if k < 1 or k > 50:
         raise HTTPException(400, detail="k doit être entre 1 et 50")
     neighbors = nearest_neighbors(word, model=model, k=k)
-    if not neighbors and word not in [n[0] for _ in [iter(neighbors)] for _ in range(1)]:
-        # Check if word is in vocabulary by trying to get embedding
+    if not neighbors:
         raise HTTPException(404, detail=f"Mot '{word}' non trouvé dans le vocabulaire")
     return {
         "word": word,

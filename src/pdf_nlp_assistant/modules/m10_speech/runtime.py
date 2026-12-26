@@ -1,6 +1,8 @@
 """Lazy, CPU-only ASR and TTS loaders backed by registry/gate/resources."""
 from __future__ import annotations
 
+from typing import Any
+
 import gc
 import importlib.util
 from io import BytesIO
@@ -307,7 +309,7 @@ class LocalSpeechRuntime:
         if self.loaded_id and self.loaded_id != model_id:
             self.unload()
         try:
-            import torch
+            import torch  # noqa: F401 - fail early if missing
             from transformers import SpeechT5ForTextToSpeech, SpeechT5HifiGan, SpeechT5Processor
             model_path = self.weights_dir / self.SPEECHT5_MODEL_DIR
             vocoder_path = self.weights_dir / self.SPEECHT5_VOCODER_DIR
@@ -511,7 +513,7 @@ class LocalSpeechRuntime:
         self._start_load(model_id, status)
         if self.model is None:
             try:
-                import torch
+                import torch  # noqa: F401 - fail early if missing
                 from transformers import AutoTokenizer, VitsModel
                 base = self._model_directory(model_id)
                 self.processor = AutoTokenizer.from_pretrained(

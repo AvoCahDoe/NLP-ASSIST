@@ -9,7 +9,6 @@ import pytest
 
 from pdf_nlp_assistant.core.settings import AppSettings, load_settings
 from pdf_nlp_assistant.orchestration.task_graph import TaskGraph
-from pdf_nlp_assistant.registry.license_gate import LicenseGate
 from pdf_nlp_assistant.registry.model_registry import ModelRegistry
 from pdf_nlp_assistant.runtime.resources import HardwareSnapshot, ResourceManager
 
@@ -32,11 +31,6 @@ def registry(settings: AppSettings) -> ModelRegistry:
 @pytest.fixture(scope="session")
 def graph(settings: AppSettings) -> TaskGraph:
     return TaskGraph.from_yaml(settings.tasks_file())
-
-
-@pytest.fixture
-def academic_gate() -> LicenseGate:
-    return LicenseGate("ACADEMIC")
 
 
 @pytest.fixture

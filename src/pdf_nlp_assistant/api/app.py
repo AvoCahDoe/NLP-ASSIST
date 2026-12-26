@@ -5,7 +5,6 @@ from __future__ import annotations
 import time
 import uuid
 from datetime import datetime, timezone
-from pathlib import Path
 from typing import Any, Literal
 
 from fastapi import FastAPI, Query, Request
@@ -26,7 +25,6 @@ from pdf_nlp_assistant.api.linguistic import router
 from pdf_nlp_assistant.api.word2vec import router as word2vec_router
 from pdf_nlp_assistant.api.sentiment import router as sentiment_router
 
-from pdf_nlp_assistant.contracts.module_result import ModuleStatus
 from pdf_nlp_assistant.contracts.module_result import ModuleResult
 from pdf_nlp_assistant.core.errors import PdfNlpError
 from pdf_nlp_assistant.core.logging_config import configure_logging, get_logger
@@ -188,15 +186,6 @@ def build_state(
     )
     linguistic = LinguisticPipeline(settings, resources=resources)
     classification = ClassificationService(settings.project_root, settings.linguistic.max_text_chars)
-    dense_record = next(
-        (record for record in registry.by_task("EMBEDDINGS") if record.architecture == "MiniLM"),
-        None,
-    )
-    dense_model_path = (
-        settings.resolve_path(settings.models.weights_dir) / "embeddings" / dense_record.id
-        if dense_record is not None
-        else None
-    )
     embeddings = EmbeddingService(
         settings.storage_dir("cache") / "embeddings",
         resources=resources,
@@ -557,13 +546,11 @@ def create_app(
     application.include_router(router)
     application.include_router(classification_router)
     application.include_router(embeddings_router)
-    from pdf_nlp_assistant.api.linguistic import router as linguistic
     application.include_router(summarization_router)
     application.include_router(translation_router)
     application.include_router(speech_router)
     application.include_router(word2vec_router)
     application.include_router(sentiment_router)
-    application.include_router(linguistic)
     application.add_middleware(
         CORSMiddleware,
         allow_origins=settings.api.cors_origins,

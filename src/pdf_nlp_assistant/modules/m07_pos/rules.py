@@ -6,7 +6,6 @@ labelled ``heuristic_rules_v1`` and never presented as UD gold annotation.
 
 from __future__ import annotations
 
-import re
 import unicodedata
 
 FRENCH_DETERMINERS = {
@@ -48,7 +47,6 @@ ENGLISH_ADVERBS = {"not", "very", "too", "also", "just", "only", "now", "then",
                    "here", "there", "when", "where", "why", "how", "often",
                    "always", "never", "already", "still", "again"}
 
-ARABIC_DETERMINERS = {"ال"}
 ARABIC_PREPOSITIONS = {"في", "من", "على", "إلى", "الى", "عن", "مع", "بين", "حتى",
                         "منذ", "خلال", "بعد", "قبل", "عند", "حول", "ضد", "لدى"}
 ARABIC_PRONOUNS = {"هو", "هي", "هم", "هن", "أنا", "انا", "نحن", "أنت", "انت",

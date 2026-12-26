@@ -31,7 +31,6 @@ from typing import Any, Iterable
 from pydantic import BaseModel, ConfigDict, Field
 
 from pdf_nlp_assistant.core.errors import (
-    ConfigurationError,
     DocumentNotFoundError,
     PDFExtractionError,
 )
@@ -545,7 +544,3 @@ def _clean_metadata(value: Any, *, limit: int = 500) -> str | None:
     return text[:limit]
 
 
-def build_document_store(settings: AppSettings) -> DocumentStore:
-    if settings is None:  # pragma: no cover - defensive
-        raise ConfigurationError("settings est obligatoire pour le stockage")
-    return DocumentStore(settings)

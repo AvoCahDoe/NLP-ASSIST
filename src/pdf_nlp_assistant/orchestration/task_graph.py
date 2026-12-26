@@ -61,9 +61,6 @@ class ExecutionPlan(BaseModel):
                 return task
         raise TaskDependencyError(f"Tache absente du plan: {name}")
 
-    def dependencies_of(self, name: str) -> list[str]:
-        return list(self.task(name).dependencies)
-
     def to_public_dict(self) -> dict[str, object]:
         return self.model_dump(mode="json")
 

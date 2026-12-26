@@ -11,7 +11,6 @@ from typing import Any
 from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel, ConfigDict, Field
 
-from pdf_nlp_assistant.modules.m07_embeddings.service import EmbeddingService
 
 router = APIRouter(prefix="/api/embeddings", tags=["embeddings"])
 

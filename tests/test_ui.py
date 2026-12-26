@@ -5,6 +5,7 @@ from __future__ import annotations
 import shutil
 from pathlib import Path
 
+import streamlit as st
 import yaml
 
 from pdf_nlp_assistant.core.settings import load_settings
@@ -134,6 +135,7 @@ def test_streamlit_pymupdf_layout_end_to_end_in_isolated_storage(
     store.close()
 
     monkeypatch.setenv("PDFNLP_PROJECT_ROOT", str(isolated_root))
+    st.cache_resource.clear()
     ui._local_services.clear()
     ui._local_context.clear()
     try:
@@ -182,6 +184,7 @@ def test_streamlit_tts_generic_router_end_to_end_in_isolated_storage(
     app_config["models"]["weights_dir"] = str(project_root / "storage" / "models")
     app_config_path.write_text(yaml.safe_dump(app_config, allow_unicode=True), encoding="utf-8")
     monkeypatch.setenv("PDFNLP_PROJECT_ROOT", str(isolated_root))
+    st.cache_resource.clear()
     ui._local_services.clear()
     ui._local_context.clear()
     try:
@@ -231,6 +234,7 @@ def test_streamlit_tesseract_ocr_end_to_end_in_isolated_storage(
     app_config_path.write_text(yaml.safe_dump(app_config, allow_unicode=True), encoding="utf-8")
 
     monkeypatch.setenv("PDFNLP_PROJECT_ROOT", str(isolated_root))
+    st.cache_resource.clear()
     ui._local_services.clear()
     ui._local_context.clear()
     settings = load_settings(root=isolated_root)

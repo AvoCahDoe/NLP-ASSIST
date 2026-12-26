@@ -12,7 +12,7 @@ import shutil
 import subprocess
 from pathlib import Path
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict
 
 
 class NativeDependency(BaseModel):
@@ -81,8 +81,8 @@ def _scan_path_for(names: tuple[str, ...]) -> str | None:
 
 def detect_tesseract(*, executable: str | None = None) -> NativeDependency:
     configured_executable = executable
-    executable = executable or shutil.which("tesseract")
-    if not executable or (configured_executable and not Path(executable).is_file()):
+    executable = (shutil.which(executable) if executable else None) or shutil.which("tesseract")
+    if not executable:
         return NativeDependency(
             name="tesseract",
             kind="binary",

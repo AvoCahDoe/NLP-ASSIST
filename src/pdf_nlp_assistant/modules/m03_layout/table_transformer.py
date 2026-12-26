@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import gc
 import importlib.util
-from pathlib import Path
 from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field

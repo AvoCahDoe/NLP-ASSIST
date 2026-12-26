@@ -17,7 +17,6 @@ TF-IDF sparse vectors and reports the dense model as unavailable.
 from __future__ import annotations
 
 import importlib.util
-import os
 import gc
 from pathlib import Path
 from typing import Any
@@ -29,8 +28,6 @@ from sklearn.metrics.pairwise import cosine_similarity
 
 from pdf_nlp_assistant.runtime.local_weights import (
     cached_transformer_directory,
-    has_tokenizer_assets,
-    has_transformer_weights,
 )
 
 # ---- Sentence-Transformers (dense) ----
@@ -121,25 +118,6 @@ def _unload_module_dense_model() -> None:
     if _dense_model is not None:
         _dense_model = None
         gc.collect()
-
-
-def get_dense_model_info() -> dict[str, Any]:
-    """Return info about the dense model availability and configuration."""
-    cached_path = cached_transformer_directory(_DENSE_MODEL_NAME)
-    available = (
-        _SENTENCE_TRANSFORMERS_IMPORTED
-        and cached_path is not None
-        and has_transformer_weights(cached_path)
-        and has_tokenizer_assets(cached_path)
-    )
-    return {
-        "model_id": _DENSE_MODEL_NAME,
-        "dimensions": _DENSE_DIMENSIONS,
-        "languages": ["ar", "fr", "en"],
-        "normalized": True,
-        "available": available,
-        "load_error": _dense_load_error,
-    }
 
 
 def _encode_texts(texts: list[str]) -> np.ndarray | None:
@@ -971,44 +949,6 @@ class EmbeddingService:
 
 # ---- Module-level convenience functions (for API / DAG) ----
 
-def embed_texts(
-    texts: list[str],
-    *,
-    method: str = "auto",
-) -> dict[str, Any]:
-    """Convenience wrapper :py:func:`embed <embed>` for API / DAG usage."""
-    return embed(texts, method=method)
-
-
-def sim_texts(
-    left: str,
-    right: str,
-    *,
-    method: str = "auto",
-) -> dict[str, Any]:
-    """Convenience wrapper :py:func:`similarity <similarity>` for API / DAG usage."""
-    return similarity(left, right, method=method)
-
-
-def get_service_info() -> dict[str, Any]:
-    """Return service status useful for API / Streamlit endpoints."""
-    svc = _get_global_service()
-    return {
-        "tfidf_indexed": svc is not None and svc.artifact.exists(),
-        "dense_available": svc.dense_available if svc else False,
-        "dense_model_info": svc.dense_model_info() if svc else {},
-        "index_documents": len(svc.documents) if svc else 0,
-    }
-
-
 # Keep a module‑level reference so that the API layer can import the service
 # without circular imports.  Initialise it lazily when the module is first
 # imported; callers should use the class directly.
-_EmbeddingService_global: EmbeddingService | None = None
-
-
-def _get_global_service() -> EmbeddingService:
-    global _EmbeddingService_global
-    if _EmbeddingService_global is None:
-        _EmbeddingService_global = EmbeddingService()
-    return _EmbeddingService_global

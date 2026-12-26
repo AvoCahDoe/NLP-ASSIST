@@ -12,7 +12,6 @@ No FastAPI, Uvicorn, or internal HTTP API server is required.
 
 from __future__ import annotations
 
-from pathlib import Path
 from typing import Any
 
 import numpy as np

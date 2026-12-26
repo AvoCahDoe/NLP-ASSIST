@@ -13,12 +13,11 @@ payload reports the implementation grouping.
 from __future__ import annotations
 
 import hashlib
-from pathlib import Path
 from typing import Any, Callable
 
 from pdf_nlp_assistant.contracts.module_result import ModuleResult
 from pdf_nlp_assistant.core.errors import TextTooLongError
-from pdf_nlp_assistant.core.settings import AppSettings, LinguisticSettings
+from pdf_nlp_assistant.core.settings import AppSettings
 from pdf_nlp_assistant.modules.m04_preprocessing import PreprocessOptions, TextPreprocessor
 from pdf_nlp_assistant.modules.m05_language import LanguageDetector
 from pdf_nlp_assistant.modules.m06_ner import NerPipeline

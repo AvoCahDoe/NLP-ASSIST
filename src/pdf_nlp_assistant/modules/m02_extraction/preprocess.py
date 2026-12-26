@@ -16,7 +16,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from PIL import Image, ImageFilter, ImageOps, ImageStat
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict
 
 
 class PreprocessOptions(BaseModel):

@@ -6,7 +6,6 @@ import json
 import platform
 import sys
 from importlib.metadata import PackageNotFoundError, version
-from pathlib import Path
 
 import psutil
 
@@ -80,7 +79,7 @@ def main() -> int:
         "test_pdfs": assets.to_public_dict(),
     }
 
-    output = repo / "ANALYSIS" / "IMPLEMENTATION" / "PHASE_06_1" / "environment_report.json"
+    output = repo / "logs" / "environment_report.json"
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
     print(json.dumps(report, indent=2, ensure_ascii=False))

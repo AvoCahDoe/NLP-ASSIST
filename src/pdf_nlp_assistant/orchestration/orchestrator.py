@@ -65,11 +65,6 @@ class Orchestrator:
         self.graph = graph
         self.executors: dict[str, TaskExecutor] = dict(executors or {})
 
-    def register_executor(self, task_name: str, executor: TaskExecutor) -> None:
-        if not self.graph.has(task_name):
-            raise PdfNlpError(f"Tache inconnue: {task_name}")
-        self.executors[task_name] = executor
-
     def plan(self, requested: list[str]) -> ExecutionPlan:
         return self.graph.plan(requested)
 

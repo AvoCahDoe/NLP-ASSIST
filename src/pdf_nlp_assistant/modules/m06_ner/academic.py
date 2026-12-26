@@ -17,9 +17,6 @@ from __future__ import annotations
 
 from typing import Any
 
-DOC_PREFIX = "DEMO"
-
-
 def spacy_status() -> dict[str, Any]:
     try:
         import spacy

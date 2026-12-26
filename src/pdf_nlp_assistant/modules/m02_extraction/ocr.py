@@ -19,8 +19,6 @@ import threading
 import time
 import importlib.util
 import importlib.metadata
-from dataclasses import dataclass
-from pathlib import Path
 from typing import Any, Callable, Iterable, Protocol
 
 import pdfplumber
@@ -443,16 +441,19 @@ def normalize_languages(languages: Iterable[str] | None) -> list[str]:
 def detect_tesseract(
     *, executable: str | None = None, tessdata_dir: str | None = None
 ) -> TesseractStatus:
-    """Detect the real Tesseract executable, version, tessdata and languages."""
+    """Detect the real Tesseract executable, version, tessdata and languages.
 
-    path = executable if executable is not None else shutil.which("tesseract")
+    A configured executable that does not exist falls back to ``PATH``.
+    """
+
+    path = (shutil.which(executable) if executable else None) or shutil.which("tesseract")
     if not path:
         return TesseractStatus(
             available=False,
             languages=[],
             missing_supported=list(SUPPORTED_LANGUAGES),
             message=(
-                "Tesseract introuvable dans PATH. L'OCR est indisponible; "
+                "Tesseract introuvable (chemin configure et PATH). L'OCR est indisponible; "
                 "aucun texte ne sera invente."
             ),
             install_hint=WINDOWS_INSTALL_HINT,
@@ -465,8 +466,14 @@ def detect_tesseract(
         )
         output = (completed.stdout or completed.stderr or "").strip()
         version = output.splitlines()[0].strip() if output else None
-    except (OSError, subprocess.SubprocessError):  # pragma: no cover - platform defence
-        version = None
+    except (OSError, subprocess.SubprocessError):
+        return TesseractStatus(
+            available=False,
+            languages=[],
+            missing_supported=list(SUPPORTED_LANGUAGES),
+            message=f"Tesseract ne demarre pas: {path}. L'OCR est indisponible.",
+            install_hint=WINDOWS_INSTALL_HINT,
+        )
 
     languages: list[str] = []
     lang_command = [path]

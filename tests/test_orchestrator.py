@@ -5,7 +5,7 @@ from __future__ import annotations
 import pytest
 
 from pdf_nlp_assistant.contracts.module_result import ModuleResult, ModuleStatus
-from pdf_nlp_assistant.core.errors import ModuleExecutionError, TaskDependencyError
+from pdf_nlp_assistant.core.errors import TaskDependencyError
 from pdf_nlp_assistant.orchestration.orchestrator import (
     Orchestrator,
     make_failure_executor,

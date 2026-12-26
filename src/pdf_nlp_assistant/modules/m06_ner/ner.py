@@ -8,7 +8,6 @@ rule/regex/gazetteer engine (and optionally a locally trained HMM).
 from __future__ import annotations
 
 import importlib.util
-import re
 import torch
 from functools import lru_cache
 from pathlib import Path
@@ -78,27 +77,6 @@ def _model_available_hf(model_id: str) -> bool:
         and has_transformer_weights(directory)
         and has_tokenizer_assets(directory)
     )
-
-
-def _word_offsets(text: str) -> list[tuple[int, int]]:
-    """Return (start, end) character positions for each word in text.
-    A word is a maximal sequence of non-whitespace characters.
-    """
-    words: list[tuple[int, int]] = []
-    i = 0
-    n = len(text)
-    while i < n:
-        # skip whitespace
-        while i < n and text[i] in " \t\n\r\f\v":
-            i += 1
-        if i >= n:
-            break
-        start = i
-        while i < n and text[i] not in " \t\n\r\f\v":
-            i += 1
-        end = i
-        words.append((start, end))
-    return words
 
 
 class NerPipeline:
@@ -603,7 +581,6 @@ class NerPipeline:
         original = text or ""
         if not isinstance(original, str):
             original = str(original)
-        hmm_info: dict[str, Any] | None = None
         if engine not in SUPPORTED_ENGINES:
             raise ValueError(
                 f"Moteur NER inconnu: {engine!r}. Valeurs: {', '.join(SUPPORTED_ENGINES)}."

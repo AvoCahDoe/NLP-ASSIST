@@ -32,7 +32,7 @@ def _patch_benepar_transformers_compat() -> None:
 
 def benepar_status(weights_dir: str | Path | None = None) -> dict[str, Any]:
     try:
-        import benepar  # noqa: F401
+        import benepar  # noqa: F401 - availability check
 
         version = getattr(benepar, "__version__", None)
         installed = True
@@ -96,7 +96,6 @@ class ConstituencyParser:
         tree = None
         if status["installed"] and status["weights_present"] and language == "en":
             try:  # pragma: no cover - only with real local Benepar + weights
-                import benepar
                 import spacy
                 _patch_benepar_transformers_compat()
                 nlp = spacy.blank("en")

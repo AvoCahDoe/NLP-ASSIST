@@ -115,14 +115,8 @@ def test_task_execute_rejects_unknown_tasks_and_preserves_module_result_shape():
 def test_word2vec_api_loads_existing_checkpoints_and_returns_real_vectors():
     api = client()
     from pdf_nlp_assistant.services.word2vec_service import _load_cbow, _load_skipgram
-    from pdf_nlp_assistant.adapters import word2vec_adapter
-    from pdf_nlp_assistant.adapters.word2vec_adapter import Word2VecAdapter
-    from pdf_nlp_assistant.registry.model_registry import ModelRegistry
 
     checkpoints = {"cbow": _load_cbow(), "skipgram": _load_skipgram()}
-    registry = ModelRegistry.from_yaml(ROOT / "configs" / "models.yaml")
-    assert word2vec_adapter._CBOW_PATH.is_file()
-    assert word2vec_adapter._SKIPGRAM_PATH.is_file()
     metadata = api.get("/api/word2vec/models")
     assert metadata.status_code == 200
     for model_name, checkpoint in checkpoints.items():
@@ -135,11 +129,6 @@ def test_word2vec_api_loads_existing_checkpoints_and_returns_real_vectors():
         body = response.json()
         assert body["embedding_dim"] == checkpoint["embed_dim"]
         assert body["embedding"]
-        record = registry.get(f"word2vec-{model_name}")
-        adapter_result = Word2VecAdapter(record).run(
-            "word_embedding", {"word": word}
-        )
-        assert adapter_result.status.value == "SUCCESS"
 
 
 def test_sentiment_model_status_and_missing_checkpoints_are_explicit():

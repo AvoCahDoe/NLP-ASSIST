@@ -7,9 +7,9 @@ from typing import Callable
 from pdf_nlp_assistant.adapters.base import BaseAdapter, DummyAdapter
 from pdf_nlp_assistant.core.errors import ConfigurationError
 from pdf_nlp_assistant.core.logging_config import get_logger
-from pdf_nlp_assistant.registry.license_gate import LicenseDecision, LicenseGate
+from pdf_nlp_assistant.registry.license_gate import LicenseGate
 from pdf_nlp_assistant.registry.model_registry import ModelRecord, ModelRegistry
-from pdf_nlp_assistant.runtime.resources import ResourceDecision, ResourceManager
+from pdf_nlp_assistant.runtime.resources import ResourceManager
 
 logger = get_logger("model_manager")
 
@@ -41,9 +41,6 @@ class ModelManager:
     def is_loaded(self, model_id: str) -> bool:
         adapter = self._adapters.get(model_id)
         return bool(adapter and adapter.is_loaded)
-
-    def adapter_for(self, model_id: str) -> BaseAdapter | None:
-        return self._adapters.get(model_id)
 
     def preflight(self, model_id: str) -> dict[str, object]:
         record = self.registry.get(model_id)

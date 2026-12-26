@@ -11,10 +11,10 @@ Endpoints:
 
 from __future__ import annotations
 
-from typing import Any, Dict, List, Literal
+from typing import Any, Dict, Literal
 
 from fastapi import APIRouter, HTTPException, Request
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict
 
 from pdf_nlp_assistant.services.rnn_sentiment_service import (
     predict_sentiment,

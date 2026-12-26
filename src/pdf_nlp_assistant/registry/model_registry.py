@@ -81,9 +81,6 @@ class ModelRecord(BaseModel):
         devices = {device.upper() for device in self.device}
         return bool(devices) and devices == {"CUDA"}
 
-    def supports_cpu(self) -> bool:
-        return "CPU" in {device.upper() for device in self.device}
-
     def to_public_dict(self) -> dict[str, Any]:
         data = self.model_dump(mode="json")
         data["effective_license_status"] = (

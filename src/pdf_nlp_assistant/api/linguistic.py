@@ -20,7 +20,6 @@ from pdf_nlp_assistant.processing.linguistic_pipeline import (
 )
 
 Language = Literal["ar", "fr", "en", "auto", "mixed"]
-SyntacticLanguage = Literal["ar", "fr", "en", "auto"]
 NerEngine = Literal["auto", "rules", "hmm", "production"]
 PosEngine = Literal["auto", "stanza", "hmm", "rules"]
 ParsingEngine = Literal["auto", "stanza", "academic_heuristic"]

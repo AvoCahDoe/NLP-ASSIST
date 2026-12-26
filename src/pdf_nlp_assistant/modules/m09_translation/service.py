@@ -11,8 +11,6 @@ from pdf_nlp_assistant.runtime.seq2seq import LocalSeq2SeqRuntime
 
 # M2M100's tokenizer uses ISO language codes and maps them to its special tokens.
 LANGUAGE_CODES = {"ar": "ar", "fr": "fr", "en": "en"}
-M2M100_CODE_NAMES = {"ar": "Arabic", "fr": "French", "en": "English"}
-
 PAGE_MARKER = re.compile(r"(?m)^---\s*Page\s+(\d+)\s*---\s*$")
 
 

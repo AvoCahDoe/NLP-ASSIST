@@ -12,12 +12,11 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any, Callable, Iterable
 
-from pdf_nlp_assistant.contracts.module_result import ModuleResult, ModuleStatus
+from pdf_nlp_assistant.contracts.module_result import ModuleResult
 from pdf_nlp_assistant.core.errors import (
     DocumentNotFoundError,
     OCRLanguageMissingError,
     OCRUnavailableError,
-    PdfNlpError,
 )
 from pdf_nlp_assistant.core.logging_config import get_logger
 from pdf_nlp_assistant.core.settings import AppSettings

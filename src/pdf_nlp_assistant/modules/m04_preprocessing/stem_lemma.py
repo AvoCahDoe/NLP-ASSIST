@@ -293,7 +293,6 @@ def _wordnet_pos(upos: str | None) -> str:
 @lru_cache(maxsize=4096)
 def _wordnet_lemma(word: str, pos: str) -> str | None:
     try:
-        from nltk.corpus import wordnet
         from nltk.stem import WordNetLemmatizer
 
         lemmatizer = WordNetLemmatizer()

@@ -17,9 +17,8 @@ The tokenizer uses the original Keras IMDB word index (top 10000 words).
 from __future__ import annotations
 
 import importlib.util
-import sys
 from pathlib import Path
-from typing import Any, Dict, List, Literal, Optional, Tuple
+from typing import Any, Dict, List, Literal
 
 import numpy as np
 

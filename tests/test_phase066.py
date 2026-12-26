@@ -8,8 +8,7 @@ from fastapi.testclient import TestClient
 
 from pdf_nlp_assistant.api.app import create_app
 from pdf_nlp_assistant.core.settings import AppSettings, SpeechSettings
-from pdf_nlp_assistant.modules.m10_speech.audio_store import AudioStore
-from pdf_nlp_assistant.modules.m10_speech.service import SpeechService, character_error_rate, normalize_arabic_for_evaluation, word_error_rate
+from pdf_nlp_assistant.modules.m10_speech.service import character_error_rate, normalize_arabic_for_evaluation, word_error_rate
 
 
 ROOT = Path(__file__).resolve().parents[1]

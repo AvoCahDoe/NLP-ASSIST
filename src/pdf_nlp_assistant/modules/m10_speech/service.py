@@ -5,13 +5,11 @@ import importlib.util
 import re
 import shutil
 import unicodedata
-from pathlib import Path
 from typing import Any
 
 from pdf_nlp_assistant.core.errors import ResourceUnavailableError
 from pdf_nlp_assistant.modules.m10_speech.audio_store import AudioStore, SpeechInputError
 from pdf_nlp_assistant.modules.m10_speech.runtime import LocalSpeechRuntime
-from pdf_nlp_assistant.runtime.local_weights import has_transformer_weights
 
 
 SUPPORTED_LANGUAGES = {"ar", "fr", "en"}
@@ -131,14 +129,6 @@ class SpeechService:
         finally:
             self.runtime.unload()
         return {"audio_id": metadata["audio_id"], "download_url": f"/api/speech/audio/{metadata['audio_id']}/download", "model_id": concrete_model_id, "requested_model_id": model_id, "language": language, "voice": voice, "format": metadata["format"], "sample_rate_hz": metadata["sample_rate_hz"], "channels": metadata["channels"], "duration_seconds": metadata["duration_seconds"], "method": "neural_tts", "real_inference": True}
-
-    def _candidate_info(self, model_id: str, note: str, *, active_adapter: bool = False) -> dict:
-        record = self.registry.get(model_id)
-        decision = self.gate.evaluate(record)
-        path = Path(self.settings.models.weights_dir) / model_id
-        if not path.is_absolute():
-            path = (self.settings.project_root / path).resolve()
-        return {"model_id": model_id, "available": False, "weights_present": has_transformer_weights(path), "license": decision.to_public_dict(), "reason": note, "adapter_implemented": active_adapter}
 
     def model_info(self) -> dict[str, Any]:
         asr = self.runtime.asr_availability()

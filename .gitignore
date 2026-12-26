@@ -15,6 +15,7 @@ dist/
 # ==================================================
 # VIRTUAL ENVIRONMENTS
 # ==================================================
+.venv/
 .venv*/
 venv/
 env/
@@ -157,3 +158,10 @@ coverage.xml
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# Supports du prof : ne pas publier
+/Cours_prof/
+
+# Next.js
+/web/node_modules/
+/web/.next/

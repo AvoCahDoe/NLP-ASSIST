@@ -111,3 +111,10 @@ watchdog==7.1.1
 weasel==1.1.0
 websockets==17.4
 wrapt==2.5.2
+kernels==0.19.3
+safetensors==0.8.0
+sentence-transformers==6.3.0
+sentencepiece==0.2.3
+tokenizers==0.23.3
+tomlkit==0.15.3
+transformers==5.27.1
