@@ -36,7 +36,7 @@ export default function Home() {
         <h1>Un document, <mark>trois chapitres</mark> de cours.</h1>
         {STATIC ? (
           <>
-            <p>Les modèles entraînés pour le cours, leurs courbes et matrices de confusion, et la formule de chaque notion. L’import de documents fonctionne dans la <a href={REPO}>version à installer</a>.</p>
+            <p>Les modèles entraînés pour le cours, leurs courbes et matrices de confusion, et le principe de chaque notion. L’import de documents fonctionne dans la <a href={REPO}>version à installer</a>.</p>
             <Link href="/resultats" className="button primary">Voir les résultats</Link>
           </>
         ) : (

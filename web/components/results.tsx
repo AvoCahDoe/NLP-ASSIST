@@ -258,7 +258,7 @@ function Overview({ r }: { r: Status["results"] }) {
     <>
       <p className="lead">Tous ces modèles ont été entraînés par nous. Le modèle gardé est celui de la meilleure époque en validation. Le test sert une seule fois, à la fin.</p>
       <Table head={["Cas d’usage", "Modèle", "Données", "Mesure", "Train", "Test"]} rows={rows} />
-      <Method id="metrics" title="Formules des mesures" />
+      <Method id="metrics" title="Comment lire les mesures" />
       <Note>Chaque cas d’usage a sa page dans la liste : données et modifications, réglages, courbes, matrices de confusion.</Note>
     </>
   );

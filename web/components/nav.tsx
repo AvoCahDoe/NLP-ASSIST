@@ -26,7 +26,7 @@ export function Nav() {
     </header>
     {STATIC && (
       <p className="online">
-        Version en ligne : résultats, courbes et formules. Les outils interactifs demandent le serveur Python du projet, à lancer
+        Version en ligne : résultats, courbes et explications. Les outils interactifs demandent le serveur Python du projet, à lancer
         sur un ordinateur : <a href={REPO}>code et installation</a>.
       </p>
     )}

@@ -58,18 +58,18 @@ export function TfIdf() {
       {data && view && (
         <>
           <div className="options">
-            <Select label="Calcul" value={mode} onChange={setMode} options={[["manual", "À la main, formule du cours"], ["sklearn", "TfidfVectorizer"]]} />
+            <Select label="Calcul" value={mode} onChange={setMode} options={[["manual", "À la main, comme dans le cours"], ["sklearn", "TfidfVectorizer"]]} />
             <Select label="Document" value={String(row)} onChange={setDoc} options={short(docs).map((d, i) => [String(i), d] as const)} />
           </div>
           <h3>Mots les plus importants de ce document</h3>
           <Bars rows={best ?? []} format={score} />
           <h3>Les trois calculs de TF pour ce document</h3>
           <Table head={["Terme", "Brute", "Normalisée", "Logarithmique"]} rows={data.tf[row].map((t) => [t.word, t.raw, score(t.normalized), score(t.log)])} />
-          <Note>Normalisée : nombre divisé par le total de mots du document. Logarithmique : 1 + log₁₀(nombre), pour réduire l’effet des mots très répétés.</Note>
+          <Note>Brute : le nombre d’apparitions. Normalisée : la part du mot dans le document. Logarithmique : une version qui réduit l’effet des mots très répétés.</Note>
           <h3>Matrice complète</h3>
           <Matrix corner="Document" columns={view.vocab} rows={mode === "manual" ? [...short(docs), "IDF"] : short(docs)}
             data={mode === "manual" ? [...view.matrix, data.idf] : view.matrix} digits={3} />
-          <Note>À la main : TF normalisée × log₁₀(N / nₜ). TfidfVectorizer utilise le logarithme népérien, lisse l’IDF puis normalise les vecteurs : ses valeurs sont donc différentes.</Note>
+          <Note>TfidfVectorizer suit une variante du calcul du cours : ses valeurs sont donc différentes.</Note>
         </>
       )}
     </>
@@ -78,7 +78,7 @@ export function TfIdf() {
 
 type Step = {
   words: string[]; inputs: number[]; targets: number[]; w: number[][]; w_out: number[][]; one_hot: number[][]; embeddings: number[][];
-  hidden: number[]; scores: number[]; exp: number[]; z: number; probs: number[]; loss: number;
+  hidden: number[]; scores: number[]; probs: number[]; loss: number;
 };
 const list = (v: number[], digits = 3) => `[${v.map((x) => x.toLocaleString("fr-FR", { maximumFractionDigits: digits })).join(" ; ")}]`;
 
@@ -103,19 +103,18 @@ export function Word2VecStep() {
       {data && (
         <>
           <div className="pair">
-            <div><h3>W, entrée → couche cachée</h3><Matrix columns={["1", "2"]} rows={data.words} data={data.w} digits={1} /></div>
-            <div><h3>W′, couche cachée → sortie</h3><Matrix columns={data.words} rows={["1", "2"]} data={data.w_out} digits={1} /></div>
+            <div><h3>Vecteurs des mots en entrée</h3><Matrix columns={["1", "2"]} rows={data.words} data={data.w} digits={1} /></div>
+            <div><h3>Poids de sortie</h3><Matrix columns={data.words} rows={["1", "2"]} data={data.w_out} digits={1} /></div>
           </div>
           <ol className="steps">
-            <li><b>Entrée</b><p>{data.inputs.map((i, k) => `${data.words[i]} = ${list(data.one_hot[k])}`).join("   ")}</p></li>
-            <li><b>Vecteurs</b><p>{data.inputs.map((i, k) => `h(${data.words[i]}) = ${list(data.embeddings[k])}`).join("   ")}</p></li>
-            <li><b>Couche cachée</b><p>h = {list(data.hidden)}{ran === "cbow" && data.inputs.length > 1 ? ", la moyenne des vecteurs du contexte" : ""}</p></li>
-            <li><b>Scores</b><p>u = h × W′ = {list(data.scores)}</p></li>
-            <li><b>Exponentielles</b><p>{list(data.exp)}, somme Z = {score(data.z)}</p></li>
+            <li><b>Entrée</b><p>{data.inputs.map((i, k) => `${data.words[i]} : ${list(data.one_hot[k])}`).join("  |  ")}</p></li>
+            <li><b>Vecteurs</b><p>{data.inputs.map((i, k) => `${data.words[i]} : ${list(data.embeddings[k])}`).join("  |  ")}</p></li>
+            <li><b>Couche cachée</b><p>{list(data.hidden)}{ran === "cbow" && data.inputs.length > 1 ? ", la moyenne des vecteurs du contexte" : ""}</p></li>
+            <li><b>Scores</b><p>{data.words.map((w, i) => `${w} : ${score(data.scores[i])}`).join("  |  ")}</p></li>
           </ol>
-          <h3>Probabilités après la softmax</h3>
+          <h3>Probabilités</h3>
           <Bars max={1} format={score} rows={data.words.map((w, i) => ({ label: w, value: data.probs[i], hint: data.targets.includes(i) ? "à prédire" : undefined }))} />
-          <Note>À prédire : {names(data.targets)}. Perte (entropie croisée) : {score(data.loss)}. Les probabilités sont presque égales, car le modèle n’a encore rien appris. L’entraînement corrige W et W′ pour réduire la perte.</Note>
+          <Note>À prédire : {names(data.targets)}. Erreur (perte) : {score(data.loss)}. Les probabilités sont presque égales, car le modèle n’a encore rien appris. L’entraînement corrige les poids pour réduire cette erreur.</Note>
         </>
       )}
     </>
@@ -138,12 +137,12 @@ export function Cooccurrence() {
       <Failure text={error} />
       {data && (
         <>
-          <h3>Matrice X des co-occurrences</h3>
+          <h3>Matrice des co-occurrences</h3>
           <Matrix corner="Mot cible" columns={data.vocab} rows={data.vocab} data={data.matrix} />
-          <h3>Probabilités P(j | i)</h3>
-          <div className="options"><Select label="Mot cible i" value={String(row)} onChange={setWord} options={data.vocab.map((w, i) => [String(i), w] as const)} /></div>
+          <h3>Probabilités des voisins</h3>
+          <div className="options"><Select label="Mot cible" value={String(row)} onChange={setWord} options={data.vocab.map((w, i) => [String(i), w] as const)} /></div>
           <Bars max={1} format={score} rows={data.vocab.map((w, j) => ({ label: w, value: data.probabilities[row][j] })).filter((r) => r.value > 0)} />
-          <Note>P(j | i) = Xᵢⱼ / Xᵢ. Pour « {data.vocab[row]} », Xᵢ = {data.matrix[row].reduce((a, b) => a + b, 0)}. GloVe apprend ensuite des vecteurs dont le produit approche log Xᵢⱼ. Dans l’onglet « Word2Vec, GloVe, FastText », l’entraînement pondère aussi chaque paire par sa distance.</Note>
+          <Note>« {data.vocab[row]} » a {data.matrix[row].reduce((a, b) => a + b, 0)} voisins comptés en tout. GloVe apprend ensuite des vecteurs à partir de ces comptages. Dans l’onglet « Word2Vec, GloVe, FastText », l’entraînement pondère aussi chaque paire par sa distance.</Note>
         </>
       )}
     </>
@@ -190,7 +189,7 @@ export function Embeddings() {
   return (
     <>
       <Lead>Entraînez un petit modèle sur votre corpus. Chaque mot devient un vecteur dense appris à partir de ses voisins.</Lead>
-      <Method id={algo} title={`Formule et méthode : ${ALGOS.find(([k]) => k === algo)?.[1]}`} />
+      <Method id={algo} title={`Principe : ${ALGOS.find(([k]) => k === algo)?.[1]}`} />
       <TextForm value={text} onChange={setText} busy={busy} action="Entraîner" label="Corpus, une phrase par ligne" rows={6}
         onRun={() => { const d = split(text); setDocs(d); run("embeddings", { docs: d, algo, dim, window, epochs, word }); }}>
         <Select label="Algorithme" value={algo} onChange={setAlgo} options={ALGOS} />
