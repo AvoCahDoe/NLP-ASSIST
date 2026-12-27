@@ -35,6 +35,7 @@ button:hover:not(:disabled) { border-color: var(--pen); }
 button:disabled { opacity: 0.55; cursor: not-allowed; }
 .primary { background: var(--pen); border-color: var(--pen); color: #fff; font-weight: 600; justify-self: start; }
 .primary:hover:not(:disabled) { background: var(--pen-dark); }
+a.button { border-radius: 4px; padding: 0.6rem 0.9rem; text-decoration: none; }
 .link { border: 0; background: none; padding: 0.2rem 0; min-height: 1.6rem; color: var(--pen); text-decoration: underline; text-underline-offset: 3px; text-align: start; }
 input:not([type="checkbox"], [type="range"], [type="file"]), select, textarea {
   width: 100%; background: var(--paper); border: 1px solid #8791a3; border-radius: 4px; padding: 0.55rem 0.7rem;
@@ -48,6 +49,7 @@ input[type="range"], input[type="checkbox"] { accent-color: var(--pen); }
 .top nav a { padding: 1rem 0.75rem 0.85rem; text-decoration: none; white-space: nowrap; color: var(--soft); border-bottom: 3px solid transparent; }
 .top nav a:hover { color: var(--ink); }
 .top nav a[aria-current] { color: var(--ink); font-weight: 600; border-color: var(--marker); }
+.online { padding: 0.6rem clamp(1rem, 3vw, 2.5rem); background: #fff7cc; border-bottom: 1px solid var(--line); font-size: 0.94rem; }
 .doc-chip { max-width: 14rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--soft); font-size: 0.9rem; }
 
 main { max-width: 76rem; margin: 0 auto; padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 3vw, 2.5rem) 4rem; }

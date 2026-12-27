@@ -19,6 +19,12 @@ py -3.12 -m venv .venv
 
 La dernière commande télécharge les données et les modèles de langue. Avec une carte NVIDIA, installer la version CUDA de PyTorch avant l'entraînement : voir https://pytorch.org.
 
+Pour utiliser l'application sans refaire l'entraînement, remplacer la dernière commande par celle-ci. Elle télécharge les modèles déjà entraînés (273 Mo) et les modèles de langue, sans les jeux de données :
+
+```powershell
+.\.venv\Scripts\python.exe scripts\setup_course.py --modeles
+```
+
 ## Entraîner les modèles
 
 ```powershell

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { type DragEvent, useRef, useState } from "react";
 import { Failure } from "@/components/ui";
-import { useCall } from "@/lib/api";
+import { REPO, STATIC, useCall } from "@/lib/api";
 import { isArabic, setDocument, useDocument } from "@/lib/document";
 
 type Extracted = {
@@ -34,6 +34,13 @@ export default function Home() {
     <main className="home">
       <section className="hero">
         <h1>Un document, <mark>trois chapitres</mark> de cours.</h1>
+        {STATIC ? (
+          <>
+            <p>Les modèles entraînés pour le cours, leurs courbes et matrices de confusion, et la formule de chaque notion. L’import de documents fonctionne dans la <a href={REPO}>version à installer</a>.</p>
+            <Link href="/resultats" className="button primary">Voir les résultats</Link>
+          </>
+        ) : (
+        <>
         <p>Importez un PDF en français, en anglais ou en arabe, puis appliquez-lui chaque notion vue en classe.</p>
         <div className={over ? "drop over" : "drop"} onDragOver={(e) => { e.preventDefault(); setOver(true); }}
           onDragLeave={() => setOver(false)} onDrop={drop}>
@@ -58,9 +65,11 @@ export default function Home() {
             Utiliser ce texte
           </button>
         </details>
+        </>
+        )}
       </section>
 
-      <section className="sheet" aria-label="Document courant">
+      {!STATIC && <section className="sheet" aria-label="Document courant">
         {doc ? (
           <>
             <div className="sheet-head">
@@ -76,7 +85,7 @@ export default function Home() {
         ) : (
           <p className="sheet-empty">Le texte de votre document s’affichera ici. Sans document, chaque notion propose l’exemple du cours.</p>
         )}
-      </section>
+      </section>}
 
       <nav className="chapters" aria-label="Chapitres">
         {CHAPTERS.map(([href, title, text]) => (

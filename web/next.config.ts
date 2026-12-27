@@ -15,4 +15,7 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+// Site en ligne : des fichiers simples, sans serveur (voir build-static.mjs).
+const staticConfig: NextConfig = { output: "export", trailingSlash: true };
+
+export default process.env.NEXT_PUBLIC_STATIC ? staticConfig : nextConfig;

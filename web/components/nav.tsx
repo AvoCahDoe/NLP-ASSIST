@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { REPO, STATIC } from "@/lib/api";
 import { useDocument } from "@/lib/document";
 
 const PAGES = [
@@ -10,9 +11,10 @@ const PAGES = [
 ] as const;
 
 export function Nav() {
-  const path = usePathname();
+  const path = usePathname().replace(/(.)\/$/, "$1");
   const doc = useDocument();
   return (
+    <>
     <header className="top">
       <Link href="/" className="brand">Atelier <mark>TLN</mark></Link>
       <nav aria-label="Pages">
@@ -20,7 +22,14 @@ export function Nav() {
           <Link key={href} href={href} aria-current={path === href ? "page" : undefined}>{label}</Link>
         ))}
       </nav>
-      <span className="doc-chip" title={doc?.name}>{doc ? doc.name : "Aucun document"}</span>
+      {!STATIC && <span className="doc-chip" title={doc?.name}>{doc ? doc.name : "Aucun document"}</span>}
     </header>
+    {STATIC && (
+      <p className="online">
+        Version en ligne : résultats, courbes et formules. Les outils interactifs demandent le serveur Python du projet, à lancer
+        sur un ordinateur : <a href={REPO}>code et installation</a>.
+      </p>
+    )}
+    </>
   );
 }

@@ -2,6 +2,10 @@
 
 import { useCallback, useState } from "react";
 
+/** Site en ligne, sans serveur Python : seuls les résultats enregistrés sont disponibles. */
+export const STATIC = process.env.NEXT_PUBLIC_STATIC === "1";
+export const REPO = "https://github.com/AvoCahDoe/NLP-ASSIST/tree/AvoCahDoe/analyze-project-overview";
+
 function message(status: number, body: unknown): string {
   const detail = (body as { detail?: unknown; error?: { code?: string } } | null)?.detail;
   if (typeof detail === "string") return detail;
@@ -10,10 +14,13 @@ function message(status: number, body: unknown): string {
 }
 
 export async function call<T>(path: string, body?: unknown): Promise<T> {
+  if (STATIC && path !== "status") {
+    throw new Error("Ce calcul demande le serveur Python : il fonctionne dans la version installée sur un ordinateur, pas sur ce site.");
+  }
   const form = body instanceof FormData;
   let response: Response;
   try {
-    response = await fetch(`/api/course/${path}`, {
+    response = await fetch(STATIC ? "/resultats.json" : `/api/course/${path}`, {
       method: body === undefined ? "GET" : "POST",
       headers: body === undefined || form ? undefined : { "Content-Type": "application/json" },
       body: body === undefined ? undefined : form ? body : JSON.stringify(body),

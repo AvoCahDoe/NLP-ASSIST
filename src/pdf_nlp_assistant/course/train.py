@@ -695,6 +695,7 @@ def train_vectors() -> None:
         tables[name] = (words, wv[words])
         if name == "fasttext" and not QUICK:
             MODELS.mkdir(parents=True, exist_ok=True)
+            wv.lifecycle_events = None  # sinon gensim y écrit le chemin du dossier
             wv.save(str(MODELS / "fasttext.kv"))
     start = time.time()
     *tables["glove"], glove_loss = glove_gpu(sentences, 10_000, 100, 5)

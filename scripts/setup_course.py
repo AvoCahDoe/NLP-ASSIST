@@ -2,11 +2,13 @@
 
     python scripts/setup_course.py
 
-Un fichier déjà présent n'est pas téléchargé à nouveau.
+Un fichier déjà présent n'est pas téléchargé à nouveau. Avec ``--modeles``, le script ne prend pas
+les jeux de données mais ajoute les modèles entraînés du projet : assez pour utiliser l'application.
 """
 
 from __future__ import annotations
 
+import hashlib
 import importlib.util
 import json
 import shutil
@@ -44,6 +46,38 @@ TWEETS = (
 )
 
 
+# modèles entraînés du projet, publiés avec le code
+WEIGHTS = ROOT / "storage" / "models" / "course"
+WEIGHTS_URL = "https://github.com/AvoCahDoe/NLP-ASSIST/releases/download/modeles-v1"
+WEIGHTS_SHA256 = {
+    "fasttext.kv": "42d3a9725b095a41b308e5fb441af25a79ca0453db8a3a37d21c41f82343134f",
+    "generation.pt": "fd1218bf571834271c302f96eef31ad846f5a35abc643879d7a6843841c587b2",
+    "ner.pt": "9f91d369154c30555718b37c1fe7a03e572796252b49ead235dbf1d8e5d242a8",
+    "sentiment_en.pt": "6eeb2d7d2f755f6eb762dbf16665e1239b847d7f6f17935a61926f6085284c14",
+    "sentiment_fr.pt": "526ff28fa77147c78d1236f1c0a42ac23f11015a2042285c35cb3db0c4abbc91",
+    "seq2seq.pt": "229a093d127dc35a8646fae54f3ddca7a4aedb5aba1b816178f87166e0abb9f7",
+    "spam.joblib": "e4cbe89a9268364adf213bda2626a7d797fb5b60d9f8efaa8989edb0d412e816",
+    "vectors.pt": "d2133bc420b02cbcd1b41fea27a9c48d689c4624153c6df5d32640f4318492f2",
+}
+
+
+def download_weights(name: str) -> str:
+    target = WEIGHTS / name
+    if target.is_file():  # ne remplace jamais un modèle entraîné sur place
+        return f"présent     {name}"
+    WEIGHTS.mkdir(parents=True, exist_ok=True)
+    partial = target.with_name(name + ".part")
+    with urllib.request.urlopen(f"{WEIGHTS_URL}/{name}", timeout=60) as source, partial.open("wb") as out:
+        shutil.copyfileobj(source, out)
+    with partial.open("rb") as file:
+        found = hashlib.file_digest(file, "sha256").hexdigest()
+    if found != WEIGHTS_SHA256[name]:
+        partial.unlink()
+        raise OSError("le fichier reçu n'est pas celui attendu")
+    partial.replace(target)
+    return f"téléchargé  {name}"
+
+
 def download(name: str, url: str) -> str:
     target = DATA / name
     if target.is_file():
@@ -69,20 +103,25 @@ def download_tweets() -> str:
 
 
 def main() -> int:
+    only_models = "--modeles" in sys.argv[1:]
     failed = []
     with ThreadPoolExecutor(4) as pool:
-        jobs = {name: pool.submit(download, name, url) for name, url in FILES.items()}
+        if only_models:
+            jobs = {name: pool.submit(download_weights, name) for name in WEIGHTS_SHA256}
+        else:
+            jobs = {name: pool.submit(download, name, url) for name, url in FILES.items()}
         for name, job in jobs.items():
             try:
                 print(job.result())
             except OSError as exc:
                 failed.append(name)
                 print(f"ÉCHEC       {name} : {exc}")
-    try:
-        print(download_tweets())
-    except OSError as exc:
-        failed.append("tweets")
-        print(f"ÉCHEC       TP1/tweets_support.json : {exc}")
+    if not only_models:
+        try:
+            print(download_tweets())
+        except OSError as exc:
+            failed.append("tweets")
+            print(f"ÉCHEC       TP1/tweets_support.json : {exc}")
 
     import nltk
 
