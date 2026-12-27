@@ -139,9 +139,7 @@ def test_sentiment_model_status_and_missing_checkpoints_are_explicit():
     assert set(statuses) == {"lstm", "gru", "simplernn"}
     for model_name, status in statuses.items():
         assert status["model_id"] == f"{model_name}-imdb"
-        assert status["available"] == (
-            status["weights_present"] and status["tensorflow_installed"]
-        )
+        assert status["available"] == status["weights_present"]
 
     if not statuses["lstm"]["available"]:
         response = api.post(

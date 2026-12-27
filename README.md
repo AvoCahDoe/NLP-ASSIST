@@ -1,52 +1,79 @@
-# PDF NLP Assistant
+# Atelier TLN
 
-PDF processing and NLP for Arabic, French and English: FastAPI backend and a
-French Streamlit UI. Covers PDF extraction, OCR, layout, preprocessing,
-language detection, NER, POS tagging, parsing, classification, search,
-summarisation, translation, speech, Word2Vec and sentiment analysis.
+Application de traitement du langage naturel en français, en anglais et en arabe. On importe un PDF, puis on applique au texte chaque notion des chapitres 2, 3 et 4 du cours.
 
-## Setup (Windows PowerShell, Python 3.12)
+- **Interface :** Next.js, dans `web/`
+- **API :** FastAPI, dans `src/pdf_nlp_assistant/`
+- **Modèles :** entraînés dans ce projet avec PyTorch, scikit-learn et gensim
+
+## Installation (Windows)
+
+Il faut Python 3.12 et Node.js 20.9 ou plus récent.
 
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.lock
 .\.venv\Scripts\python.exe -m pip install -e ".[dev]"
+.\.venv\Scripts\python.exe scripts\setup_course.py
 ```
 
-Optional extras: `speech`, `sentiment` (TensorFlow), `table-transformer`.
+La dernière commande télécharge les données et les modèles de langue. Avec une carte NVIDIA, installer la version CUDA de PyTorch avant l'entraînement : voir https://pytorch.org.
 
-## Run
+## Entraîner les modèles
 
-- UI only: `START_PDF_NLP_ASSISTANT.bat` (http://localhost:8501)
-- API: `.\.venv\Scripts\python.exe run_api.py` (http://127.0.0.1:8000)
-- Tests: `.\.venv\Scripts\python.exe -m pytest -q`
-- Hardware and dependency report: `.\.venv\Scripts\python.exe scripts\environment_report.py`
-
-## Assets that are not in Git
-
-Features that need a missing asset report themselves as unavailable.
-
-| Path | Contents |
-|---|---|
-| `DATASETS/` | NER, parsing and classification datasets |
-| `model resultats/` | Word2Vec and IMDB sentiment checkpoints |
-| `storage/models/` | Local model weights (nothing is downloaded automatically) |
-
-OCR needs Tesseract 5 with the `ara`, `fra` and `eng` language packs, either on
-`PATH` or at `pdf.tesseract_executable` in `configs/app.yaml`.
-
-Word2Vec and sentiment checkpoints are loaded as Python pickles, so only use
-files you trust.
-
-## Layout
-
-```
-configs/    application settings, model registry, task graph
-src/        application code
-tests/      tests and PDF fixtures
-docs/       architecture and configuration guides
-analysis/   dataset, architecture and model selection reports
+```powershell
+.\.venv\Scripts\python.exe -m pdf_nlp_assistant.course.train spam sentiment-en sentiment-fr ner generation seq2seq vectors
 ```
 
-`configs/models.yaml` records each model's licence; `licenses.mode` in
-`configs/app.yaml` controls what may load.
+On peut donner une seule tâche. Avec une RTX 4070 portable, l'ensemble demande environ deux heures. Ajouter `--quick` fait un essai rapide sans rien enregistrer.
+
+Pour refaire ensuite `docs/RESULTATS.md` et ses figures (courbes, matrices de confusion) :
+
+```powershell
+.\.venv\Scripts\python.exe scripts\make_results.py
+```
+
+Sans entraînement, l'application démarre quand même. Les notions qui ont besoin d'un modèle absent affichent la commande à lancer.
+
+## Lancer
+
+Double-cliquer sur `START_ATELIER.bat`, ou ouvrir deux terminaux :
+
+```powershell
+.\.venv\Scripts\python.exe run_api.py
+```
+
+```powershell
+cd web
+npm ci
+npm run build
+npm start
+```
+
+Le site est sur http://localhost:3100 et l'API sur http://127.0.0.1:8000.
+
+## Tests
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+Un test qui a besoin d'un fichier ou d'une bibliothèque absente est ignoré, avec la raison affichée.
+
+## Structure
+
+```
+web/                                 interface Next.js
+src/pdf_nlp_assistant/course/        notions du cours : prep (ch. 2), vectors (ch. 3), nets, train et infer (ch. 4)
+src/pdf_nlp_assistant/api/course.py  routes utilisées par l'interface
+src/pdf_nlp_assistant/modules/       modules de la première version (OCR, parole, etc.)
+ACADEMIC_EXPERIMENTS/TP1/            notebook du TP n°1
+docs/RAPPORT.md                      notions couvertes, bugs corrigés, scores, limites
+docs/DATASETS.md                     description des données
+docs/resultats/                      scores mesurés, au format JSON
+tests/                               tests automatiques
+```
+
+`DATASETS/`, `storage/` et `Cours_prof/` ne sont pas dans Git.
+
+La première version avait une interface Streamlit, toujours disponible avec `START_PDF_NLP_ASSISTANT.bat`. Ses fonctions hors du cours demandent des modèles qui ne sont pas fournis.

@@ -69,15 +69,6 @@ def _canonical_transformer_label(label: str) -> str:
         "LOCATION": "LOCATION",
     }.get(entity_type, entity_type)
 
-def _model_available_hf(model_id: str) -> bool:
-    """Check if a model is cached locally in the Hugging Face Hub cache without loading weights."""
-    directory = cached_transformer_directory(model_id)
-    return bool(
-        directory
-        and has_transformer_weights(directory)
-        and has_tokenizer_assets(directory)
-    )
-
 
 class NerPipeline:
     """Production-aware NER facade with honest availability reporting."""
@@ -195,12 +186,6 @@ class NerPipeline:
                 record.import_name is None
                 and _library_available("transformers")
                 and _library_available("torch")
-                and (
-                    _model_available_hf(
-                        NER_CHECKPOINT_REPOSITORIES.get(record.id, record.id)
-                    )
-                    or (weights and tokenizer)
-                )
             )
             if not decision.allowed:
                 status = "blocked_by_license"

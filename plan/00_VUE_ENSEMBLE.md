@@ -1,5 +1,7 @@
 # Plan — vue d'ensemble
 
+> **Changements depuis ce plan :** l'interface est en Next.js (`web/`) et non en Streamlit, et les modèles sont entraînés avec PyTorch et non Keras. L'état réel du projet est dans `docs/RAPPORT.md`.
+
 ## Principe
 
 Consigne du prof : faire ce qui est vu en cours, avec éventuellement un petit plus, et rester simple.

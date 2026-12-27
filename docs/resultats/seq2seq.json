@@ -1,0 +1,277 @@
+{
+  "dataset": "Tatoeba en → fr (phrases de 10 mots au plus)",
+  "train_pairs": 143974,
+  "validation": 2076,
+  "test": 2076,
+  "test_bleu": 42.25,
+  "val_bleu": [
+    15.14,
+    23.35,
+    28.57,
+    32.0,
+    34.53,
+    35.73,
+    37.13,
+    38.46,
+    38.79,
+    40.37,
+    40.08,
+    41.03,
+    41.67,
+    40.54,
+    41.88
+  ],
+  "seed": 42,
+  "test_by_length": [
+    {
+      "words": "2 à 4",
+      "sentences": 206,
+      "bleu": 48.64
+    },
+    {
+      "words": "5 à 6",
+      "sentences": 772,
+      "bleu": 48.64
+    },
+    {
+      "words": "7 à 8",
+      "sentences": 733,
+      "bleu": 42.34
+    },
+    {
+      "words": "9 à 10",
+      "sentences": 365,
+      "bleu": 32.6
+    }
+  ],
+  "preparation": [
+    [
+      "Paires brutes",
+      "167 130 paires anglais-français"
+    ],
+    [
+      "Phrases courtes seulement",
+      "2 à 10 mots en anglais et 14 au plus en français : 150 220 paires gardées, soit 103 829 phrases anglaises différentes"
+    ],
+    [
+      "Découpage",
+      "par phrase anglaise, pour qu'une phrase et ses autres traductions restent ensemble : 143 974 paires de train, 2 076 phrases de validation, 2 076 de test"
+    ],
+    [
+      "Nettoyage",
+      "tout en minuscules, apostrophes unifiées, ponctuation séparée des mots"
+    ],
+    [
+      "Vocabulaire",
+      "8 847 mots anglais et 14 350 mots français, appris sur le train"
+    ],
+    [
+      "Marques",
+      "<s> au début et </s> à la fin de chaque phrase française"
+    ]
+  ],
+  "settings": [
+    [
+      "Architecture",
+      "encodeur LSTM (512) → vecteur de contexte → décodeur LSTM (512), sans attention"
+    ],
+    [
+      "Perte",
+      "entropie croisée, padding ignoré"
+    ],
+    [
+      "Optimiseur",
+      "Adam, 0,001"
+    ],
+    [
+      "Lot",
+      "128 paires"
+    ],
+    [
+      "Embedding",
+      "256 dimensions"
+    ],
+    [
+      "Dropout",
+      "0,3"
+    ],
+    [
+      "Arrêt",
+      "après 2 époques sans progrès du BLEU en validation, 15 au plus"
+    ]
+  ],
+  "models": {
+    "seq2seq": {
+      "seconds": 605,
+      "parameters": 16453902,
+      "best_epoch": 15,
+      "curve": [
+        {
+          "epoch": 1,
+          "train_loss": 2.1408,
+          "val_loss": 2.2827,
+          "train_bleu": 16.32,
+          "val_bleu": 15.14
+        },
+        {
+          "epoch": 2,
+          "train_loss": 1.5053,
+          "val_loss": 1.8008,
+          "train_bleu": 26.07,
+          "val_bleu": 23.35
+        },
+        {
+          "epoch": 3,
+          "train_loss": 1.162,
+          "val_loss": 1.5645,
+          "train_bleu": 34.53,
+          "val_bleu": 28.57
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.9621,
+          "val_loss": 1.4412,
+          "train_bleu": 39.59,
+          "val_bleu": 32.0
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.8283,
+          "val_loss": 1.3699,
+          "train_bleu": 43.87,
+          "val_bleu": 34.53
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.7361,
+          "val_loss": 1.3151,
+          "train_bleu": 47.24,
+          "val_bleu": 35.73
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.6611,
+          "val_loss": 1.2775,
+          "train_bleu": 50.8,
+          "val_bleu": 37.13
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.6066,
+          "val_loss": 1.2583,
+          "train_bleu": 53.37,
+          "val_bleu": 38.46
+        },
+        {
+          "epoch": 9,
+          "train_loss": 0.5601,
+          "val_loss": 1.2487,
+          "train_bleu": 56.07,
+          "val_bleu": 38.79
+        },
+        {
+          "epoch": 10,
+          "train_loss": 0.5265,
+          "val_loss": 1.2345,
+          "train_bleu": 58.35,
+          "val_bleu": 40.37
+        },
+        {
+          "epoch": 11,
+          "train_loss": 0.4969,
+          "val_loss": 1.2229,
+          "train_bleu": 59.48,
+          "val_bleu": 40.08
+        },
+        {
+          "epoch": 12,
+          "train_loss": 0.4713,
+          "val_loss": 1.2241,
+          "train_bleu": 60.42,
+          "val_bleu": 41.03
+        },
+        {
+          "epoch": 13,
+          "train_loss": 0.45,
+          "val_loss": 1.2222,
+          "train_bleu": 62.57,
+          "val_bleu": 41.67
+        },
+        {
+          "epoch": 14,
+          "train_loss": 0.4333,
+          "val_loss": 1.2127,
+          "train_bleu": 63.08,
+          "val_bleu": 40.54
+        },
+        {
+          "epoch": 15,
+          "train_loss": 0.4139,
+          "val_loss": 1.2131,
+          "train_bleu": 63.91,
+          "val_bleu": 41.88
+        }
+      ],
+      "train": {
+        "bleu": 63.91,
+        "loss": 0.4139,
+        "word_accuracy": 0.8717,
+        "sentences": 2076
+      },
+      "val": {
+        "bleu": 41.88,
+        "loss": 1.2131,
+        "word_accuracy": 0.7398,
+        "sentences": 2076
+      },
+      "test": {
+        "bleu": 42.25,
+        "loss": 1.2325,
+        "word_accuracy": 0.7377,
+        "sentences": 2076
+      }
+    }
+  },
+  "examples": [
+    {
+      "en": "i didn't know tom played tennis .",
+      "model": "je ne savais pas que tom était au tennis .",
+      "reference": "je ne savais pas que tom jouait au tennis ."
+    },
+    {
+      "en": "the author dedicated the book to his sister .",
+      "model": "le livre a ouvert la porte à son fils .",
+      "reference": "l' auteur dédicaçait le livre à sa sœur ."
+    },
+    {
+      "en": "do you think it was tom who did that ?",
+      "model": "penses-tu que c' était tom que c' était ?",
+      "reference": "penses-tu que c' est tom qui a fait ça ?"
+    },
+    {
+      "en": "try not to eat too much .",
+      "model": "essayez de ne pas trop manger .",
+      "reference": "tâche de ne pas trop manger ."
+    },
+    {
+      "en": "is sugar a poison ?",
+      "model": "le sucre est-il un peu ?",
+      "reference": "le sucre est-il un poison ?"
+    },
+    {
+      "en": "the boys were injured .",
+      "model": "les garçons furent blessés .",
+      "reference": "les garçons ont été blessés ."
+    },
+    {
+      "en": "it's open to interpretation .",
+      "model": "il est ouvert de mettre la porte .",
+      "reference": "c' est ouvert à interprétation ."
+    },
+    {
+      "en": "he didn't show up at the party .",
+      "model": "il ne s' est pas montré à la fête .",
+      "reference": "il n' est pas venu à la fête ."
+    }
+  ]
+}

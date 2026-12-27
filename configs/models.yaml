@@ -901,13 +901,13 @@ models:
   license: Code du projet (aucun poids tiers)
   license_status: NOT_VERIFIED
   memory_est_mb: 200.0
-  notes: 'Entraine localement sur 22500 exemples train, 2500 validation et evalue sur 25000 test; test accuracy 56.11%; licence du dataset IMDB non verifiee, usage academique uniquement.'
+  notes: 'Entraine localement sur 22303 avis IMDB sans doublons, 2478 en validation, evalue sur 24801 avis de test; test accuracy 83.25%; licence du dataset IMDB non verifiee, usage academique uniquement.'
   params: null
   params_verified: false
-  provider: Projet (TensorFlow/Keras)
+  provider: Projet (PyTorch)
   role: ACADEMIC
-  size_mb: 200.0
-  source: model resultats/RNN_LSTM_GRU_IMDB_COMPARISON/lstm_imdb.keras
+  size_mb: 41.0
+  source: storage/models/course/sentiment_en.pt
   tasks:
   - SENTIMENT_LSTM
 - architecture: GRU IMDB Sentiment
@@ -925,13 +925,13 @@ models:
   license: Code du projet (aucun poids tiers)
   license_status: NOT_VERIFIED
   memory_est_mb: 200.0
-  notes: 'Entraine localement sur 22500 exemples train, 2500 validation et evalue sur 25000 test; test accuracy 50.61%; licence du dataset IMDB non verifiee, usage academique uniquement.'
+  notes: 'Entraine localement sur 22303 avis IMDB sans doublons, 2478 en validation, evalue sur 24801 avis de test; test accuracy 85.75%; licence du dataset IMDB non verifiee, usage academique uniquement.'
   params: null
   params_verified: false
-  provider: Projet (TensorFlow/Keras)
+  provider: Projet (PyTorch)
   role: ACADEMIC
-  size_mb: 200.0
-  source: model resultats/RNN_LSTM_GRU_IMDB_COMPARISON/gru_imdb.keras
+  size_mb: 41.0
+  source: storage/models/course/sentiment_en.pt
   tasks:
   - SENTIMENT_GRU
 - architecture: SimpleRNN IMDB Sentiment
@@ -949,13 +949,13 @@ models:
   license: Code du projet (aucun poids tiers)
   license_status: NOT_VERIFIED
   memory_est_mb: 200.0
-  notes: 'Entraine localement sur 22500 exemples train, 2500 validation et evalue sur 25000 test; test accuracy 50.07%; licence du dataset IMDB non verifiee, usage academique uniquement.'
+  notes: 'Entraine localement sur 22303 avis IMDB sans doublons, 2478 en validation, evalue sur 24801 avis de test; test accuracy 63.32%; licence du dataset IMDB non verifiee, usage academique uniquement.'
   params: null
   params_verified: false
-  provider: Projet (TensorFlow/Keras)
+  provider: Projet (PyTorch)
   role: ACADEMIC
-  size_mb: 200.0
-  source: model resultats/RNN_LSTM_GRU_IMDB_COMPARISON/simplernn_imdb.keras
+  size_mb: 41.0
+  source: storage/models/course/sentiment_en.pt
   tasks:
   - SENTIMENT_SIMPLERNN
 - architecture: VITS

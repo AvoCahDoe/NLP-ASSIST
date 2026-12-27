@@ -17,6 +17,7 @@ from pdf_nlp_assistant import __version__
 from pdf_nlp_assistant.adapters.dummy import build_default_executors
 from pdf_nlp_assistant.api.documents import router as documents_router
 from pdf_nlp_assistant.api.classification import router as classification_router
+from pdf_nlp_assistant.api.course import router as course_router
 from pdf_nlp_assistant.api.embeddings import router as embeddings_router
 from pdf_nlp_assistant.api.summarization import router as summarization_router
 from pdf_nlp_assistant.api.translation import router as translation_router
@@ -26,7 +27,7 @@ from pdf_nlp_assistant.api.word2vec import router as word2vec_router
 from pdf_nlp_assistant.api.sentiment import router as sentiment_router
 
 from pdf_nlp_assistant.contracts.module_result import ModuleResult
-from pdf_nlp_assistant.core.errors import PdfNlpError
+from pdf_nlp_assistant.core.errors import PdfNlpError, ResourceUnavailableError
 from pdf_nlp_assistant.core.logging_config import configure_logging, get_logger
 from pdf_nlp_assistant.core.settings import AppSettings, load_settings
 from pdf_nlp_assistant.core.test_assets import discover_test_pdfs
@@ -551,6 +552,7 @@ def create_app(
     application.include_router(speech_router)
     application.include_router(word2vec_router)
     application.include_router(sentiment_router)
+    application.include_router(course_router)
     application.add_middleware(
         CORSMiddleware,
         allow_origins=settings.api.cors_origins,
@@ -684,6 +686,8 @@ def create_app(
                 )
                 context["_speech_transcription"] = transcription
                 context["text"] = transcription.get("transcript", "")
+            except ResourceUnavailableError as exc:  # message déjà préfixé par son code
+                context["_speech_transcription_error"] = str(exc)
             except Exception as exc:  # isolated into the requested speech task result below
                 context["_speech_transcription_error"] = (
                     f"SPEECH_TO_TEXT_FAILED: {type(exc).__name__}: {exc}"

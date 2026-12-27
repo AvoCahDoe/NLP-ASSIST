@@ -1,0 +1,282 @@
+{
+  "dataset": "3 romans de Jules Verne (Gutenberg)",
+  "tokens": 338417,
+  "vocabulary": 11379,
+  "val_perplexity": [
+    184.4,
+    132.4,
+    113.4,
+    103.2,
+    96.8,
+    92.7,
+    90.0,
+    88.1,
+    86.5,
+    85.5,
+    84.7,
+    84.2,
+    83.7,
+    82.8,
+    82.5,
+    82.9,
+    82.7,
+    82.4,
+    82.2,
+    82.3,
+    82.2,
+    82.5,
+    82.5,
+    82.6
+  ],
+  "best_perplexity": 82.2,
+  "seed": 42,
+  "preparation": [
+    [
+      "Texte brut",
+      "3 romans, 338 417 mots et signes"
+    ],
+    [
+      "Nettoyage",
+      "en-têtes et licence du projet Gutenberg retirés, tout en minuscules, apostrophes unifiées"
+    ],
+    [
+      "Découpage",
+      "dans chaque roman, 90 % du début pour le train, puis 5 % de validation et 5 % de test : 304 575, 16 921, 16 921"
+    ],
+    [
+      "Vocabulaire",
+      "11 379 entrées (mots vus au moins 2 fois dans le train) ; 5,0 % des mots du test sont inconnus"
+    ],
+    [
+      "Séquences",
+      "le modèle lit 40 mots à la fois et prédit chaque mot suivant"
+    ]
+  ],
+  "settings": [
+    [
+      "Architecture",
+      "Embedding (256) → LSTM (256) → Dropout → Dense softmax"
+    ],
+    [
+      "Perte",
+      "entropie croisée"
+    ],
+    [
+      "Optimiseur",
+      "Adam, 0,002"
+    ],
+    [
+      "Lot",
+      "32 séquences"
+    ],
+    [
+      "Dropout",
+      "0,5"
+    ],
+    [
+      "Arrêt",
+      "après 3 époques sans progrès en validation, 30 au plus"
+    ]
+  ],
+  "models": {
+    "lstm_generation": {
+      "seconds": 148,
+      "parameters": 6363763,
+      "best_epoch": 21,
+      "curve": [
+        {
+          "epoch": 1,
+          "train_loss": 5.4272,
+          "val_loss": 5.2173,
+          "train_perplexity": 227.5,
+          "val_perplexity": 184.4
+        },
+        {
+          "epoch": 2,
+          "train_loss": 5.0375,
+          "val_loss": 4.8861,
+          "train_perplexity": 154.1,
+          "val_perplexity": 132.4
+        },
+        {
+          "epoch": 3,
+          "train_loss": 4.8131,
+          "val_loss": 4.7311,
+          "train_perplexity": 123.1,
+          "val_perplexity": 113.4
+        },
+        {
+          "epoch": 4,
+          "train_loss": 4.6502,
+          "val_loss": 4.637,
+          "train_perplexity": 104.6,
+          "val_perplexity": 103.2
+        },
+        {
+          "epoch": 5,
+          "train_loss": 4.5227,
+          "val_loss": 4.5732,
+          "train_perplexity": 92.1,
+          "val_perplexity": 96.8
+        },
+        {
+          "epoch": 6,
+          "train_loss": 4.4137,
+          "val_loss": 4.529,
+          "train_perplexity": 82.6,
+          "val_perplexity": 92.7
+        },
+        {
+          "epoch": 7,
+          "train_loss": 4.3225,
+          "val_loss": 4.4998,
+          "train_perplexity": 75.4,
+          "val_perplexity": 90.0
+        },
+        {
+          "epoch": 8,
+          "train_loss": 4.2401,
+          "val_loss": 4.4787,
+          "train_perplexity": 69.4,
+          "val_perplexity": 88.1
+        },
+        {
+          "epoch": 9,
+          "train_loss": 4.1707,
+          "val_loss": 4.4602,
+          "train_perplexity": 64.8,
+          "val_perplexity": 86.5
+        },
+        {
+          "epoch": 10,
+          "train_loss": 4.1062,
+          "val_loss": 4.4488,
+          "train_perplexity": 60.7,
+          "val_perplexity": 85.5
+        },
+        {
+          "epoch": 11,
+          "train_loss": 4.0446,
+          "val_loss": 4.4395,
+          "train_perplexity": 57.1,
+          "val_perplexity": 84.7
+        },
+        {
+          "epoch": 12,
+          "train_loss": 3.9918,
+          "val_loss": 4.4338,
+          "train_perplexity": 54.2,
+          "val_perplexity": 84.2
+        },
+        {
+          "epoch": 13,
+          "train_loss": 3.9387,
+          "val_loss": 4.4267,
+          "train_perplexity": 51.4,
+          "val_perplexity": 83.7
+        },
+        {
+          "epoch": 14,
+          "train_loss": 3.8906,
+          "val_loss": 4.4165,
+          "train_perplexity": 48.9,
+          "val_perplexity": 82.8
+        },
+        {
+          "epoch": 15,
+          "train_loss": 3.8456,
+          "val_loss": 4.4125,
+          "train_perplexity": 46.8,
+          "val_perplexity": 82.5
+        },
+        {
+          "epoch": 16,
+          "train_loss": 3.807,
+          "val_loss": 4.4173,
+          "train_perplexity": 45.0,
+          "val_perplexity": 82.9
+        },
+        {
+          "epoch": 17,
+          "train_loss": 3.7647,
+          "val_loss": 4.4158,
+          "train_perplexity": 43.1,
+          "val_perplexity": 82.7
+        },
+        {
+          "epoch": 18,
+          "train_loss": 3.7261,
+          "val_loss": 4.4119,
+          "train_perplexity": 41.5,
+          "val_perplexity": 82.4
+        },
+        {
+          "epoch": 19,
+          "train_loss": 3.6863,
+          "val_loss": 4.4095,
+          "train_perplexity": 39.9,
+          "val_perplexity": 82.2
+        },
+        {
+          "epoch": 20,
+          "train_loss": 3.6547,
+          "val_loss": 4.4101,
+          "train_perplexity": 38.7,
+          "val_perplexity": 82.3
+        },
+        {
+          "epoch": 21,
+          "train_loss": 3.6221,
+          "val_loss": 4.4092,
+          "train_perplexity": 37.4,
+          "val_perplexity": 82.2
+        },
+        {
+          "epoch": 22,
+          "train_loss": 3.5892,
+          "val_loss": 4.4127,
+          "train_perplexity": 36.2,
+          "val_perplexity": 82.5
+        },
+        {
+          "epoch": 23,
+          "train_loss": 3.5593,
+          "val_loss": 4.413,
+          "train_perplexity": 35.1,
+          "val_perplexity": 82.5
+        },
+        {
+          "epoch": 24,
+          "train_loss": 3.5281,
+          "val_loss": 4.4145,
+          "train_perplexity": 34.1,
+          "val_perplexity": 82.6
+        }
+      ],
+      "train": {
+        "loss": 3.5454,
+        "perplexity": 34.7,
+        "top1": 0.2401,
+        "top5": 0.5,
+        "words": 304575,
+        "unknown": 0.0323
+      },
+      "val": {
+        "loss": 4.4092,
+        "perplexity": 82.2,
+        "top1": 0.2026,
+        "top5": 0.4394,
+        "words": 16921,
+        "unknown": 0.0536
+      },
+      "test": {
+        "loss": 4.4054,
+        "perplexity": 81.9,
+        "top1": 0.1981,
+        "top5": 0.4336,
+        "words": 16921,
+        "unknown": 0.0498
+      }
+    }
+  }
+}

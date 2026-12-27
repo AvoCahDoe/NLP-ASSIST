@@ -1,0 +1,71 @@
+{
+  "sentiment_fr": {
+    "use": "Dire si un avis de film en français est positif ou négatif. L'application montre la réponse des modèles CNN, RNN simple, LSTM et GRU côte à côte (Deep Learning > Sentiment).",
+    "reading": [
+      "Le GRU est le meilleur : 94,9 % sur le test. Il a aussi le meilleur score en validation.",
+      "Aucun modèle ne surapprend beaucoup : l'écart entre le train et le test va de 0,4 à 1,7 point. Il y a six fois plus d'avis qu'en anglais.",
+      "Le RNN simple est encore le dernier, avec 90,5 %. Sa courbe est très irrégulière : l'exactitude de validation tombe de 89,7 % à 83,6 % en une seule époque.",
+      "Pour le LSTM, la perte de validation remonte après l'époque 3 : c'est le début du surapprentissage, et l'arrêt anticipé garde l'époque 3.",
+      "Les scores du test sont un peu plus hauts que ceux de la validation pour les quatre modèles (0,8 à 0,9 point). Le test est la partie officielle du corpus, alors que la validation est prise dans le train.",
+      "Deux entraînements identiques ne donnent pas toujours le même score sur carte graphique : le CNN a obtenu 93,9 % la première fois et 93,4 % la seconde. Une différence de moins d'un point entre deux modèles est donc à lire avec prudence."
+    ]
+  },
+  "sentiment_en": {
+    "use": "Dire si un avis de film en anglais est positif ou négatif. L'application montre la réponse des modèles CNN, RNN simple, LSTM et GRU côte à côte (Deep Learning > Sentiment).",
+    "reading": [
+      "Le CNN est le meilleur : 87,7 % sur le test. Il surapprend un peu, avec 4,4 points de plus sur le train.",
+      "Le RNN simple reste à 63,3 % sur le test et à 64,2 % sur le train. Ce n'est donc pas du surapprentissage : il n'arrive pas à apprendre ces longs textes. Un RNN simple oublie vite le début d'une longue suite, ce que le LSTM et le GRU corrigent avec leurs portes.",
+      "Les courbes du LSTM et du GRU montent et descendent d'une époque à l'autre. C'est pourquoi nous gardons la meilleure époque en validation, et non la dernière.",
+      "Le CNN se trompe plus souvent sur les avis négatifs (1 753 pris pour positifs) que sur les positifs (1 287 pris pour négatifs).",
+      "Le LSTM sans masque lit aussi les zéros ajoutés pour égaliser les longueurs : il perd 3,1 points sur le test. Il sert de comparaison et n'est pas utilisé dans l'application."
+    ]
+  },
+  "ner": {
+    "use": "Trouver les personnes, les organisations et les lieux dans un texte français, anglais ou arabe. L'application montre les étiquettes des deux modèles, et surligne les entités du Bi-LSTM-CRF (Deep Learning > Entités).",
+    "reading": [
+      "Le CRF fait passer le F1 du test de 74,7 % à 80,4 %, et il améliore les trois langues et les trois types.",
+      "Mot par mot, les deux modèles sont presque égaux : 90,4 % et 90,7 % d'étiquettes justes. Le gain du CRF vient donc de la cohérence des suites : 2 669 phrases du test ont une suite BIO impossible sans CRF, aucune avec.",
+      "Les deux modèles surapprennent : 7,5 points d'écart sans CRF, 6,6 points avec.",
+      "Les organisations sont les plus difficiles (72,8 % de F1 avec le CRF). La matrice montre que leur premier mot est pris pour un lieu dans 9,1 % des cas, et pour une personne dans 7,1 % des cas.",
+      "L'anglais est la langue la moins réussie (76,5 % avec le CRF), devant l'arabe (82,0 %) et le français (83,0 %).",
+      "Le F1 de validation montait encore à la dernière époque autorisée (12). Un entraînement plus long pourrait donc gagner encore un peu."
+    ]
+  },
+  "spam": {
+    "use": "Dire si un SMS en anglais est un spam. L'application utilise le SVM linéaire, choisi par validation croisée (Bonus).",
+    "reading": [
+      "Le SVM a le meilleur F1 moyen en K-Fold, et aussi le meilleur F1 sur le test : 94,5 %. Il manque 8 spams sur 128 et bloque 6 messages normaux sur 904.",
+      "Naive Bayes bloque seulement 2 messages normaux, mais il manque 16 spams, soit deux fois plus que le SVM.",
+      "Les trois modèles sont presque parfaits sur le train. Ils surapprennent, avec 5,5 à 7,3 points d'écart sur le F1.",
+      "Le F1 de validation augmente vite au début, puis presque plus après 2 000 messages pour le SVM.",
+      "Avec 12,4 % de spam, l'exactitude est trompeuse : toujours répondre « normal » donnerait déjà 87,6 %. Nous regardons donc le F1."
+    ]
+  },
+  "seq2seq": {
+    "use": "Traduire une phrase courte de l'anglais vers le français. L'application utilise l'encodeur-décodeur LSTM (Deep Learning > Traduction).",
+    "reading": [
+      "Le BLEU est de 63,9 sur le train et de 42,3 sur le test : le modèle surapprend nettement.",
+      "La perte de validation ne baisse presque plus après l'époque 11, alors que celle du train continue de baisser.",
+      "L'époque gardée est la dernière autorisée (15). Un entraînement plus long pourrait donc gagner encore un peu.",
+      "Le BLEU passe de 48,6 pour 2 à 6 mots à 32,6 pour 9 ou 10 mots. Sans attention, toute la phrase doit tenir dans un seul vecteur : c'est la limite du Seq2Seq vue en cours."
+    ]
+  },
+  "generation": {
+    "use": "Continuer un texte mot par mot, dans le style de Jules Verne. L'application utilise le LSTM (Deep Learning > Génération).",
+    "reading": [
+      "La perplexité est de 34,7 sur le train et de 81,9 sur le test : le modèle surapprend. Trois romans sont peu pour apprendre une langue.",
+      "La perplexité de validation ne baisse presque plus après l'époque 14, alors que celle du train continue de baisser.",
+      "Sur le test, le bon mot suivant est trouvé du premier coup dans 19,8 % des cas, et parmi les cinq premiers dans 43,4 % des cas.",
+      "Validation et test donnent presque le même score (82,2 et 81,9). Le choix de l'époque ne fausse donc pas le résultat."
+    ]
+  },
+  "vectors": {
+    "use": "Représenter chaque mot par un vecteur, pour comparer des mots et des phrases. L'application montre les quatre modèles côte à côte (Représentation).",
+    "reading": [
+      "La perte de GloVe baisse à chaque époque, de 0,085 à 0,0189, puis de moins en moins vite.",
+      "Skip-gram et FastText rapprochent « excellent » de ses fautes d'orthographe, comme « excelent » ou « excellant ». FastText découpe les mots en morceaux, donc il trouve aussi « excellentissime ».",
+      "GloVe propose plutôt des mots qui apparaissent dans les mêmes phrases : « jeu » et « principal » pour « acteur ».",
+      "Des mots de sens contraire sont parfois voisins : « gai » ou « drôle » pour « triste ». Ils apparaissent dans les mêmes contextes, et ces modèles ne voient que le contexte."
+    ]
+  }
+}

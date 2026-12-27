@@ -6,8 +6,12 @@ import pytest
 
 from pdf_nlp_assistant.adapters.base import DummyAdapter
 from pdf_nlp_assistant.contracts.module_result import ModuleStatus
-from pdf_nlp_assistant.core.errors import LicenseRestrictionError, ResourceUnavailableError
+from pdf_nlp_assistant.core.errors import (
+    LicenseRestrictionError,
+    ResourceUnavailableError,
+)
 from pdf_nlp_assistant.registry.license_gate import LicenseGate
+from pdf_nlp_assistant.registry.model_registry import ModelRegistry
 from pdf_nlp_assistant.runtime.model_manager import ModelManager
 
 
@@ -61,7 +65,8 @@ def test_second_heavy_model_is_refused(registry, resources_factory):
 
 def test_cuda_only_model_refused_on_cpu_machine(registry, resources_factory):
     resources = resources_factory(ram_available_mb=16000, gpu_available=False)
-    manager = _manager(registry, resources)
+    cuda_only = registry.get("mms-asr").model_copy(update={"device": ["CUDA"]})
+    manager = _manager(ModelRegistry([cuda_only]), resources)
     with pytest.raises(ResourceUnavailableError) as excinfo:
         manager.get_or_load("mms-asr")
     assert excinfo.value.details["reason"] == "RESOURCE_DEVICE_UNAVAILABLE"

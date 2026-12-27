@@ -75,9 +75,10 @@ def test_production_status_is_explicit(pipeline):
             "dslim/bert-base-NER",
             "Davlan/xlm-roberta-base-ner-hrl",
         }
-    for model_id in ("xlm-roberta-base", "camelbert-msa", "camembert-base"):
-        candidate = next(c for c in production["candidates"] if c["model_id"] == model_id)
-        assert candidate["status"] == "task_checkpoint_missing"
+    statuses = {c["model_id"]: c["status"] for c in production["candidates"]}
+    assert statuses["xlm-roberta-base"] == "task_checkpoint_missing"
+    for model_id in ("camelbert-msa", "camembert-base"):
+        assert statuses[model_id] in {"weights_missing", "ready"}
 
 
 def test_auto_uses_production_when_available(pipeline):

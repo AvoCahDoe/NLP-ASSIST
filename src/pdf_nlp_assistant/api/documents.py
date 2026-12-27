@@ -61,6 +61,7 @@ class OcrRequest(BaseModel):
     psm: int = Field(default=3, ge=0, le=13)
     preprocessing: PreprocessOptions = Field(default_factory=PreprocessOptions)
     auto_languages: bool = False
+    engine: Literal["tesseract", "paddleocr"] = "tesseract"
     timeout_seconds: float | None = Field(default=None, gt=0, le=3600)
 
     @field_validator("pages")
@@ -80,7 +81,7 @@ class LayoutRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     pages: list[int] | None = None
-    engine: Literal["native", "docling", "table-transformer"] = "native"
+    engine: Literal["native", "pymupdf", "docling", "table-transformer"] = "native"
 
     @field_validator("pages")
     @classmethod
@@ -98,7 +99,7 @@ class ProcessRequest(BaseModel):
     ocr_psm: int = Field(default=3, ge=0, le=13)
     ocr_auto_languages: bool = False
     preprocessing: PreprocessOptions = Field(default_factory=PreprocessOptions)
-    layout_engine: Literal["native", "docling", "table-transformer"] = "native"
+    layout_engine: Literal["native", "pymupdf", "docling", "table-transformer"] = "native"
 
     @field_validator("pages")
     @classmethod
@@ -313,6 +314,7 @@ def ocr_document(
         psm=payload.psm,
         auto_languages=payload.auto_languages,
         timeout_seconds=payload.timeout_seconds,
+        engine=payload.engine,
     )
     processed = artifact["summary"]["pages_processed"]
     failed = artifact["summary"]["pages_failed"]
@@ -322,7 +324,7 @@ def ocr_document(
             "M02",
             data={"document_id": document_id, "summary": artifact["summary"]},
             warnings=artifact["warnings"],
-            execution_metadata={"real_inference": False, "engine": "tesseract"},
+            execution_metadata={"real_inference": False, "engine": payload.engine},
         )
     elif failed:
         result = ModuleResult.partial_success(
@@ -334,7 +336,7 @@ def ocr_document(
                 "languages": artifact["languages"],
             },
             warnings=artifact["warnings"],
-            execution_metadata={"real_inference": True, "engine": "tesseract"},
+            execution_metadata={"real_inference": True, "engine": payload.engine},
         )
     else:
         result = ModuleResult.success(
@@ -346,7 +348,7 @@ def ocr_document(
                 "languages": artifact["languages"],
             },
             warnings=artifact["warnings"],
-            execution_metadata={"real_inference": True, "engine": "tesseract"},
+            execution_metadata={"real_inference": True, "engine": payload.engine},
         )
     return _module_payload(
         result,
@@ -393,8 +395,8 @@ def layout_document(
         },
         warnings=artifact["warnings"],
         execution_metadata={
-            "real_inference": False,
-            "engine": "pdfplumber_heuristics",
+            "real_inference": artifact["engine"] in {"docling", "table-transformer"},
+            "engine": artifact["engine"],
         },
     )
     return _module_payload(

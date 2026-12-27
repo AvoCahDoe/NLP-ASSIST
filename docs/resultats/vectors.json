@@ -1,0 +1,198 @@
+{
+  "dataset": "Allociné (critiques de films)",
+  "reviews": 159461,
+  "words": 15307867,
+  "dimension": 100,
+  "window": 5,
+  "seconds": {
+    "cbow": 96,
+    "skipgram": 246,
+    "fasttext": 424,
+    "glove": 67
+  },
+  "vocabulary": {
+    "cbow": 20000,
+    "skipgram": 20000,
+    "fasttext": 20000,
+    "glove": 10000
+  },
+  "preparation": [
+    [
+      "Avis bruts",
+      "160 000 avis du train d'Allociné, sans leurs étiquettes"
+    ],
+    [
+      "Doublons retirés",
+      "539 ; il reste 159 461 avis"
+    ],
+    [
+      "Nettoyage",
+      "tout en minuscules, lettres seulement : ni chiffres ni ponctuation"
+    ],
+    [
+      "Vocabulaire",
+      "Word2Vec et FastText : mots vus au moins 20 fois, 20 000 gardés ; GloVe : 10 000 mots les plus fréquents"
+    ],
+    [
+      "Découpage",
+      "aucun : ces modèles apprennent sans étiquettes"
+    ]
+  ],
+  "settings": [
+    [
+      "Dimension",
+      "100"
+    ],
+    [
+      "Fenêtre",
+      "5 mots de chaque côté"
+    ],
+    [
+      "Époques",
+      "5 pour Word2Vec et FastText, 15 pour GloVe"
+    ],
+    [
+      "GloVe",
+      "x max = 100, alpha = 0,75, Adagrad 0,05"
+    ]
+  ],
+  "glove_loss": [
+    0.085,
+    0.0452,
+    0.0373,
+    0.0325,
+    0.0292,
+    0.0268,
+    0.025,
+    0.0237,
+    0.0226,
+    0.0217,
+    0.021,
+    0.0203,
+    0.0198,
+    0.0193,
+    0.0189
+  ],
+  "neighbors": {
+    "excellent": {
+      "cbow": [
+        "exellent",
+        "exceptionnel",
+        "bon",
+        "époustouflant",
+        "parfait"
+      ],
+      "skipgram": [
+        "excellant",
+        "exellent",
+        "excelent",
+        "épatant",
+        "bon"
+      ],
+      "fasttext": [
+        "excelent",
+        "excellant",
+        "excellentissime",
+        "exellent",
+        "excelle"
+      ],
+      "glove": [
+        "génial",
+        "bon",
+        "parfait",
+        "acteur",
+        "formidable"
+      ]
+    },
+    "acteur": {
+      "cbow": [
+        "comédien",
+        "actrice",
+        "acteurs",
+        "èpingle",
+        "épingle"
+      ],
+      "skipgram": [
+        "comédien",
+        "actrice",
+        "vijay",
+        "acteurs",
+        "cagney"
+      ],
+      "fasttext": [
+        "comédien",
+        "vijay",
+        "actrice",
+        "interprète",
+        "caméléon"
+      ],
+      "glove": [
+        "jeu",
+        "comédien",
+        "principal",
+        "exceptionnel",
+        "parfait"
+      ]
+    },
+    "triste": {
+      "cbow": [
+        "émouvant",
+        "touchant",
+        "optimiste",
+        "mélancolique",
+        "poignant"
+      ],
+      "skipgram": [
+        "émouvant",
+        "gai",
+        "touchant",
+        "tendre",
+        "apaisant"
+      ],
+      "fasttext": [
+        "déprimant",
+        "touchant",
+        "émouvant",
+        "poignant",
+        "emouvant"
+      ],
+      "glove": [
+        "drôle",
+        "touchant",
+        "émouvant",
+        "tendre",
+        "sensible"
+      ]
+    },
+    "musique": {
+      "cbow": [
+        "bo",
+        "photographie",
+        "photo",
+        "realisation",
+        "chorégraphie"
+      ],
+      "skipgram": [
+        "bo",
+        "jazzy",
+        "rota",
+        "entêtante",
+        "partition"
+      ],
+      "fasttext": [
+        "bo",
+        "jazzy",
+        "musiques",
+        "morricone",
+        "ennio"
+      ],
+      "glove": [
+        "sublime",
+        "bo",
+        "photographie",
+        "superbe",
+        "bande"
+      ]
+    }
+  }
+}

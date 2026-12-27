@@ -1,0 +1,279 @@
+{
+  "dataset": "SMS Spam Collection",
+  "rows": 5574,
+  "after_dedup": 5159,
+  "train": 4127,
+  "test": 1032,
+  "spam_share": 0.1244,
+  "selected": "SVM linéaire",
+  "preparation": [
+    [
+      "Messages bruts",
+      "5 574, étiquetés spam ou normal"
+    ],
+    [
+      "Doublons retirés",
+      "415 messages identiques, sans tenir compte des majuscules et des espaces ; il en reste 5 159"
+    ],
+    [
+      "Découpage",
+      "4 127 messages pour le train, 1 032 pour le test, avec la même part de spam"
+    ],
+    [
+      "Déséquilibre",
+      "12,4 % de spam ; la régression logistique et le SVM donnent plus de poids aux spams"
+    ],
+    [
+      "Représentation",
+      "TF-IDF sur les mots et les paires de mots, réappris dans chaque fold"
+    ]
+  ],
+  "settings": [
+    [
+      "Validation",
+      "K-Fold stratifié, k = 5"
+    ],
+    [
+      "TF-IDF",
+      "1-grams et 2-grams, TF logarithmique"
+    ],
+    [
+      "Naive Bayes",
+      "alpha = 0,1"
+    ],
+    [
+      "Critère de choix",
+      "meilleur F1 moyen en K-Fold"
+    ]
+  ],
+  "models": {
+    "Naive Bayes": {
+      "kfold_f1_mean": 0.9304,
+      "kfold_f1_std": 0.0102,
+      "accuracy": 0.9826,
+      "precision": 0.9825,
+      "recall": 0.875,
+      "f1": 0.9256,
+      "confusion": [
+        [
+          902,
+          2
+        ],
+        [
+          16,
+          112
+        ]
+      ],
+      "train": {
+        "accuracy": 0.9998,
+        "precision": 1.0,
+        "recall": 0.9981,
+        "f1": 0.999,
+        "confusion": [
+          [
+            3613,
+            0
+          ],
+          [
+            1,
+            513
+          ]
+        ]
+      },
+      "curve": [
+        {
+          "messages": 330,
+          "train_f1": 1.0,
+          "val_f1": 0.7893
+        },
+        {
+          "messages": 754,
+          "train_f1": 1.0,
+          "val_f1": 0.8531
+        },
+        {
+          "messages": 1178,
+          "train_f1": 0.9993,
+          "val_f1": 0.883
+        },
+        {
+          "messages": 1603,
+          "train_f1": 0.9995,
+          "val_f1": 0.9025
+        },
+        {
+          "messages": 2027,
+          "train_f1": 0.9996,
+          "val_f1": 0.9142
+        },
+        {
+          "messages": 2452,
+          "train_f1": 0.999,
+          "val_f1": 0.9215
+        },
+        {
+          "messages": 2876,
+          "train_f1": 0.9992,
+          "val_f1": 0.9281
+        },
+        {
+          "messages": 3301,
+          "train_f1": 0.999,
+          "val_f1": 0.9304
+        }
+      ]
+    },
+    "Régression logistique": {
+      "kfold_f1_mean": 0.9305,
+      "kfold_f1_std": 0.0144,
+      "accuracy": 0.9816,
+      "precision": 0.916,
+      "recall": 0.9375,
+      "f1": 0.9266,
+      "confusion": [
+        [
+          893,
+          11
+        ],
+        [
+          8,
+          120
+        ]
+      ],
+      "train": {
+        "accuracy": 0.9971,
+        "precision": 0.9808,
+        "recall": 0.9961,
+        "f1": 0.9884,
+        "confusion": [
+          [
+            3603,
+            10
+          ],
+          [
+            2,
+            512
+          ]
+        ]
+      },
+      "curve": [
+        {
+          "messages": 330,
+          "train_f1": 1.0,
+          "val_f1": 0.8569
+        },
+        {
+          "messages": 754,
+          "train_f1": 1.0,
+          "val_f1": 0.9093
+        },
+        {
+          "messages": 1178,
+          "train_f1": 0.9974,
+          "val_f1": 0.9059
+        },
+        {
+          "messages": 1603,
+          "train_f1": 0.9946,
+          "val_f1": 0.916
+        },
+        {
+          "messages": 2027,
+          "train_f1": 0.9939,
+          "val_f1": 0.9248
+        },
+        {
+          "messages": 2452,
+          "train_f1": 0.9926,
+          "val_f1": 0.9266
+        },
+        {
+          "messages": 2876,
+          "train_f1": 0.9903,
+          "val_f1": 0.9285
+        },
+        {
+          "messages": 3301,
+          "train_f1": 0.9896,
+          "val_f1": 0.9305
+        }
+      ]
+    },
+    "SVM linéaire": {
+      "kfold_f1_mean": 0.9387,
+      "kfold_f1_std": 0.0119,
+      "accuracy": 0.9864,
+      "precision": 0.9524,
+      "recall": 0.9375,
+      "f1": 0.9449,
+      "confusion": [
+        [
+          898,
+          6
+        ],
+        [
+          8,
+          120
+        ]
+      ],
+      "train": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "confusion": [
+          [
+            3613,
+            0
+          ],
+          [
+            0,
+            514
+          ]
+        ]
+      },
+      "curve": [
+        {
+          "messages": 330,
+          "train_f1": 1.0,
+          "val_f1": 0.8497
+        },
+        {
+          "messages": 754,
+          "train_f1": 1.0,
+          "val_f1": 0.9096
+        },
+        {
+          "messages": 1178,
+          "train_f1": 1.0,
+          "val_f1": 0.9202
+        },
+        {
+          "messages": 1603,
+          "train_f1": 1.0,
+          "val_f1": 0.9299
+        },
+        {
+          "messages": 2027,
+          "train_f1": 1.0,
+          "val_f1": 0.9396
+        },
+        {
+          "messages": 2452,
+          "train_f1": 0.9997,
+          "val_f1": 0.9426
+        },
+        {
+          "messages": 2876,
+          "train_f1": 0.9994,
+          "val_f1": 0.9385
+        },
+        {
+          "messages": 3301,
+          "train_f1": 1.0,
+          "val_f1": 0.9387
+        }
+      ]
+    }
+  }
+}

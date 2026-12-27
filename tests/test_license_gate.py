@@ -57,7 +57,7 @@ def test_commercial_blocks_all_case_models(registry, model_id, expected_reason):
 
 def test_commercial_blocks_unknown_licence(registry):
     gate = LicenseGate("COMMERCIAL")
-    decision = gate.evaluate(registry.get("xlm-roberta-base"))
+    decision = gate.evaluate(registry.get("whisper-small"))
     assert decision.allowed is False
     assert decision.reason == "LICENSE_UNKNOWN_COMMERCIAL_BLOCKED"
     assert decision.effective_status == "LICENSE_UNKNOWN"
@@ -72,7 +72,7 @@ def test_commercial_allows_verified_permissive_model(registry):
 
 def test_commercial_is_always_fail_closed(registry):
     gate = LicenseGate("COMMERCIAL", fail_closed=False)
-    assert gate.evaluate(registry.get("xlm-roberta-base")).allowed is False
+    assert gate.evaluate(registry.get("whisper-small")).allowed is False
     assert gate.evaluate(registry.get("mbart-50")).allowed is False
 
 

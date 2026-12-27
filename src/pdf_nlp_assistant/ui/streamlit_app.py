@@ -1718,7 +1718,7 @@ def _section_sentiment(settings: AppSettings, pdf_text: str | None = None) -> No
         ["LSTM", "GRU", "SimpleRNN"],
         index=0,
         key="sentiment_model_radio",
-        help="Précisions de référence : LSTM 85.74 %, GRU 85.12 %, SimpleRNN 71.56 %.",
+        help="Scores mesurés : docs/resultats/sentiment_en.json",
     )
     sentiment_task = col_b.radio(
         "Tâche",

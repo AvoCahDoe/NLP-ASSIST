@@ -1,0 +1,910 @@
+{
+  "dataset": "WikiANN fr + en + ar",
+  "train": 52873,
+  "removed_overlap": 7127,
+  "validation": 30000,
+  "test": 30000,
+  "metric": "par entité",
+  "seed": 42,
+  "tags": [
+    "O",
+    "B-PER",
+    "I-PER",
+    "B-ORG",
+    "I-ORG",
+    "B-LOC",
+    "I-LOC"
+  ],
+  "preparation": [
+    [
+      "Phrases brutes",
+      "60 000 train, 30 000 validation, 30 000 test ; un tiers par langue, découpage officiel"
+    ],
+    [
+      "Fusion",
+      "français, anglais et arabe réunis : même source (Wikipédia) et mêmes étiquettes"
+    ],
+    [
+      "Fuite retirée",
+      "7 127 phrases du train présentes aussi en validation ou en test ; il en reste 52 873"
+    ],
+    [
+      "Étiquettes",
+      "schéma BIO à 7 étiquettes : O, puis B et I pour PER, ORG et LOC"
+    ],
+    [
+      "Vocabulaire",
+      "24 354 mots en minuscules et 421 caractères, appris sur le train"
+    ],
+    [
+      "Mots inconnus",
+      "5 % des mots du train masqués au hasard, pour apprendre à les gérer"
+    ]
+  ],
+  "settings": [
+    [
+      "Architecture",
+      "mots + caractères → Bi-LSTM → Dense, puis softmax ou CRF"
+    ],
+    [
+      "Perte",
+      "entropie croisée par mot (Bi-LSTM) ; -log P de la suite entière (CRF)"
+    ],
+    [
+      "Optimiseur",
+      "Adam, 0,001"
+    ],
+    [
+      "Lot",
+      "64 phrases"
+    ],
+    [
+      "Embedding",
+      "128 dimensions, plus 64 filtres sur les caractères"
+    ],
+    [
+      "LSTM",
+      "160 unités par sens"
+    ],
+    [
+      "Dropout",
+      "0,5"
+    ],
+    [
+      "Arrêt",
+      "après 2 époques sans progrès du F1 en validation, 12 au plus"
+    ]
+  ],
+  "models": {
+    "bilstm": {
+      "all": {
+        "precision": 0.7291,
+        "recall": 0.7664,
+        "f1": 0.7473
+      },
+      "fr": {
+        "precision": 0.7646,
+        "recall": 0.8021,
+        "f1": 0.7829
+      },
+      "en": {
+        "precision": 0.6729,
+        "recall": 0.7256,
+        "f1": 0.6983
+      },
+      "ar": {
+        "precision": 0.7594,
+        "recall": 0.7746,
+        "f1": 0.7669
+      },
+      "PER": {
+        "precision": 0.7911,
+        "recall": 0.8477,
+        "f1": 0.8185
+      },
+      "ORG": {
+        "precision": 0.6419,
+        "recall": 0.6649,
+        "f1": 0.6532
+      },
+      "LOC": {
+        "precision": 0.7469,
+        "recall": 0.7809,
+        "f1": 0.7635
+      },
+      "invalid_sentences": 2669,
+      "token_accuracy": 0.9043,
+      "confusion": [
+        [
+          97064,
+          147,
+          311,
+          300,
+          968,
+          307,
+          382
+        ],
+        [
+          313,
+          11477,
+          164,
+          540,
+          82,
+          324,
+          5
+        ],
+        [
+          678,
+          186,
+          19296,
+          22,
+          1490,
+          32,
+          241
+        ],
+        [
+          790,
+          830,
+          43,
+          8959,
+          432,
+          1182,
+          23
+        ],
+        [
+          1426,
+          67,
+          1566,
+          128,
+          27462,
+          149,
+          1240
+        ],
+        [
+          456,
+          327,
+          43,
+          877,
+          270,
+          11176,
+          273
+        ],
+        [
+          513,
+          10,
+          625,
+          17,
+          2425,
+          227,
+          17562
+        ]
+      ],
+      "val_f1": [
+        0.5312,
+        0.6015,
+        0.6354,
+        0.6761,
+        0.6907,
+        0.7074,
+        0.7157,
+        0.7239,
+        0.7295,
+        0.7381,
+        0.7435,
+        0.7471
+      ],
+      "seconds": 1001,
+      "parameters": 3592359,
+      "best_epoch": 12,
+      "curve": [
+        {
+          "epoch": 1,
+          "train_loss": 0.5158,
+          "val_loss": 0.5565,
+          "train_f1": 0.5371,
+          "val_f1": 0.5312
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.4104,
+          "val_loss": 0.458,
+          "train_f1": 0.6242,
+          "val_f1": 0.6015
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.3502,
+          "val_loss": 0.4081,
+          "train_f1": 0.6688,
+          "val_f1": 0.6354
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.304,
+          "val_loss": 0.3756,
+          "train_f1": 0.7058,
+          "val_f1": 0.6761
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.2771,
+          "val_loss": 0.3558,
+          "train_f1": 0.7283,
+          "val_f1": 0.6907
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.2525,
+          "val_loss": 0.3414,
+          "train_f1": 0.7571,
+          "val_f1": 0.7074
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.2338,
+          "val_loss": 0.3301,
+          "train_f1": 0.7692,
+          "val_f1": 0.7157
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.2162,
+          "val_loss": 0.3202,
+          "train_f1": 0.7845,
+          "val_f1": 0.7239
+        },
+        {
+          "epoch": 9,
+          "train_loss": 0.204,
+          "val_loss": 0.3195,
+          "train_f1": 0.7965,
+          "val_f1": 0.7295
+        },
+        {
+          "epoch": 10,
+          "train_loss": 0.1893,
+          "val_loss": 0.3104,
+          "train_f1": 0.8104,
+          "val_f1": 0.7381
+        },
+        {
+          "epoch": 11,
+          "train_loss": 0.1799,
+          "val_loss": 0.3049,
+          "train_f1": 0.8178,
+          "val_f1": 0.7435
+        },
+        {
+          "epoch": 12,
+          "train_loss": 0.1726,
+          "val_loss": 0.3057,
+          "train_f1": 0.823,
+          "val_f1": 0.7471
+        }
+      ],
+      "train": {
+        "all": {
+          "precision": 0.8107,
+          "recall": 0.8345,
+          "f1": 0.8224
+        },
+        "fr": {
+          "precision": 0.8433,
+          "recall": 0.8661,
+          "f1": 0.8545
+        },
+        "en": {
+          "precision": 0.7611,
+          "recall": 0.8002,
+          "f1": 0.7801
+        },
+        "ar": {
+          "precision": 0.8445,
+          "recall": 0.8446,
+          "f1": 0.8446
+        },
+        "PER": {
+          "precision": 0.8647,
+          "recall": 0.897,
+          "f1": 0.8805
+        },
+        "ORG": {
+          "precision": 0.7389,
+          "recall": 0.7538,
+          "f1": 0.7463
+        },
+        "LOC": {
+          "precision": 0.8214,
+          "recall": 0.8459,
+          "f1": 0.8335
+        },
+        "invalid_sentences": 3498,
+        "token_accuracy": 0.9423,
+        "confusion": [
+          [
+            184255,
+            174,
+            315,
+            357,
+            1017,
+            386,
+            347
+          ],
+          [
+            458,
+            21359,
+            243,
+            598,
+            63,
+            378,
+            7
+          ],
+          [
+            618,
+            218,
+            35438,
+            16,
+            1403,
+            21,
+            153
+          ],
+          [
+            1129,
+            927,
+            51,
+            17147,
+            644,
+            1480,
+            10
+          ],
+          [
+            1349,
+            28,
+            1466,
+            172,
+            50819,
+            125,
+            1076
+          ],
+          [
+            635,
+            319,
+            48,
+            1051,
+            349,
+            22032,
+            331
+          ],
+          [
+            636,
+            7,
+            568,
+            12,
+            2787,
+            318,
+            33206
+          ]
+        ]
+      },
+      "val": {
+        "all": {
+          "precision": 0.7293,
+          "recall": 0.7657,
+          "f1": 0.7471
+        },
+        "fr": {
+          "precision": 0.7631,
+          "recall": 0.801,
+          "f1": 0.7816
+        },
+        "en": {
+          "precision": 0.6745,
+          "recall": 0.7252,
+          "f1": 0.6989
+        },
+        "ar": {
+          "precision": 0.7611,
+          "recall": 0.7755,
+          "f1": 0.7683
+        },
+        "PER": {
+          "precision": 0.799,
+          "recall": 0.8408,
+          "f1": 0.8194
+        },
+        "ORG": {
+          "precision": 0.6306,
+          "recall": 0.6627,
+          "f1": 0.6463
+        },
+        "LOC": {
+          "precision": 0.7518,
+          "recall": 0.7872,
+          "f1": 0.7691
+        },
+        "invalid_sentences": 2626,
+        "token_accuracy": 0.9044,
+        "confusion": [
+          [
+            97114,
+            122,
+            279,
+            319,
+            961,
+            258,
+            323
+          ],
+          [
+            364,
+            11295,
+            195,
+            598,
+            87,
+            315,
+            2
+          ],
+          [
+            509,
+            164,
+            19172,
+            14,
+            1587,
+            33,
+            267
+          ],
+          [
+            757,
+            881,
+            54,
+            8921,
+            403,
+            1151,
+            16
+          ],
+          [
+            1476,
+            52,
+            1571,
+            174,
+            27184,
+            168,
+            1212
+          ],
+          [
+            439,
+            297,
+            28,
+            897,
+            280,
+            11362,
+            227
+          ],
+          [
+            545,
+            10,
+            534,
+            18,
+            2555,
+            230,
+            17627
+          ]
+        ]
+      }
+    },
+    "bilstm_crf": {
+      "all": {
+        "precision": 0.8122,
+        "recall": 0.7949,
+        "f1": 0.8035
+      },
+      "fr": {
+        "precision": 0.8348,
+        "recall": 0.8247,
+        "f1": 0.8297
+      },
+      "en": {
+        "precision": 0.7714,
+        "recall": 0.7583,
+        "f1": 0.7648
+      },
+      "ar": {
+        "precision": 0.8364,
+        "recall": 0.8049,
+        "f1": 0.8204
+      },
+      "PER": {
+        "precision": 0.8512,
+        "recall": 0.8704,
+        "f1": 0.8607
+      },
+      "ORG": {
+        "precision": 0.7606,
+        "recall": 0.6975,
+        "f1": 0.7277
+      },
+      "LOC": {
+        "precision": 0.8172,
+        "recall": 0.8112,
+        "f1": 0.8142
+      },
+      "invalid_sentences": 0,
+      "token_accuracy": 0.9069,
+      "confusion": [
+        [
+          97232,
+          146,
+          304,
+          278,
+          946,
+          231,
+          342
+        ],
+        [
+          279,
+          11587,
+          144,
+          561,
+          67,
+          263,
+          4
+        ],
+        [
+          582,
+          162,
+          19364,
+          22,
+          1550,
+          39,
+          226
+        ],
+        [
+          710,
+          868,
+          43,
+          9209,
+          294,
+          1113,
+          22
+        ],
+        [
+          1333,
+          62,
+          1582,
+          177,
+          27511,
+          204,
+          1169
+        ],
+        [
+          374,
+          359,
+          31,
+          973,
+          198,
+          11263,
+          224
+        ],
+        [
+          469,
+          12,
+          647,
+          23,
+          2622,
+          211,
+          17395
+        ]
+      ],
+      "val_f1": [
+        0.6227,
+        0.6829,
+        0.7181,
+        0.7356,
+        0.7607,
+        0.7687,
+        0.7772,
+        0.7826,
+        0.7904,
+        0.7913,
+        0.7979,
+        0.803
+      ],
+      "seconds": 1352,
+      "parameters": 3592422,
+      "best_epoch": 12,
+      "curve": [
+        {
+          "epoch": 1,
+          "train_loss": 1.683,
+          "val_loss": 1.6906,
+          "train_f1": 0.6343,
+          "val_f1": 0.6227
+        },
+        {
+          "epoch": 2,
+          "train_loss": 1.358,
+          "val_loss": 1.4202,
+          "train_f1": 0.7046,
+          "val_f1": 0.6829
+        },
+        {
+          "epoch": 3,
+          "train_loss": 1.1646,
+          "val_loss": 1.2592,
+          "train_f1": 0.7435,
+          "val_f1": 0.7181
+        },
+        {
+          "epoch": 4,
+          "train_loss": 1.0354,
+          "val_loss": 1.1913,
+          "train_f1": 0.7752,
+          "val_f1": 0.7356
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.9215,
+          "val_loss": 1.1,
+          "train_f1": 0.7981,
+          "val_f1": 0.7607
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.8528,
+          "val_loss": 1.0635,
+          "train_f1": 0.8124,
+          "val_f1": 0.7687
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.7761,
+          "val_loss": 1.0258,
+          "train_f1": 0.8274,
+          "val_f1": 0.7772
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.72,
+          "val_loss": 0.9905,
+          "train_f1": 0.8367,
+          "val_f1": 0.7826
+        },
+        {
+          "epoch": 9,
+          "train_loss": 0.6756,
+          "val_loss": 0.9883,
+          "train_f1": 0.8526,
+          "val_f1": 0.7904
+        },
+        {
+          "epoch": 10,
+          "train_loss": 0.643,
+          "val_loss": 0.9681,
+          "train_f1": 0.8553,
+          "val_f1": 0.7913
+        },
+        {
+          "epoch": 11,
+          "train_loss": 0.5926,
+          "val_loss": 0.9402,
+          "train_f1": 0.8625,
+          "val_f1": 0.7979
+        },
+        {
+          "epoch": 12,
+          "train_loss": 0.5617,
+          "val_loss": 0.932,
+          "train_f1": 0.8722,
+          "val_f1": 0.803
+        }
+      ],
+      "train": {
+        "all": {
+          "precision": 0.8776,
+          "recall": 0.8621,
+          "f1": 0.8698
+        },
+        "fr": {
+          "precision": 0.8947,
+          "recall": 0.8844,
+          "f1": 0.8895
+        },
+        "en": {
+          "precision": 0.8472,
+          "recall": 0.8346,
+          "f1": 0.8409
+        },
+        "ar": {
+          "precision": 0.9007,
+          "recall": 0.8739,
+          "f1": 0.8871
+        },
+        "PER": {
+          "precision": 0.9093,
+          "recall": 0.9171,
+          "f1": 0.9132
+        },
+        "ORG": {
+          "precision": 0.8415,
+          "recall": 0.7863,
+          "f1": 0.813
+        },
+        "LOC": {
+          "precision": 0.8769,
+          "recall": 0.8761,
+          "f1": 0.8765
+        },
+        "invalid_sentences": 0,
+        "token_accuracy": 0.9439,
+        "confusion": [
+          [
+            184702,
+            168,
+            316,
+            284,
+            789,
+            253,
+            339
+          ],
+          [
+            355,
+            21591,
+            168,
+            592,
+            50,
+            345,
+            5
+          ],
+          [
+            419,
+            165,
+            35433,
+            29,
+            1604,
+            29,
+            188
+          ],
+          [
+            911,
+            979,
+            45,
+            17621,
+            361,
+            1458,
+            13
+          ],
+          [
+            1195,
+            37,
+            1620,
+            181,
+            50631,
+            180,
+            1191
+          ],
+          [
+            414,
+            352,
+            43,
+            1266,
+            190,
+            22214,
+            286
+          ],
+          [
+            442,
+            13,
+            633,
+            12,
+            3485,
+            263,
+            32686
+          ]
+        ]
+      },
+      "val": {
+        "all": {
+          "precision": 0.8117,
+          "recall": 0.7944,
+          "f1": 0.803
+        },
+        "fr": {
+          "precision": 0.8336,
+          "recall": 0.8241,
+          "f1": 0.8288
+        },
+        "en": {
+          "precision": 0.7708,
+          "recall": 0.7582,
+          "f1": 0.7644
+        },
+        "ar": {
+          "precision": 0.8381,
+          "recall": 0.8053,
+          "f1": 0.8213
+        },
+        "PER": {
+          "precision": 0.8519,
+          "recall": 0.8665,
+          "f1": 0.8592
+        },
+        "ORG": {
+          "precision": 0.753,
+          "recall": 0.6933,
+          "f1": 0.7219
+        },
+        "LOC": {
+          "precision": 0.8216,
+          "recall": 0.8169,
+          "f1": 0.8193
+        },
+        "invalid_sentences": 0,
+        "token_accuracy": 0.9071,
+        "confusion": [
+          [
+            97280,
+            129,
+            283,
+            284,
+            916,
+            205,
+            279
+          ],
+          [
+            295,
+            11480,
+            158,
+            581,
+            69,
+            270,
+            3
+          ],
+          [
+            439,
+            168,
+            19281,
+            14,
+            1550,
+            42,
+            252
+          ],
+          [
+            745,
+            924,
+            42,
+            9094,
+            288,
+            1076,
+            14
+          ],
+          [
+            1391,
+            52,
+            1605,
+            203,
+            27204,
+            230,
+            1152
+          ],
+          [
+            367,
+            312,
+            37,
+            1013,
+            189,
+            11415,
+            197
+          ],
+          [
+            489,
+            11,
+            553,
+            29,
+            2713,
+            215,
+            17509
+          ]
+        ]
+      }
+    }
+  }
+}
